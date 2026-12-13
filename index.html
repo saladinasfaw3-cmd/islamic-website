@@ -43,6 +43,15 @@ background:var(--cream);
 color:#243a32;
 line-height:1.8;
 }
+
+/* Prominent standalone app-install strip */
+.app-install-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px 5%;background:linear-gradient(100deg,#f4e6bd,#e8d29a);border-bottom:1px solid #c7a85e;text-align:center}
+.app-install-bar .app-install-copy{color:#173b2e;font-size:14px;font-weight:700}
+.app-install-bar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 22px;border:1px solid #0c2922;border-radius:30px;background:#0c2922;color:#f5e7bf;text-decoration:none;font-weight:800;box-shadow:0 4px 12px #0c292233;transition:transform .18s,box-shadow .18s}
+.app-install-bar a:hover{transform:translateY(-2px);box-shadow:0 7px 17px #0c292244}
+.app-install-bar a:focus-visible{outline:3px solid #8c6330;outline-offset:3px}
+@media(max-width:600px){.app-install-bar{gap:7px;padding:10px 12px}.app-install-bar .app-install-copy{width:100%;font-size:13px}.app-install-bar a{min-height:44px;width:min(100%,320px)}}
+
 header{
 background:var(--green);
 padding:18px 7%;
@@ -300,6 +309,10 @@ html.zm-splash-seen #zmSplash{display:none}
   <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
  </audio>
  <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 አንቀፁን ያዳምጡ</button>
+</div>
+<div class="app-install-bar" role="region" aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
+ <span class="app-install-copy">📲 ZULFIKAR MEDIAን እንደ አፕ በስልክዎ ላይ ይጠቀሙ</span>
+ <a href="install.html">⬇️ አፑን ይጫኑ</a>
 </div>
 <header>
 <a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="text-decoration:none">ZULFIKAR MEDIA</a>
