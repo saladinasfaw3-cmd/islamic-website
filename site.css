@@ -93,3 +93,8 @@ footer{margin-top:20px}
 .teacher-avatar img{aspect-ratio:1/1}
 button:disabled{opacity:.58;cursor:not-allowed}
 @media(max-width:420px){.search-status{font-size:13px;margin-bottom:14px}}
+
+/* Bilingual homepage details */
+.card .category-arabic{margin-top:5px;color:#9b7a3f;font-family:serif;font-size:15px;line-height:1.6}
+.search-status{min-height:1.6em;margin:-16px auto 20px;color:var(--zm-muted);font-size:14px;text-align:center}
+@media(max-width:420px){.search-status{font-size:13px;margin-bottom:14px}.card .category-arabic{font-size:14px}}
