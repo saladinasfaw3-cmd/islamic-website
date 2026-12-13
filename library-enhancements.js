@@ -13,6 +13,11 @@ const state=id=>data.items[id]||(data.items[id]={favorite:false,completed:false,
 const category=card=>card.closest('.group')?.dataset.group||'other';
 const title=card=>card.querySelector('h3')?.textContent.trim()||'كتاب';
 const bookLink=card=>card.querySelector('.book-read-btn')?.getAttribute('href')||'';
+function syncCollectionOptions(){
+ const select=$('libFilter');if(!select)return;
+ [...select.querySelectorAll('option[data-custom-collection]')].forEach(o=>o.remove());
+ data.collections.forEach(name=>{const o=document.createElement('option');o.value='collection:'+encodeURIComponent(name);o.textContent='📚 '+name;o.dataset.customCollection='1';select.appendChild(o);});
+}
 function addTools(card){
  const id=getId(card),s=state(id);
  const cover=document.createElement('div');cover.className='library-cover';cover.innerHTML='<div>'+title(card).replace(/[&<>"]/g,'')+'<small>ZULFIKAR MEDIA · مكتبة علمية</small></div>';card.insertBefore(cover,card.firstChild);
@@ -28,7 +33,7 @@ function act(action,id,card){const s=state(id);
  if(action==='done'){s.completed=!s.completed;if(s.completed)s.last=Date.now();save();refreshCard(card);}
  if(action==='note'){const v=prompt('ለዚህ መጽሐፍ ማስታወሻ ያስገቡ፦',s.note||'');if(v!==null){s.note=v;save();alert('ማስታወሻው ተቀምጧል።');}}
  if(action==='rate'){const v=prompt('ደረጃ ከ1 እስከ 5 ያስገቡ፦',String(s.rating||''));if(v!==null){const n=Number(v);if(Number.isInteger(n)&&n>=1&&n<=5){s.rating=n;save();alert('ደረጃው ተቀምጧል።');}else alert('ከ1 እስከ 5 ያለ ቁጥር ያስገቡ።');}}
- if(action==='collection'){const v=prompt('የግል ዝርዝር/ፕሌይሊስት ስም፦',s.collection||'የእኔ ዝርዝር');if(v!==null){s.collection=v.trim();if(v.trim()&&!data.collections.includes(v.trim()))data.collections.push(v.trim());save();renderPersonal('collections');}}
+ if(action==='collection'){const v=prompt('የግል ዝርዝር/ፕሌይሊስት ስም፦',s.collection||'የእኔ ዝርዝር');if(v!==null){s.collection=v.trim();if(v.trim()&&!data.collections.includes(v.trim()))data.collections.push(v.trim());save();syncCollectionOptions();$('libFilter').value='collection:'+encodeURIComponent(v.trim());apply();renderPersonal('collection:'+encodeURIComponent(v.trim()));}}
  if(action==='share'){const url=new URL(bookLink(card)||location.href,location.href).href;if(navigator.share)navigator.share({title:title(card)+' | ZULFIKAR MEDIA',url}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>alert('የመጽሐፉ አገናኝ ተቀድቷል።')).catch(()=>prompt('አገናኙን ይቅዱ፦',url));else prompt('አገናኙን ይቅዱ፦',url);}
 }
 cards.forEach(card=>{addTools(card);const read=card.querySelector('.book-read-btn');if(read)read.addEventListener('click',()=>{const s=state(getId(card));s.last=Date.now();s.visits=(s.visits||0)+1;s.progress=0;save();});});
@@ -39,7 +44,7 @@ function apply(){
  const q=$('bookSearch').value.trim().toLowerCase(),cat=categorySelect.value,filter=$('libFilter').value,sort=$('libSort').value;
  let found=0;
  cards.forEach(c=>{const s=state(getId(c)),txt=c.innerText.toLowerCase(),okQ=!q||txt.includes(q),okC=!cat||category(c)===cat;
- let okF=true;if(filter==='saved')okF=s.favorite;if(filter==='completed')okF=s.completed;if(filter==='reading')okF=!!s.visits&&!s.completed;if(filter==='recent')okF=!!s.last;
+ let okF=true;if(filter==='saved')okF=s.favorite;if(filter==='completed')okF=s.completed;if(filter==='reading')okF=!!s.visits&&!s.completed;if(filter==='recent')okF=!!s.last;if(filter.startsWith('collection:'))okF=s.collection===decodeURIComponent(filter.slice(11));
  c.hidden=!(okQ&&okC&&okF);if(!c.hidden)found++;
  });
  groups.forEach(g=>{const has=[...g.querySelectorAll('.book-card')].some(c=>!c.hidden);g.hidden=!has;if((q||cat||filter!=='all')&&has)g.open=true;});
@@ -48,8 +53,8 @@ function apply(){
 }
 $('bookSearch').addEventListener('input',apply);categorySelect.addEventListener('change',apply);$('libFilter').addEventListener('change',()=>{apply();renderPersonal($('libFilter').value);});$('libSort').addEventListener('change',apply);
 function renderPersonal(mode){const panel=$('libPersonal'),grid=$('libPersonalGrid'),heading=$('libPersonalTitle');if(!panel||!grid)return;panel.hidden=false;grid.innerHTML='';
- let matches=cards.filter(c=>{const s=state(getId(c));if(mode==='saved')return s.favorite;if(mode==='completed')return s.completed;if(mode==='reading')return s.visits&&!s.completed;if(mode==='recent')return s.last>0;if(mode==='collections')return !!s.collection;return s.favorite||s.completed||s.note||s.visits;});
- heading.textContent=({saved:'የተወደዱና የተቀመጡ',completed:'የተጠናቀቁ መጻሕፍት',reading:'በማንበብ ላይ',recent:'የቅርብ ጊዜ ታሪክ',collections:'የግል ዝርዝሮች'})[mode]||'የግል ቤተ-መጻሕፍት';
+ let matches=cards.filter(c=>{const s=state(getId(c));if(mode==='saved')return s.favorite;if(mode==='completed')return s.completed;if(mode==='reading')return s.visits&&!s.completed;if(mode==='recent')return s.last>0;if(mode==='collections')return !!s.collection;if(mode.startsWith('collection:'))return s.collection===decodeURIComponent(mode.slice(11));return s.favorite||s.completed||s.note||s.visits;});
+ heading.textContent=({saved:'የተወደዱና የተቀመጡ',completed:'የተጠናቀቁ መጻሕፍት',reading:'በማንበብ ላይ',recent:'የቅርብ ጊዜ ታሪክ',collections:'የግል ዝርዝሮች'})[mode]||(mode.startsWith('collection:')?'የግል ዝርዝር፦ '+decodeURIComponent(mode.slice(11)):'የግል ቤተ-መጻሕፍት');
  if(!matches.length){grid.innerHTML='<p class="library-empty">እዚህ ምንም መጽሐፍ አልተመዘገበም።</p>';return;}
  matches.sort((a,b)=>state(getId(b)).last-state(getId(a)).last);
  matches.forEach(c=>{const s=state(getId(c)),item=document.createElement('article');item.className='library-personal-item';const strong=document.createElement('strong');strong.textContent=title(c);const small=document.createElement('p');small.textContent=(s.completed?'✓ ተጠናቋል · ':'')+(s.rating?'★ '+s.rating+'/5 · ':'')+(s.collection?s.collection+' · ':'')+(s.note?'ማስታወሻ አለ':'');const open=document.createElement('button');open.textContent='ክፈት';open.onclick=()=>{const l=bookLink(c);if(l)location.href=l;else c.scrollIntoView({behavior:'smooth'});};item.append(strong,small,open);grid.appendChild(item);});
@@ -61,5 +66,6 @@ $('libImport').addEventListener('click',()=>$('libImportFile').click());
 $('libImportFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!imported||!imported.items||typeof imported.items!=='object')throw new Error('invalid');if(!confirm('የተመረጠው ባክአፕ የአሁኑን የግል መዝገብ ይተካል። መቀጠል ይፈልጋሉ?'))return;data={items:imported.items,collections:Array.isArray(imported.collections)?imported.collections:[]};save();cards.forEach(refreshCard);apply();alert('ባክአፑ ተመልሷል።');}catch(err){alert('ይህ ትክክለኛ የZULFIKAR MEDIA ባክአፕ ፋይል አይደለም።');}finally{e.target.value='';}});
 $('libStorage').addEventListener('click',()=>{const bytes=new Blob([JSON.stringify(data)]).size;const kb=(bytes/1024).toFixed(1);if(confirm('የግል መዝገብ መጠን፦ '+kb+' KB\\nየግል ዝርዝርዎን ማጽዳት ይፈልጋሉ? ከዚያ በፊት ባክአፕ ያውርዱ።')){localStorage.removeItem(KEY);data={items:{},collections:[]};cards.forEach(refreshCard);renderPersonal('all');apply();}});
 const requested=new URLSearchParams(location.search).get('q');if(requested){$('bookSearch').value=requested;}
+syncCollectionOptions();
 apply();
 })();
