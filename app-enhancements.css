@@ -1,0 +1,15 @@
+/* ZULFIKAR MEDIA accessible reading preferences */
+.zm-tools{position:sticky;top:0;z-index:900;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:9px 12px;background:#f7f6f0;border-bottom:1px solid #dfe5dc;box-shadow:0 3px 12px #102b2310}
+.zm-tools button{min-height:40px;padding:7px 11px;border:1px solid #b9c8bd;border-radius:9px;background:#fff;color:#173c2f;font:600 13px Arial,sans-serif;cursor:pointer}
+.zm-tools button:focus-visible{outline:3px solid #d5a83f;outline-offset:2px}
+.zm-tools .zm-tools-label{font-size:12px;color:#51665b}
+html[data-zm-theme="dark"] body{background:#101b18!important;color:#e6eee8!important}
+html[data-zm-theme="dark"] body main,html[data-zm-theme="dark"] body .wrap,html[data-zm-theme="dark"] body .voice-assistant,html[data-zm-theme="dark"] body .voice-box,html[data-zm-theme="dark"] body .card,html[data-zm-theme="dark"] body .lesson-card,html[data-zm-theme="dark"] body .teacher-card{background:#1b2b25!important;color:#e6eee8!important;border-color:#385247!important}
+html[data-zm-theme="dark"] body h1,html[data-zm-theme="dark"] body h2,html[data-zm-theme="dark"] body h3,html[data-zm-theme="dark"] body p,html[data-zm-theme="dark"] body li{color:inherit}
+html[data-zm-theme="dark"] .zm-tools{background:#14231d;border-color:#385247}
+html[data-zm-theme="dark"] .zm-tools button{background:#20372d;color:#f0f4ef;border-color:#527060}
+html[data-zm-theme="sepia"] body{background:#f1e6d0!important;color:#493a28!important}
+html[data-zm-theme="sepia"] body main,html[data-zm-theme="sepia"] body .wrap,html[data-zm-theme="sepia"] body .voice-assistant,html[data-zm-theme="sepia"] body .voice-box,html[data-zm-theme="sepia"] body .card,html[data-zm-theme="sepia"] body .teacher-card{background:#fbf2df!important;color:#493a28!important}
+html[data-zm-theme="sepia"] .zm-tools{background:#eadcc2}
+html[data-zm-theme="sepia"] .zm-tools button{background:#fbf2df;color:#493a28}
+@media(max-width:480px){.zm-tools{gap:5px;padding:7px 5px}.zm-tools button{font-size:12px;padding:6px 8px;min-height:38px}}
