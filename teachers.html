@@ -68,7 +68,7 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
   .view-switch button{font-size:13px}
 }
 
-</style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
+\n.lesson-status{display:inline-flex;align-items:center;gap:5px;margin:7px 0 2px;padding:3px 10px;border:1px solid #c8ddcb;border-radius:20px;background:#edf6ee;color:#23623d;font-size:12px;font-weight:700}\n</style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
 </head><body>
 <header><a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="color:#d9bd7c;text-decoration:none;font-weight:bold">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
@@ -162,7 +162,7 @@ function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLess
  function isLessonSaved(post){return getSavedPosts().includes(String(post))}
  function getLessonNote(post){try{return localStorage.getItem('zmLessonNote_'+post)||''}catch(e){return ''}}
  function escapeNote(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
- function lessonMarkup(x){const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
+ function lessonMarkup(x){const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div><div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
 function render(){
  const list=document.getElementById('list');
  if(currentView==='teacher'){
