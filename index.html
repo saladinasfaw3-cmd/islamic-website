@@ -217,6 +217,7 @@ html.zm-splash-seen #zmSplash{display:none}
 .zm-splash-bism{font-family:Georgia,serif;color:#e4cb91;font-size:clamp(19px,4vw,25px);margin-bottom:12px;letter-spacing:.3px}
 .zm-splash-title{font-size:clamp(27px,6vw,39px);font-weight:800;letter-spacing:2.8px;color:#f5e7bf;text-shadow:0 3px 25px rgba(0,0,0,.25);margin:0}
 .zm-splash-tag{font-size:14px;letter-spacing:2px;color:rgba(246,240,220,.78);margin-top:9px}
+.zm-splash-english{font-family:Georgia,serif;font-size:clamp(15px,3.6vw,19px);font-weight:600;letter-spacing:1.1px;color:#e7d19d;margin:12px 0 0;text-shadow:0 2px 16px rgba(226,199,134,.22)}
 .zm-splash-line{height:2px;width:130px;margin:25px auto 0;background:rgba(225,197,135,.2);overflow:hidden;border-radius:4px}
 .zm-splash-line:after{content:"";display:block;width:45%;height:100%;background:#e1c582;box-shadow:0 0 12px #e1c582;animation:zmLoad 2.5s ease-in-out infinite}
 .zm-splash-listen{position:relative;z-index:3;margin:0 0 10px;padding:11px 20px;border:1px solid rgba(232,205,145,.75);border-radius:30px;background:rgba(230,198,125,.13);color:#f8edcf;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 22px rgba(0,0,0,.12)}
@@ -253,6 +254,7 @@ html.zm-splash-seen #zmSplash{display:none}
   <div class="zm-splash-bism" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
   <h1 class="zm-splash-title">ZULFIKAR MEDIA</h1>
   <p class="zm-splash-tag">العلم • الهداية • الدعوة</p>
+  <p class="zm-splash-english">Islamic knowledge for everyone</p>
   <div class="zm-splash-line" aria-hidden="true"></div>
  </div>
  <audio id="zmOpeningQuran" preload="auto" playsinline>
@@ -483,8 +485,30 @@ if ("serviceWorker" in navigator) {
   splash.classList.add('zm-splash-hide');
   setTimeout(()=>{splash.remove();},700);
  }
- // The main page remains covered until the complete ayah has finished.
- audio.addEventListener('ended',closeSplash,{once:true});
+ // After the complete Qur'an recitation, announce the brand slogan, then open the site.
+ function announceBrand(){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+   closeSplash();
+   return;
+  }
+  const announcement=new SpeechSynthesisUtterance('ZULFIKAR MEDIA. Islamic knowledge for everyone.');
+  announcement.lang='en-US';
+  announcement.rate=0.88;
+  announcement.pitch=0.92;
+  announcement.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+  const preferred=english.find(v=>/en-US/i.test(v.lang)&&/male|david|mark|guy|daniel|alex|google us english/i.test(v.name))
+   ||english.find(v=>/en-US/i.test(v.lang))
+   ||english.find(v=>/male|david|mark|guy|daniel|alex/i.test(v.name));
+  if(preferred)announcement.voice=preferred;
+  announcement.onstart=()=>{if(listen)listen.textContent='♪ ZULFIKAR MEDIA';};
+  announcement.onend=closeSplash;
+  announcement.onerror=closeSplash;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(announcement);
+ }
+ audio.addEventListener('ended',announceBrand,{once:true});
  audio.addEventListener('error',()=>{
   if(listen)listen.textContent='ድምፁ አልተጫነም — እንደገና ይሞክሩ';
  });
@@ -498,7 +522,7 @@ if ("serviceWorker" in navigator) {
  if(listen)listen.addEventListener('click',playRecitation);
  // Attempt autoplay; if blocked, the user can start it with the listen button.
  playRecitation();
-})();;
+})();;;
 </script>
 <script src="app-enhancements.js?v=1"></script>
 </body>
