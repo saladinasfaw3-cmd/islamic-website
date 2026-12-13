@@ -319,6 +319,31 @@ html.zm-splash-seen #zmSplash{display:none}
 
 <link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="app-enhancements.css?v=1">
+
+<style>
+.video-heritage{padding:62px 5%;background:linear-gradient(180deg,#f2f5ef 0%,#e8eee7 100%);position:relative;overflow:hidden}
+.video-heritage-wrap{max-width:1120px;margin:auto}
+.video-heritage-panel{min-height:330px;border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:24px;padding:clamp(25px,5vw,54px);background:radial-gradient(circle at 88% 12%,#d8b56a25,transparent 32%),linear-gradient(125deg,#071f1a 0%,#0b3027 58%,#164b3b 100%);box-shadow:0 20px 50px #0b30271c;border:1px solid #c7a45c55}
+.video-heritage-copy{position:relative;z-index:2}
+.video-heritage-kicker{display:inline-block;color:#e5c77f;font-size:12px;font-weight:800;letter-spacing:1.3px;margin-bottom:12px}
+.video-heritage-copy h2{color:#fff;font-size:clamp(27px,4vw,39px);margin:0 0 12px;font-weight:900}
+.video-heritage-copy p{color:#d7e3dc;line-height:1.9;margin:0;max-width:650px;font-size:15px}
+.video-heritage-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 23px}
+.video-heritage-tags span{border:1px solid #d8b56a55;color:#f0dfb9;border-radius:99px;padding:7px 12px;font-size:12px;background:#ffffff09}
+.video-heritage-cta{display:inline-flex;align-items:center;gap:13px;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,#e5c77f,#c69c4f);color:#102a22;text-decoration:none;font-weight:900;box-shadow:0 8px 22px #0003;transition:transform .2s,box-shadow .2s}
+.video-heritage-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0004}
+.video-heritage-copy small{display:block;color:#aebfb5;font-size:11px;margin-top:13px;line-height:1.7}
+.video-heritage-art{min-height:245px;display:grid;place-items:center;position:relative}
+.video-art-screen{width:min(100%,270px);aspect-ratio:1.18;border:1px solid #e6cb8a99;border-radius:24px;background:linear-gradient(145deg,#153e32,#081e19);box-shadow:0 18px 40px #0006,inset 0 0 30px #d8b56a12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:rotate(4deg);position:relative;z-index:1}
+.video-art-brand{font-size:22px;line-height:1.1;text-align:center;letter-spacing:3px;font-weight:900;color:#e5c77f}
+.video-art-play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e5c77f,#bd9146);color:#102a22;font-size:22px;padding-left:4px;box-shadow:0 0 0 9px #e5c77f20}
+.video-art-caption{font-family:serif;color:#f1dfb8;font-size:16px}
+.video-art-orbit{position:absolute;border:1px solid #d8b56a55;border-radius:50%;width:290px;height:190px;transform:rotate(-25deg)}
+.orbit-two{width:330px;height:220px;transform:rotate(35deg);border-color:#d8b56a30}
+.video-art-star{position:absolute;color:#e5c77f;font-size:28px}.star-one{top:22px;right:16px}.star-two{bottom:24px;left:12px}
+@media(max-width:720px){.video-heritage{padding:40px 5%}.video-heritage-panel{grid-template-columns:1fr;padding:27px 22px;gap:8px}.video-heritage-art{min-height:220px}.video-art-screen{width:230px}.video-art-orbit{width:250px;height:160px}.orbit-two{width:280px;height:185px}}
+</style>
+
 </head>
 
 <body>
@@ -404,6 +429,26 @@ html.zm-splash-seen #zmSplash{display:none}
   <div class="tools-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin-left:auto;margin-right:auto">
    <a class="tool-card" href="knowledge.html"><span class="tool-icon">🏛️</span><span class="tool-copy"><strong>የእውቀት ማዕከል</strong><small>የተለያዩ የእውቀት ምንጮችን ይመልከቱ</small></span><span class="tool-arrow">←</span></a>
    <a class="tool-card" href="library.html"><span class="tool-icon">📚</span><span class="tool-copy"><strong>ኢስላማዊ ቤተ-መጻሕፍት</strong><small>የእስላማዊ ኪታቦችን ያንብቡና ይፈልጉ</small></span><span class="tool-arrow">←</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="video-heritage" id="video-heritage" aria-labelledby="video-heritage-title">
+ <div class="video-heritage-wrap">
+  <div class="video-heritage-panel">
+   <div class="video-heritage-copy">
+    <span class="video-heritage-kicker">✦ مَرْئِيَّاتٌ عِلْمِيَّةٌ · ZULFIKAR MEDIA</span>
+    <h2 id="video-heritage-title">የቪድዮ ማዕከል</h2>
+    <p>የተለያዩ የእስልምና ደርሶችን፣ አጫጭር ማስታወሻዎችንና ጠቃሚ ትምህርቶችን በአንድ ማዕከል ያግኙ። ከYouTube፣ Facebook፣ TikTok እና Instagram የተሰበሰቡ ቪድዮዎችን ይከታተሉ።</p>
+    <div class="video-heritage-tags"><span>▶ YouTube</span><span>f Facebook</span><span>♪ TikTok</span><span>◎ Instagram</span></div>
+    <a class="video-heritage-cta" href="videos.html">ወደ ቪድዮ ማዕከሉ ይግቡ <span aria-hidden="true">←</span></a>
+    <small>ቪድዮዎቹን ለማጫወት አንዳንድ ጊዜ ወደ ዋናው መድረክ መሄድ ያስፈልጋል።</small>
+   </div>
+   <div class="video-heritage-art" aria-hidden="true">
+    <div class="video-art-orbit orbit-one"></div><div class="video-art-orbit orbit-two"></div>
+    <div class="video-art-screen"><div class="video-art-brand">ZULFIKAR<br>MEDIA</div><div class="video-art-play">▶</div><div class="video-art-caption">مَرْكَزُ الْمَرْئِيَّاتِ</div></div>
+    <span class="video-art-star star-one">✦</span><span class="video-art-star star-two">✧</span>
+   </div>
   </div>
  </div>
 </section>
