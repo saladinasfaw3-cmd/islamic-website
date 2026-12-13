@@ -219,6 +219,8 @@ html.zm-splash-seen #zmSplash{display:none}
 .zm-splash-tag{font-size:14px;letter-spacing:2px;color:rgba(246,240,220,.78);margin-top:9px}
 .zm-splash-line{height:2px;width:130px;margin:25px auto 0;background:rgba(225,197,135,.2);overflow:hidden;border-radius:4px}
 .zm-splash-line:after{content:"";display:block;width:45%;height:100%;background:#e1c582;box-shadow:0 0 12px #e1c582;animation:zmLoad 2.5s ease-in-out infinite}
+.zm-splash-listen{position:relative;z-index:3;margin:0 0 10px;padding:11px 20px;border:1px solid rgba(232,205,145,.75);border-radius:30px;background:rgba(230,198,125,.13);color:#f8edcf;font:600 14px inherit;cursor:pointer;box-shadow:0 4px 22px rgba(0,0,0,.12)}
+.zm-splash-listen:active{transform:scale(.97)}
 .zm-splash-skip{position:absolute;z-index:3;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid rgba(225,197,135,.45);background:rgba(255,255,255,.06);color:#f5e7bf;border-radius:30px;padding:9px 22px;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
 .zm-splash-hide{animation:zmFadeOut .65s ease forwards}
 @keyframes zmSpin{to{transform:rotate(405deg)}}
@@ -253,6 +255,10 @@ html.zm-splash-seen #zmSplash{display:none}
   <p class="zm-splash-tag">العلم • الهداية • الدعوة</p>
   <div class="zm-splash-line" aria-hidden="true"></div>
  </div>
+ <audio id="zmOpeningQuran" preload="auto" playsinline>
+  <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
+ </audio>
+ <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 አንቀፁን ያዳምጡ</button>
  <button class="zm-splash-skip" id="zmSplashSkip" type="button">ይዝለሉ · Skip</button>
 </div>
 <header>
@@ -468,16 +474,37 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
  const splash=document.getElementById('zmSplash');
- if(!splash||document.documentElement.classList.contains('zm-splash-seen'))return;
+ const audio=document.getElementById('zmOpeningQuran');
+ const listen=document.getElementById('zmSplashListen');
+ if(!audio)return;
  let closed=false;
  function closeSplash(){
-  if(closed)return;closed=true;
+  if(!splash||closed)return;closed=true;
   splash.classList.add('zm-splash-hide');
   setTimeout(()=>{splash.remove();},700);
  }
- document.getElementById('zmSplashSkip').addEventListener('click',closeSplash);
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- setTimeout(closeSplash,reduced?650:3400);
+ const skip=document.getElementById('zmSplashSkip');
+ if(skip)skip.addEventListener('click',closeSplash);
+ if(listen){
+  listen.addEventListener('click',()=>{
+   audio.play().then(()=>{
+    listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
+    setTimeout(closeSplash,1800);
+   }).catch(()=>{listen.textContent='ድምፁ አልተከፈተም — እንደገና ይሞክሩ';});
+  });
+ }
+ // Try to start the recitation as soon as the app opens.
+ audio.play().then(()=>{
+  if(listen)listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
+  if(splash&&!document.documentElement.classList.contains('zm-splash-seen')){
+   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   setTimeout(closeSplash,reduced?650:3400);
+  }
+ }).catch(()=>{
+  // Browsers often block sound until the user taps; keep the listen button visible.
+  if(listen)listen.hidden=false;
+ });
+ if(splash&&document.documentElement.classList.contains('zm-splash-seen'))closeSplash();
 })();
 </script>
 <script src="app-enhancements.js?v=1"></script>
