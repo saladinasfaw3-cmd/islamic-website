@@ -111,6 +111,7 @@ $('clearFindBtn').onclick=()=>{$('insideSearch').value='';$('findStatus').textCo
 $('insideSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('findBtn').click();if(e.key==='Escape')$('clearFindBtn').click();});
 $('librarySearch').addEventListener('input',renderList);$('categoryFilter').addEventListener('change',renderList);$('sortBooks').addEventListener('change',renderList);
 openDB().then(renderList).catch(()=>updateStatus('تعذر فتح مساحة حفظ الكتب. تأكد من استخدام HTTPS ثم أعد تحميل الصفحة.'));
+if('launchQueue' in window){window.launchQueue.setConsumer(async params=>{try{const handle=params.files&&params.files[0];if(!handle)return;const file=await handle.getFile();const transfer=new DataTransfer();transfer.items.add(file);$('bookFile').files=transfer.files;$('bookFile').dispatchEvent(new Event('change',{bubbles:true}));}catch(e){updateStatus('تعذر فتح الملف المرسل؛ اختره يدويًا من زر إضافة كتاب.');}});}
 window.addEventListener('beforeunload',closeUrl);
 window.addEventListener('storage',e=>{if(e.key==='zmReaderNight'){night=e.newValue==='1';document.body.classList.toggle('reading-night',night);}});
 })();
