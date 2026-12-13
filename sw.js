@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./ar/",
   "./ar/index.html",
   "./teachers.html",
+  "./learning-path.html",
   "./help.html",
   "./install.html",
   "./tasbih.html",
