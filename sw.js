@@ -1,11 +1,13 @@
-const CACHE_NAME = "zulfikar-media-v24";
+const CACHE_NAME = "zulfikar-media-v25";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./404.html",
   "./ar/",
   "./ar/index.html",
   "./teachers.html",
   "./help.html",
+  "./install.html",
   "./tasbih.html",
   "./ibadah.html",
   "./knowledge.html",
@@ -19,6 +21,7 @@ const APP_SHELL = [
   "./app-enhancements.js",
   "./manifest.webmanifest",
   "./zulfikar-logo-128.jpg",
+  "./app-icon.svg",
   "./islamic-architecture.svg"
 ];
 
@@ -34,11 +37,42 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+        keys.filter(key => key.startsWith("zulfikar-media-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      await cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    return await cache.match(request) || await cache.match("./") ||
+      new Response("ከመስመር ውጭ ነዎት። እባክዎ የተቀመጠ ገጽ ይክፈቱ።", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
+  }
+}
+
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    return await cache.match("./") || Response.error();
+  }
+}
 
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -47,15 +81,15 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(request).then(cached => cached || caches.match("./")))
-  );
+  if (request.mode === "navigate") {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
+  if (["style", "script", "image", "font"].includes(request.destination)) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
+
+  event.respondWith(networkFirst(request));
 });
