@@ -202,16 +202,16 @@ document.getElementById('subjectView').addEventListener('click',()=>{currentView
 document.getElementById('list').addEventListener('click',e=>{const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return String(value||'').toLowerCase().normalize('NFKC')
- .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,'')
+ .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
  .replace(/[أإآٱٲٳ]/g,'ا').replace(/[ؤئ]/g,'ء')
  .replace(/[ىی]/g,'ي').replace(/ک/g,'ك').replace(/ة/g,'ه')
  .replace(/[ۀ]/g,'ه').replace(/[پ]/g,'ب').replace(/[چ]/g,'ج').replace(/[ژ]/g,'ز').replace(/[گ]/g,'ك')
- .replace(/[\\u200e\\u200f\\u202a-\\u202e]/g,'')
+ .replace(/[\u200e\u200f\u202a-\u202e]/g,'')
  .replace(/[ሐኀ]/g,'ሀ').replace(/[ሑኁ]/g,'ሁ').replace(/[ሒኂ]/g,'ሂ').replace(/[ሓኃ]/g,'ሃ').replace(/[ሔኄ]/g,'ሄ').replace(/[ሕኅ]/g,'ህ').replace(/[ሖኆ]/g,'ሆ')
  .replace(/[ሠ]/g,'ሰ').replace(/[ሡ]/g,'ሱ').replace(/[ሢ]/g,'ሲ').replace(/[ሣ]/g,'ሳ').replace(/[ሤ]/g,'ሴ').replace(/[ሥ]/g,'ስ').replace(/[ሦ]/g,'ሶ')
  .replace(/[ፀ]/g,'ጸ').replace(/[ፁ]/g,'ጹ').replace(/[ፂ]/g,'ጺ').replace(/[ፃ]/g,'ጻ').replace(/[ፄ]/g,'ጼ').replace(/[ፅ]/g,'ጽ').replace(/[ፆ]/g,'ጾ')
  .replace(/[ዐ]/g,'አ').replace(/[ዑ]/g,'ኡ').replace(/[ዒ]/g,'ኢ').replace(/[ዓ]/g,'አ').replace(/[ዔ]/g,'ኤ').replace(/[ዕ]/g,'እ').replace(/[ዖ]/g,'ኦ')
- .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 const teacherAliases=const teacherAliases=[
  ["ሸይኽ ኢልያስ አሕመድ","ሸይኽ ኢልያስ ኢልያስ አሕመድ ኡስታዝ ኢልያስ"],
@@ -301,22 +301,22 @@ function expandIntent(query){
  const addForms=forms=>expanded.push(...forms.map(normalizeText).filter(Boolean));
  for(const group of intentGroups){
   const forms=group.map(normalizeText);
-  if(forms.some(form=>form===query||form.split(/\\s+/).includes(query)))addForms(group);
+  if(forms.some(form=>form===query||form.split(/\s+/).includes(query)))addForms(group);
  }
  for(const group of bookTitleVariants){
   const forms=group.map(normalizeText);
-  if(forms.some(form=>form===query||form.split(/\\s+/).includes(query)))addForms(group);
+  if(forms.some(form=>form===query||form.split(/\s+/).includes(query)))addForms(group);
  }
  for(const [arabic,amharic] of titleAliases){
-  const ar=normalizeText(arabic),am=normalizeText(amharic),amWords=am.split(/\\s+/);
-  if(ar===query||ar.split(/\\s+/).includes(query)||amWords.includes(query)||am===query){
-   expanded.push(ar,...ar.split(/\\s+/),...amWords);
+  const ar=normalizeText(arabic),am=normalizeText(amharic),amWords=am.split(/\s+/);
+  if(ar===query||ar.split(/\s+/).includes(query)||amWords.includes(query)||am===query){
+   expanded.push(ar,...ar.split(/\s+/),...amWords);
   }
  }
  for(const [teacher,spoken] of teacherAliases.concat(arabicTeacherAliases)){
   const name=normalizeText(teacher),alias=normalizeText(spoken);
-  if(name===query||name.split(/\\s+/).includes(query)||alias===query||alias.split(/\\s+/).includes(query)){
-   expanded.push(name,...name.split(/\\s+/),alias,...alias.split(/\\s+/));
+  if(name===query||name.split(/\s+/).includes(query)||alias===query||alias.split(/\s+/).includes(query)){
+   expanded.push(name,...name.split(/\s+/),alias,...alias.split(/\s+/));
   }
  }
  return [...new Set(expanded.filter(Boolean))];
@@ -335,7 +335,7 @@ function editDistance(a,b){
 }
 function fuzzyContains(text,term){
  if(!term)return false;
- const words=text.split(/\\s+/).filter(Boolean);
+ const words=text.split(/\s+/).filter(Boolean);
  if(text.includes(term))return true;
  if(term.length<4)return words.includes(term);
  const limit=term.length>=8?2:1;
