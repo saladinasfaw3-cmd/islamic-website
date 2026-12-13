@@ -9,14 +9,14 @@ h1,h2{color:#174638}.intro{text-align:center;padding:25px 0}.search{width:100%;p
 .teacher{background:white;border:1px solid #e3e8e1;border-radius:10px;margin:12px 0;padding:16px 20px}
 .teacher h2{font-size:19px;margin:0}.teacher summary{cursor:pointer;font-weight:bold;color:#174638}
 ul{padding-right:24px}li{margin:5px 0}li a{color:#17634a;text-decoration:none}li a:hover{text-decoration:underline}.voice-box{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:20px;margin:0 0 22px;text-align:center;box-shadow:0 5px 18px #102e270d}.voice-box strong{color:#174638;font-size:19px}.voice-box p{color:#68766e;margin:6px 0}.voice-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:13px 0}.voice-actions button,.voice-actions select{border:0;border-radius:7px;padding:11px 15px;font-size:15px}.voice-actions button{background:#174638;color:white}.voice-actions button:last-child{background:#e9eee8;color:#174638}.voice-actions select{border:1px solid #d7ded8;background:#fff;color:#243a32}#assistantReply{font-weight:bold;color:#174638}#assistantResults{text-align:right;margin-top:12px}#assistantResults a{display:block;background:#f3f6f1;border:1px solid #e1e8df;border-radius:7px;padding:9px 12px;margin:7px 0;color:#17634a;text-decoration:none}#assistantResults a:hover{background:#e9eee8}.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.lesson-actions a,.lesson-actions button{font:inherit;font-size:13px;border:1px solid #dce6dc;border-radius:7px;padding:6px 10px;background:#f3f6f1;color:#17634a;text-decoration:none;cursor:pointer}.lesson-actions button{background:#174638;color:#fff;border-color:#174638}.telegram-preview{margin-top:10px;padding:10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px;overflow:hidden}.telegram-preview[hidden]{display:none}.telegram-preview iframe{max-width:100%!important}
-.count{color:#78847c;font-size:13px}.note{background:#e9eee8;padding:18px;border-radius:8px;margin-top:30px}
+.view-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.view-switch button{border:1px solid #cbd8ce;border-radius:8px;padding:10px 16px;background:#fff;color:#174638;font:inherit;cursor:pointer}.view-switch button.view-active{background:#174638;color:#fff;border-color:#174638}.book-teacher{margin:8px 0;padding:10px 12px;background:#f7f8f5;border-radius:8px}.book-teacher strong{display:block;color:#174638;margin-bottom:4px}.count{color:#78847c;font-size:13px}.note{background:#e9eee8;padding:18px;border-radius:8px;margin-top:30px}
 footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 </style></head><body>
 <header><strong>ZULFIKAR MEDIA</strong><a href="index.html">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
 <section class="voice-box"><strong>🎙️ ZULFIKAR MEDIA የድምፅ ረዳት</strong><p>የመምህሩን ስም፣ የኪታቡን ስም ወይም የትምህርቱን ዘርፍ በአማርኛ ወይም በዓረብኛ ይናገሩ።</p><div class="voice-actions"><select id="assistantLang"><option value="am-ET">አማርኛ</option><option value="ar-SA">العربية</option></select><button type="button" id="assistantMic">🎤 ተናገር</button><button type="button" id="assistantStop">አቁም</button></div><p id="assistantVoiceStatus" aria-live="polite">ማይክሮፎኑን ተጭነው ይናገሩ።</p><p id="assistantReply" aria-live="polite"></p><div id="assistantResults" aria-live="polite"></div></section><input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
 <p id="searchStatus" aria-live="polite" style="color:#64756c;font-size:14px;margin:-14px 0 18px"></p>
-<div id="list"></div>
+<div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button></div><div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer>ZULFIKAR MEDIA • العلم والدعوة</footer>
 <script>
@@ -89,21 +89,32 @@ const T=[
 ["አቡ ጁነይድ ሳላህ አሕመድ",[["كشف الشبهات",7904,1]]],
 ["ሸይኽ ሙሐመድ አማን አልጃሚ",[["شرح كتاب التوحيد",13409],["الواجبات المتحتمات على كل مسلم",13460],["شرح كتاب القواعد المثلى",13467],["شرح العقيدة الواسطية",13485],["شرح كتاب قرة عيون الموحدين",13521],["شرح العقيدة التدمرية",13553],["شرح الأصول الثلاثة والقواعد الأربعة وشروط الصلاة",13588],["شرح العقيدة الحموية",13600],["شرح العقيدة التدمرية",13631]]]
 ];
+let currentView='teacher';
+function lessonMarkup(x){return '<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">🔊 ድምፁን በቴሌግራም ስማ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
 function render(){
- document.getElementById('list').innerHTML=T.map((t,i)=>{
-  const grouped=new Map();
-  t[1].forEach(x=>{
-   const key=normalizeText(x[0]);
-   if(!grouped.has(key))grouped.set(key,{title:x[0],lessons:[]});
-   grouped.get(key).lessons.push(x);
-  });
-  const entries=[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar'));
-  return '<details class="teacher"><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች • '+entries.length+' ኪታቦች)</span></summary><ul>'+
-   entries.map(group=>'<li><strong>'+group.title+'</strong>'+(group.lessons.length>1?' <span class="count">('+group.lessons.length+' ልጥፎች)</span>':'')+
-    group.lessons.map(x=>'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">🔊 ድምፁን በቴሌግራም ስማ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>').join('')+'</li>').join('')+
-   '</ul></details>';
- }).join('');
+ const list=document.getElementById('list');
+ if(currentView==='teacher'){
+  list.innerHTML=T.map(t=>{
+   const grouped=new Map();
+   t[1].forEach(x=>{const key=normalizeText(x[0]);if(!grouped.has(key))grouped.set(key,{title:x[0],lessons:[]});grouped.get(key).lessons.push(x);});
+   const entries=[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar'));
+   return '<details class="teacher"><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች • '+entries.length+' ኪታቦች)</span></summary><ul>'+
+    entries.map(g=>'<li><strong>'+g.title+'</strong>'+(g.lessons.length>1?' <span class="count">('+g.lessons.length+' ልጥፎች)</span>':'')+g.lessons.map(lessonMarkup).join('')+'</li>').join('')+'</ul></details>';
+  }).join('');
+ }else{
+  const books=new Map();
+  T.forEach(t=>t[1].forEach(x=>{const key=normalizeText(x[0]);if(!books.has(key))books.set(key,{title:x[0],entries:[]});books.get(key).entries.push({teacher:t[0],lesson:x});}));
+  list.innerHTML=[...books.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar')).map(g=>
+   '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
+   g.entries.map(e=>'<div class="book-teacher"><strong>'+e.teacher+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
+  ).join('');
+ }
+ document.getElementById('teacherView').classList.toggle('view-active',currentView==='teacher');
+ document.getElementById('bookView').classList.toggle('view-active',currentView==='book');
+ searchLessons();
 }
+document.getElementById('teacherView').addEventListener('click',()=>{currentView='teacher';render();});
+document.getElementById('bookView').addEventListener('click',()=>{currentView='book';render();});
 document.getElementById('list').addEventListener('click',e=>{const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
