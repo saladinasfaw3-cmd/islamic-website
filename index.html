@@ -494,7 +494,7 @@ if ("serviceWorker" in navigator) {
    closeSplash();
    return;
   }
-  const maleName=/\\b(david|mark|guy|daniel|alex|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|male)\\b/i;
+  const maleName=/(david|mark|guy|daniel|alex|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|male)/i;
   function chooseMaleVoice(){
    const voices=synth.getVoices();
    return voices.find(v=>/^en(-|_)/i.test(v.lang)&&maleName.test(v.name))||null;
