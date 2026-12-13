@@ -7,24 +7,10 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#f7f6f0",
   "theme_color": "#0c2922",
-  "categories": [
-    "education",
-    "books",
-    "reference"
-  ],
-  "icons": [
-    {
-      "src": "app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "categories": ["education", "books", "reference"],
+  "icons": [{"src":"app-icon.svg?v=2","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
