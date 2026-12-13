@@ -8,6 +8,7 @@
 <style>
 :root{--g:#0c2922;--g2:#174638;--gold:#e4c47b;--paper:#f7f6f0;--ink:#1b3028;--muted:#64746c;--line:#dce4dc}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Ethiopic",sans-serif;line-height:1.65}header{background:var(--g);color:white;padding:18px 16px;text-align:center}header a{color:var(--gold);text-decoration:none}main{max-width:980px;margin:auto;padding:20px 14px 60px}.intro{text-align:center;margin:12px 0 22px}.intro h1{color:var(--g)}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px}.tabs button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--g);color:white;font-weight:700;white-space:nowrap}.tabs button[aria-selected=true]{background:#c49b48;color:#172b23}.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px #102a1c0a}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-weight:700;font-size:14px}.field input,.field select{min-height:44px;border:1px solid #bfcfc3;border-radius:9px;padding:9px;font-size:16px;background:white;color:#172b23}.muted{color:var(--muted);font-size:13px}.prayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:14px}.prayers div{background:#eef4ee;border-radius:12px;padding:12px;text-align:center}.prayers b{display:block;font-size:19px;color:var(--g)}.qibla{text-align:center;padding:18px}.compass{width:170px;height:170px;margin:14px auto;border:5px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff,#eaf0e8);position:relative}.needle{font-size:65px;display:block;transform:rotate(0deg);color:#b38b38;transition:transform .3s}.arabic{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:28px;line-height:2.1;text-align:right;direction:rtl}.ayah{padding:12px 0;border-bottom:1px solid var(--line)}.ayah small{color:var(--muted)}.result{background:#eff5ef;padding:13px;border-radius:10px;margin-top:12px;font-weight:700}.warn{background:#fff6df;padding:12px;border-radius:10px}.hidden{display:none!important}a{color:#176044}@media(max-width:480px){main{padding:12px 10px}.panel{padding:13px}.tabs button{padding:10px;font-size:13px}}
+ .compass{overflow:hidden}.compass:before{content:"N";position:absolute;top:5px;font-size:12px;font-weight:bold;color:#174638}.compass:after{content:"S";position:absolute;bottom:5px;font-size:12px;font-weight:bold;color:#64746c}.needle{transform-origin:50% 50%;will-change:transform}.compass-sensor-on{box-shadow:0 0 0 5px #dcebdc,0 0 24px #17463835}
 </style>
 </head>
 <body>
@@ -28,7 +29,7 @@
 <p style="margin-top:12px"><button class="btn" id="loadPrayer">ሰዓቱን አሳይ</button></p><p id="hijri" class="result">የሂጅሪ ቀን ለማየት ሰዓቱን ያስመጡ።</p><div id="prayerTimes" class="prayers"></div><p id="prayerStatus" class="muted" aria-live="polite"></p>
 <p class="warn">ማስታወሻ፦ ይህ የስሌት ውጤት ነው። ከአካባቢዎ መስጂድ ወይም ከታመነ የአካባቢ የሶላት ቀን መቁጠሪያ ጋር ያረጋግጡ። አሁን የአዛን ኖትፊኬሽን በጀርባ አይልክም።</p>
 </section>
-<section class="panel" id="qibla"><h2>የቂብላ አቅጣጫ</h2><p>በላይ ያለውን ከተማ አስገብተው የሶላት ሰዓትን ካስመጡ በኋላ የቂብላ አቅጣጫውን ያሳያል።</p><div class="qibla"><div class="compass"><span class="needle" id="needle">↑</span></div><h2 id="qiblaDegree">—</h2><p id="qiblaText" class="muted">የከተማ መረጃ እየተጠበቀ ነው።</p></div><p class="warn">ይህ የአቅጣጫ ማመልከቻ ነው፤ ኮምፓስ ሴንሰርና የማያ ካሊብሬሽን አሁን አልተገናኙም።</p></section>
+<section class="panel" id="qibla"><h2>የቂብላ አቅጣጫ</h2><p>በላይ ያለውን ከተማ አስገብተው የሶላት ሰዓትን ካስመጡ በኋላ የቂብላ አቅጣጫውን ያሳያል።</p><div class="qibla"><div class="compass" id="compassFace"><span class="needle" id="needle">↑</span></div><h2 id="qiblaDegree">—</h2><p id="qiblaText" class="muted">የከተማ መረጃ እየተጠበቀ ነው።</p><p style="margin:14px 0"><button class="btn" id="enableCompass" type="button">🧭 ኮምፓስን አገናኝ</button></p><p id="compassStatus" class="muted" role="status" aria-live="polite">የስልኩን ኮምፓስ ለማገናኘት ከላይ ያለውን ቁልፍ ይጫኑ።</p><button class="btn" id="calibrateCompass" type="button" style="background:#e9eee8;color:#174638">ኮምፓሱን አስተካክል</button></div><p class="warn">ማስታወሻ፦ ሴንሰሩ ከተገናኘ በኋላ ስልኩን በአግድም ይያዙ። አቅጣጫው ከተዛባ ስልኩን በአየር ላይ በ8 ቅርጽ ጥቂት ጊዜ ያንቀሳቅሱ፤ ከማግኔት፣ ስፒከርና ብረታ ብረት ያርቁት። የካሊብሬሽን ሂደቱ በስልኩ ሴንሰር/ኦፕሬቲንግ ሲስተም ይቆጣጠራል።</p></section>
 <section class="panel" id="quran"><h2>የቁርአን አንባቢ</h2><div class="grid"><div class="field"><label for="surah">ሱራ ይምረጡ</label><select id="surah"><option>እየጫነ ነው…</option></select></div><div class="field"><label for="translation">ትርጉም (ካለ)</label><select id="translation"><option value="">ዓረብኛ ብቻ</option></select></div></div><p style="margin:12px 0"><button class="btn" id="loadSurah">ሱራውን አሳይ</button></p><div id="quranStatus" class="muted" aria-live="polite">የቁርአን ጽሑፍ ከአገልጋዩ ይጫናል፤ ኢንተርኔት ያስፈልጋል።</div><div id="quranText"></div><p class="muted">የዓረብኛ ጽሑፍ ምንጭ፦ <a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil Project</a> / AlQuran Cloud API. የTanzil የጽሑፍ ፈቃድ ጽሑፉን መቀየር አይፈቅድም። የትርጉም ወይም የተፍሲር ጽሑፍ እንደ ቁርአን አይቆጠርም።</p></section>
 <section class="panel" id="zakat"><h2>የዘካ ግምት ማስያ</h2><p class="muted">የንብረት ዋጋዎችን በብር ያስገቡ። የወርቅ/ብር ግራም ዋጋን ዛሬ ካለው የገበያ ዋጋ ይሙሉ።</p>
 <div class="grid">
@@ -49,7 +50,55 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 let lastCoords=null;
 const dateStr=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()};
 $('loadPrayer').addEventListener('click',async()=>{const city=$('city').value.trim(),country=$('country').value.trim();if(!city||!country){$('prayerStatus').textContent='ከተማና አገር ያስገቡ።';return;}$('prayerStatus').textContent='በመጫን ላይ…';$('prayerTimes').innerHTML='';try{const url='https://api.aladhan.com/v1/timingsByCity/'+dateStr()+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+$('method').value+'&school='+$('school').value;const r=await fetch(url);if(!r.ok)throw Error('API');const j=await r.json();if(j.code!==200)throw Error('API');const d=j.data;const keys=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];$('prayerTimes').innerHTML=keys.map(k=>'<div>'+({Fajr:'ፈጅር',Sunrise:'ፀሐይ መውጫ',Dhuhr:'ዙህር',Asr:'ዐስር',Maghrib:'መግሪብ',Isha:'ዒሻ'}[k])+'<b>'+d.timings[k].split(' ')[0]+'</b></div>').join('');$('hijri').textContent='የሂጅሪ ቀን፦ '+d.date.hijri.day+' '+d.date.hijri.month.ar+' '+d.date.hijri.year+' ሂጅሪ';lastCoords={lat:d.meta.latitude,lon:d.meta.longitude};$('prayerStatus').textContent='የስሌት ዘዴ፦ '+d.meta.method.name+' • ቀን፦ '+d.date.readable;loadQibla();}catch(e){$('prayerStatus').textContent='የሶላት ሰዓት መጫን አልተቻለም። ከተማውን ወይም ኢንተርኔትን ያረጋግጡ።';}});
-async function loadQibla(){if(!lastCoords)return;try{const r=await fetch('https://api.aladhan.com/v1/qibla/'+lastCoords.lat+'/'+lastCoords.lon);const j=await r.json();const deg=j.data.direction;$('qiblaDegree').textContent=deg.toFixed(1)+'° ከሰሜን';$('needle').style.transform='rotate('+deg+'deg)';$('qiblaText').textContent='ከ '+$('city').value+' ወደ ካዕባ ያለው አቅጣጫ።';}catch(e){$('qiblaText').textContent='የቂብላ መረጃ አልተገኘም።';}}
+async function loadQibla(){if(!lastCoords)return;try{const r=await fetch('https://api.aladhan.com/v1/qibla/'+lastCoords.lat+'/'+lastCoords.lon);if(!r.ok)throw Error('API');const j=await r.json();const deg=Number(j.data.direction);if(!Number.isFinite(deg))throw Error('bearing');qiblaBearing=deg;$('qiblaDegree').textContent=deg.toFixed(1)+'° ከሰሜን';$('qiblaText').textContent='ከ '+$('city').value+' ወደ ካዕባ ያለው አቅጣጫ።';paintCompass();}catch(e){$('qiblaText').textContent='የቂብላ መረጃ አልተገኘም።';}}
+let qiblaBearing=null,deviceHeading=null,compassListening=false,lastHeading=null;
+function normDeg(n){return ((n%360)+360)%360;}
+function paintCompass(){
+ if(qiblaBearing===null)return;
+ const relative=deviceHeading===null?qiblaBearing:normDeg(qiblaBearing-deviceHeading);
+ $('needle').style.transform='rotate('+relative+'deg)';
+}
+function orientationHandler(e){
+ let heading=null;
+ if(typeof e.webkitCompassHeading==='number'&&Number.isFinite(e.webkitCompassHeading)){
+  heading=e.webkitCompassHeading;
+ }else if(typeof e.alpha==='number'&&Number.isFinite(e.alpha)){
+  heading=normDeg(360-e.alpha+(Number(screen.orientation&&screen.orientation.angle)||0));
+ }
+ if(heading===null)return;
+ if(typeof e.webkitCompassAccuracy==='number'&&e.webkitCompassAccuracy<0){
+  $('compassStatus').textContent='የኮምፓስ ትክክለኛነት አልተገኘም፤ ስልኩን በ8 ቅርጽ ያንቀሳቅሱ።';
+ }
+ if(lastHeading!==null){
+  let delta=((heading-lastHeading+540)%360)-180;
+  heading=normDeg(lastHeading+delta*.28);
+ }
+ lastHeading=heading;deviceHeading=heading;paintCompass();
+ $('compassStatus').textContent='🟢 ኮምፓሱ ተገናኝቷል • የስልኩ አቅጣጫ፦ '+Math.round(heading)+'°';
+ $('compassFace').classList.add('compass-sensor-on');
+}
+async function enableCompass(){
+ const status=$('compassStatus');
+ if(!('DeviceOrientationEvent' in window)){status.textContent='ይህ መሣሪያ የአቅጣጫ ሴንሰርን አይደግፍም። ዲግሪውን ብቻ መጠቀም ይችላሉ።';return;}
+ try{
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission!=='granted'){status.textContent='የሴንሰር ፈቃድ አልተሰጠም። በአሳሹ ፈቃድ ይፍቀዱ።';return;}
+  }
+  if(compassListening)return;
+  window.addEventListener('deviceorientation',orientationHandler,true);
+  window.addEventListener('deviceorientationabsolute',orientationHandler,true);
+  compassListening=true;
+  status.textContent='ሴንሰሩን በመፈለግ ላይ… ስልኩን በቀስታ ያንቀሳቅሱ።';
+  setTimeout(()=>{if(deviceHeading===null)status.textContent='የኮምፓስ መረጃ አልተገኘም። የስልኩን Location/Sensors ያብሩ፣ Chrome ውስጥ ይክፈቱ እና እንደገና ይሞክሩ።';},4500);
+ }catch(err){status.textContent='ሴንሰሩን ማገናኘት አልተቻለም። የአሳሹን ፈቃድ ያረጋግጡ።';}
+}
+$('enableCompass').addEventListener('click',enableCompass);
+$('calibrateCompass').addEventListener('click',()=>{
+ lastHeading=null;
+ $('compassStatus').textContent='ካሊብሬሽን፦ ስልኩን ከማግኔትና ብረት አርቀው በአየር ላይ በ8 ቅርጽ 3–5 ጊዜ ያንቀሳቅሱ። ከዚያ በአግድም ይያዙት።';
+});
+
 $('calcZakat').addEventListener('click',()=>{const n=id=>Math.max(0,Number($(id).value)||0);const total=Math.max(0,n('cash')+n('goldValue')+n('silverValue')+n('trade')-n('debts'));const nisab=$('nisabType').value==='gold'?85*n('goldGram'):595*n('silverGram');if(!nisab){$('zakatResult').textContent='የተመረጠውን የወርቅ/ብር የ1 ግራም ዋጋ ያስገቡ።';return;}const due=total>=nisab?total*.025:0;$('zakatResult').textContent='የዘካ ሀብት ግምት፦ '+total.toLocaleString('en-US')+' ብር • ኒሳብ፦ '+nisab.toLocaleString('en-US')+' ብር • '+(due?'የ2.5% ግምት ዘካ፦ '+due.toLocaleString('en-US',{maximumFractionDigits:2})+' ብር':'ከተሞላው መረጃ ኒሳብ አልደረሰም።');});
 async function initQuran(){try{const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();$('surah').innerHTML=j.data.map(s=>'<option value="'+s.number+'">'+s.number+'. '+s.name+' — '+s.englishName+'</option>').join('');const e=await fetch('https://api.alquran.cloud/v1/edition?format=text&language=am');const ej=await e.json();$('translation').innerHTML='<option value="">ዓረብኛ ብቻ</option>'+(ej.data||[]).filter(x=>x.type==='translation').map(x=>'<option value="'+x.identifier+'">'+x.name+'</option>').join('');$('quranStatus').textContent='ሱራ ይምረጡ።';}catch(e){$('quranStatus').textContent='የሱራ ዝርዝር አልተጫነም። ኢንተርኔትን ያረጋግጡ።';}}
 $('loadSurah').addEventListener('click',async()=>{const id=$('surah').value;if(!id)return;$('quranStatus').textContent='ሱራውን በመጫን ላይ…';$('quranText').innerHTML='';try{const editions=['quran-uthmani'];if($('translation').value)editions.push($('translation').value);const r=await fetch('https://api.alquran.cloud/v1/surah/'+id+'/editions/'+editions.join(','));const j=await r.json();if(j.code!==200)throw Error('API');const ar=j.data.find(x=>x.edition.identifier==='quran-uthmani');const tr=j.data.find(x=>x.edition.identifier!== 'quran-uthmani');$('quranText').innerHTML=ar.ayahs.map((a,i)=>'<div class="ayah"><small>﴿'+a.numberInSurah+'﴾</small><div class="arabic" lang="ar" dir="rtl" translate="no">'+a.text+'</div>'+(tr?'<p>'+tr.ayahs[i].text+'</p>':'')+'</div>').join('');$('quranStatus').textContent=ar.name+' • '+ar.ayahs.length+' አያዎች'+(tr?' • '+tr.name:'');}catch(e){$('quranStatus').textContent='የሱራውን ጽሑፍ መጫን አልተቻለም።';}});
