@@ -392,10 +392,30 @@ assistantMic.addEventListener('click',()=>{
  document.getElementById('assistantResults').innerHTML='';
  assistantRecognition.onstart=()=>setListening(true);
  assistantRecognition.onresult=e=>{
-  const transcript=e.results[0]&&e.results[0][0]?e.results[0][0].transcript.trim():'';
-  if(!transcript){assistantVoiceStatus.textContent='ድምፁ በትክክል አልተለየም። እንደገና ይሞክሩ።';return;}
+  const alternatives=Array.from(e.results[0]||[])
+   .map(item=>item.transcript.trim()).filter(Boolean);
+  if(!alternatives.length){assistantVoiceStatus.textContent='ድምፁ በትክክል አልተለየም። እንደገና ይሞክሩ።';return;}
+  function candidateScore(candidate){
+   const terms=normalizeText(candidate).split(/\\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
+   if(!terms.length)return 0;
+   const groups=terms.map(expandIntent);
+   let score=0;
+   T.forEach(teacher=>{
+    const teacherMatch=matchesQuery(teacher[0],groups);
+    let lessonMatches=0;
+    teacher[1].forEach(lesson=>{if(matchesQuery(lesson[0],groups))lessonMatches++;});
+    if(teacherMatch)score+=Math.max(1,lessonMatches);
+    else score+=lessonMatches;
+   });
+   return score;
+  }
+  let transcript=alternatives[0],bestScore=candidateScore(transcript);
+  alternatives.slice(1).forEach(candidate=>{
+   const score=candidateScore(candidate);
+   if(score>bestScore){transcript=candidate;bestScore=score;}
+  });
   document.getElementById('q').value=transcript;
-  assistantVoiceStatus.textContent='የተሰማው፦ '+transcript;
+  assistantVoiceStatus.textContent='የተሰማው፦ '+transcript+(alternatives.length>1?' (ከተለያዩ የድምፅ ግምቶች የተመረጠ)':'');
   searchLessons(true);
  };
  assistantRecognition.onerror=e=>{
