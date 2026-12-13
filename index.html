@@ -259,7 +259,6 @@ html.zm-splash-seen #zmSplash{display:none}
   <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
  </audio>
  <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 አንቀፁን ያዳምጡ</button>
- <button class="zm-splash-skip" id="zmSplashSkip" type="button">ይዝለሉ · Skip</button>
 </div>
 <header>
 <a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="text-decoration:none">ZULFIKAR MEDIA</a>
@@ -476,36 +475,30 @@ if ("serviceWorker" in navigator) {
  const splash=document.getElementById('zmSplash');
  const audio=document.getElementById('zmOpeningQuran');
  const listen=document.getElementById('zmSplashListen');
- if(!audio)return;
+ if(!audio||!splash)return;
  let closed=false;
  function closeSplash(){
-  if(!splash||closed)return;closed=true;
+  if(closed)return;
+  closed=true;
   splash.classList.add('zm-splash-hide');
   setTimeout(()=>{splash.remove();},700);
  }
- const skip=document.getElementById('zmSplashSkip');
- if(skip)skip.addEventListener('click',closeSplash);
- if(listen){
-  listen.addEventListener('click',()=>{
-   audio.play().then(()=>{
-    listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
-    setTimeout(closeSplash,1800);
-   }).catch(()=>{listen.textContent='ድምፁ አልተከፈተም — እንደገና ይሞክሩ';});
+ // The main page remains covered until the complete ayah has finished.
+ audio.addEventListener('ended',closeSplash,{once:true});
+ audio.addEventListener('error',()=>{
+  if(listen)listen.textContent='ድምፁ አልተጫነም — እንደገና ይሞክሩ';
+ });
+ function playRecitation(){
+  audio.play().then(()=>{
+   if(listen)listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
+  }).catch(()=>{
+   if(listen)listen.textContent='🔊 አንቀፁን ያዳምጡ';
   });
  }
- // Try to start the recitation as soon as the app opens.
- audio.play().then(()=>{
-  if(listen)listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
-  if(splash){
-   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   setTimeout(closeSplash,reduced?650:3400);
-  }
- }).catch(()=>{
-  // Browsers often block sound until the user taps; keep the listen button visible.
-  if(listen)listen.hidden=false;
- });
-
-})();
+ if(listen)listen.addEventListener('click',playRecitation);
+ // Attempt autoplay; if blocked, the user can start it with the listen button.
+ playRecitation();
+})();;
 </script>
 <script src="app-enhancements.js?v=1"></script>
 </body>
