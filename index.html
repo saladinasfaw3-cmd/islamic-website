@@ -485,23 +485,51 @@ if ("serviceWorker" in navigator) {
   splash.classList.add('zm-splash-hide');
   setTimeout(()=>{splash.remove();},700);
  }
- // After the complete Qur'an recitation, announce the brand slogan, then open the site.
+ // After the complete Qur'an recitation, use a clearly male voice only.
+ // Browser voice lists do not expose reliable gender metadata, so accept only
+ // well-known masculine voice names; never fall back to an arbitrary voice.
  function announceBrand(){
-  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+  const synth=window.speechSynthesis;
+  if(!synth||!('SpeechSynthesisUtterance' in window)){
    closeSplash();
    return;
   }
+  const maleName=/\\b(david|mark|guy|daniel|alex|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|male)\\b/i;
+  function chooseMaleVoice(){
+   const voices=synth.getVoices();
+   return voices.find(v=>/^en(-|_)/i.test(v.lang)&&maleName.test(v.name))||null;
+  }
+  let preferred=chooseMaleVoice();
+  if(!preferred){
+   // Some Android/Chrome devices populate voices asynchronously.
+   let settled=false;
+   const finishWithoutFemaleVoice=()=>{
+    if(settled)return;
+    settled=true;
+    synth.removeEventListener('voiceschanged',retryVoice);
+    closeSplash();
+   };
+   const retryVoice=()=>{
+    if(settled)return;
+    const loaded=chooseMaleVoice();
+    if(!loaded)return;
+    settled=true;
+    synth.removeEventListener('voiceschanged',retryVoice);
+    speakWithMaleVoice(loaded);
+   };
+   synth.addEventListener('voiceschanged',retryVoice);
+   window.setTimeout(finishWithoutFemaleVoice,3500);
+   return;
+  }
+  speakWithMaleVoice(preferred);
+ }
+ function speakWithMaleVoice(voice){
   const announcement=new SpeechSynthesisUtterance('ZULFIKAR MEDIA. Islamic knowledge for everyone.');
-  announcement.lang='en-US';
-  announcement.rate=0.88;
-  announcement.pitch=0.92;
+  announcement.voice=voice;
+  announcement.lang=voice.lang||'en-US';
+  announcement.rate=0.82;
+  announcement.pitch=0.78;
   announcement.volume=1;
-  const voices=window.speechSynthesis.getVoices();
-  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
-  const preferred=english.find(v=>/en-US/i.test(v.lang)&&/male|david|mark|guy|daniel|alex|google us english/i.test(v.name))
-   ||english.find(v=>/en-US/i.test(v.lang))
-   ||english.find(v=>/male|david|mark|guy|daniel|alex/i.test(v.name));
-  if(preferred)announcement.voice=preferred;
   announcement.onstart=()=>{if(listen)listen.textContent='♪ ZULFIKAR MEDIA';};
   announcement.onend=closeSplash;
   announcement.onerror=closeSplash;
