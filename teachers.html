@@ -69,7 +69,7 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 }
 
 \n.lesson-status{display:inline-flex;align-items:center;gap:5px;margin:7px 0 2px;padding:3px 10px;border:1px solid #c8ddcb;border-radius:20px;background:#edf6ee;color:#23623d;font-size:12px;font-weight:700}\n
-.subject-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;border:0;background:transparent;color:#174638;font:700 18px Arial,sans-serif;text-align:right;cursor:pointer}.subject-toggle .count{font-size:13px;font-weight:600}.subject-category>ul{display:block!important;visibility:visible!important}.subject-tools{margin:8px 0 4px;padding:8px 10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px}.subject-tools>summary{cursor:pointer;color:#52685c;font-size:13px;font-weight:600}.subject-category li{padding:12px 0}
+.subject-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;border:0;background:transparent;color:#174638;font:700 18px Arial,sans-serif;text-align:right;cursor:pointer}.subject-toggle .count{font-size:13px;font-weight:600}.subject-category>ul{display:block!important;visibility:visible!important}.subject-tools{margin:8px 0 4px;padding:8px 10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px}.subject-tools>summary{cursor:pointer;color:#52685c;font-size:13px;font-weight:600}.subject-category li{padding:12px 0}.subject-show-all{display:block;width:100%;margin:12px 0 4px;padding:11px;border:1px solid #cbd8ce;border-radius:8px;background:#f3f6f1;color:#174638;font:inherit;font-weight:700;cursor:pointer}
 </style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
 </head><body>
 <header><a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="color:#d9bd7c;text-decoration:none;font-weight:bold">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header>
@@ -80,206 +80,10 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 <div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button><button type="button" id="seriesView">ተከታታይ ደርሶች</button><button type="button" id="subjectView">በትምህርት ዘርፍ</button><button type="button" id="savedView">የተቀመጡ ደርሶች</button></div><div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer><strong>ZULFIKAR MEDIA • العلم والدعوة</strong><nav class="footer-links" aria-label="የሕግና መረጃ ገጾች"><a href="install.html">አፑን ይጫኑ</a><a href="privacy.html">የግላዊነት መመሪያ</a><a href="terms.html">የአጠቃቀም ውሎች</a><a href="help.html">እገዛ / FAQ</a><a href="tasbih.html">ዲጂታል ተስቢሕ</a><a href="./">መነሻ</a></nav><p>© 2026 ZULFIKAR MEDIA • መብቱ የተጠበቀ ነው</p></footer>
+<script src="lessons-data.js?v=1"></script>
 <script>
-const T=[
-["ሸይኽ ኢልያስ አሕመድ",[
-["شرح أصول في التفسير لشيخ الإسلام ابن تيمية",15006],["شرح منظومة أصول الفقه وقواعده",14813],["كتاب التوحيد",4478],["كتاب التوحيد",4023],["رسالة شرح حديث الافتراق",14201,1],["العقيدة الواسطية",4364],["الحائية لابن أبي داود",4260],["كتاب الصيام من متن أبي شجاع",4106],["شرح كتاب الصيام من متن أبي شجاع",4182],["شرح السنة للمزني",4153,1],["الأصول الثلاثة وأدلتها",4140,1],["العقيدة الرازيين",4457],["اعتقاد أهل السنة للإسماعيلي",4547],["كتاب الحج من متن أبي شجاع - فيديو",4588],["كتاب الحج من متن أبي شجاع - صوت",4604],["الثبات على الحق",3977],["استواء الله على عرشه",3994],["الأسماء والصفات",4004],["الابتداع في الدين",4010],["الفرق المخالفة لأهل السنة",4016,1],["أسئلة في العقيدة والمنهج",4045],["تحذير المسلمين من البدع",4058],["أحكام زكاة الفطر",4125],["أحكام زكاة الفطر",4351,1],["ستة مواضيع معاصرة",4128],["ثلاثون وصية أخوية",4165,1],["شرح مختصر لكتاب درع المؤمن 1-3",4173,1],["دروس من الصيام",4200,1],["علامات الأدب",4210],["أحكام الزكاة والصدقات",4218,1],["فقه الزكاة",4226,1],["الإسلام القديم",4236,1],["حدود التوحيد",4243,1],["حقيقة العبادة وشبهاتها",4250,1],["فتاوى الوقف - مع محمد حسن مامه",4290,1],["درع الإيمان من وساوس الشيطان",4299,1],["فتاوى وآداب السؤال 1-3",4307,1],["نوازل في أحكام الصيام",4314],["دروس في أحكام الزكاة",4322],["عن الصيام",4344,1],["أحكام الاعتكاف",4542]]],
-["ሸይኽ ሙሐመድ ወሌ",[
-["መትኑል አጁሩሚያ - متن الآجرومية",6900],
-["ሴቶች በኢስላም",6919,1],
-["የቂያማ ምልክቶች",6924,1],
-["የእውቀት አስፈላጊነት",6932,1],
-["የኢትዮጵያ ሙስሊሞች ታሪክ",6939],
-["የእስልምና ሀይማኖት",6943,1],
-["ፆምን የሚያበላሹ ነገሮችና በፆም ውስጥ የተወደዱ ነገሮች",6948,1],
-["የቢድዓ ምንነት - 3 ክፍሎች",6953,1],
-["አሽዓሪያና ሱፍያ - ጉዞ ከአሽዓሪያ ወደ አህሉሱና - 2 ክፍሎች",6959,1],
-["መውሊድና የረሱል ﷺ ውዴታ - 3 ክፍሎች",6963],
-["ቢድዓ ምንድን ነው? ቢድዓ በሰለፎች ዘንድ",6971,1],
-["ተወሱል",6976],
-["የቢድዓ ሰዎች",6980],
-["ኢስቲጋሳ፣ ተወሱልና ኢስቲዋእ",6984],
-["ዚክርና የዚክር ዓይነቶች - 2 ክፍሎች",6988,1],
-["ኢስራእና ሚዕራጅ",6993],
-["አራርቆ መወለድ",6997],
-["ሱፍያና ሰለፍያ",7001],
-["ሙዚቃ",7005],
-["ጋብቻ",7009],
-["የሸይኽ ሙሐመድ ወሌ አጭር የሕይወት ታሪክ",7013],
-["የላ ኢላሃ ኢለላህ መስፈርቶች",7017],
-["የነብዩ ﷺ ሐቅ",7021],
-["ዒባዳ",7025],
-["መመካከር በኢስላም",7029],
-["የሙስሊም ሐቅ",7033],
-["የአላህ፣ የነብዩና የእኛ ሐቅ",7037],
-["ጠንቋዮችና መሰሎቻቸው",7041],
-["አላህን መፍራት",7045],
-["የሸይኽ ሙሐመድ ወሌ ትምህርቶች በመተግበሪያ",7049],
-["3ቱ አላህ የማያናግራቸው ሰዎች",7053],
-["የተለያዩ ፈታዋዎች",7057],
-["የሽርክ መነሻ",7061],
-["አላህን ብቻ መፍራት",7065],
-["ጠንቋዮችና መሰሎቻቸው",7069],
-["ዲን መመካከር ነው",7073],
-["ይህ ኡማና ጣኦት አምላኪነት",7077],
-["ሸይኽ ሑሴን ጅብሪል?",7081],
-["ዱዓና ጫት",7085],
-["ሱረቱል ፋቲሓ",7089],
-["በከዋክብት ዝናብ መሻት",7093],
-["ወሲያ",7097],
-["ሶደቃ ደግሶ አርባ [ያሲን] ማስቀራት እንዴት ይታያል?",7101],
-["ረሱልን ﷺ ከሶሓቦች በላይ ትወዳለህ?",7105],
-["የተለያዩ መልዕክቶች",7109],
-["ስለ ዱዓ ወሳኝ ነጥቦች",7118]
-]],
-["ኡስታዝ አቡ ኡወይስ ቃሲም",[["روضة الأنوار",14774,1],["نظم الورقات",14748],["شرح الورقات في أصول الفقه - الفوزان",14703],["الأصول من علم الأصول - ابن عثيمين",14567],["التبيان في نظم مختصر البيان في التوحيد والإيمان",14398]]],
-["ኡስታዝ ሱለይማን ዓብደላህ",[["حراسة الفضيلة",8041],["الأربعون النبوية في السعادة الزوجية",8059,1],["منظومة الحائية",14786],["القواعد الأربعة",14807]]],
-["ኡስታዝ ሰልሰቢል ዙመካን",[["كتاب الطهارة من صفوة الزبد",14471],["منظومة البيقونية",14818],["منظومة القواعد الفقهية",14835],["تفسير جزء عم",14847],["الفقه الميسر",14869,1],["كيفية الصلاة - ابن باز",14878],["مجالس شهر رمضان",14884],["العقيدة الواسطية",14906,1],["الأربعون حديثا - شرح مختصر",14918,1],["متن الآجرومية",14923],["الحج والعمرة",14949,1],["حائية ابن أبي داود",14956,1]]],
-["ኡስታዝ አህመድ ሸይኽ አደም",[["شرح ثلاثة الأصول",5338],["القواعد الأربع",5364],["فضل الإسلام",5371],["نواقض الإسلام",5401],["كشف الشبهات",5427],["تنبيهات على أحكام تختص بالمؤمنات",5480],["منهج السالكين",5513],["المنيرة في مهم علم السيرة",5698,1],["تحفة الأطفال",5707],["الجزرية",5726],["الآداب العشرة",5758,1],["رسالة الحجاب",5768],["الأذكار والأدعية",5781],["الأسرة المسلمة السعيدة",5828],["العقيدة الواسطية",5844],["عقيدة فرقة الأحباش",5903],["لماذا التعدد",6016,1],["سفينة النجاة",6024,1],["سفينة الصلاة",6051,1],["الكنوز العظيمة",6059,1],["الأربعون النبوية في السعادة الزوجية",6081],["دروس العشر الأواخر والاعتكاف",6109],["شرح أصول الإيمان",6163],["تلخيص صفة صلاة النبي",6195,1],["خذ عقيدتك",6214,1],["أسباب شرح الصدور",6222],["لامية ابن الوردي",6232],["شرح الأدب عنوان السعادة",6248],["شرح عقيدة أهل السنة والجماعة",6264],["ذم قسوة القلب",6280,1],["عقائد الصوفية وأضرارها",6292]]],
-["ኡስታዝ ሙሐመድ ኸድር",[["الأصول الثلاثة",8089],["القواعد الأربع",8110,1],["شروط الصلاة وأركانها وواجباتها",8119],["نواقض الإسلام",8139,1],["كتاب التوحيد 1",8152],["الأربعون النووية",8201],["مائة حديث",8231],["لامية شيخ الإسلام ابن تيمية",8259,1],["الحائية لابن أبي داود",8266,1],["السيرة النبوية",8286,1],["منظومة أبي إسحاق الإلبيري",8297],["هذا الحبيب",8502],["سلم الوصول",8683],["سفينة النجاة",8724],["مختارات من السيرة النبوية",8751],["عمدة الأحكام",8764],["مكارم الأخلاق",8843],["الإرشاد إلى صحيح الاعتقاد",8859],["هذه دعوتنا وعقيدتنا",8939,1],["لمعة الاعتقاد",8948],["العقيدة الواسطية",8963],["شرح كتاب التوحيد",8997],["منهج السالكين",9044],["الفقه الميسر",9085],["أصول في التفسير",9213],["خذ عقيدتك",9235],["الدروس المهمة لعامة الأمة",9263],["الأربعون القرآنية",9296],["الأرجوزة المائية في السيرة النبوية",9328],["تفسير القرآن الكريم",9410],["تتمة سلم الوصول",9672,1],["كفاية المتعبد وتحفة المتزهد",15018],["المبادئ النافعة",15050],["الجزرية",15099],["شرح كتاب الصيام من منهاج المسلم",15126],["تيسير أحكام التجويد",15136]]],
-["ኡስታዝ ሁሴን ዒሳ",[["الأصول الثلاثة",6313],["صفة صلاة النبي ﷺ",6340],["جوامع الأخبار",6380],["التصفية والتربية وحاجة المسلمين إليهما",6415],["مختصر سيرة النبي ﷺ وسيرة أصحابه العشرة",14965],["الحائية لابن أبي داود",6448,1],["حلية طالب العلم",6465,1],["الوسائل المفيدة للحياة السعيدة",6479],["كشف الشبهات",6496,1],["عشر وصايا ابن القيم",6520,1],["القواعد الأربع",6529,1],["منظومة منهج الحق",6537,1],["لمعة الاعتقاد",6554,1],["رسالة في اتباع الرسول ﷺ",6565,1],["فضل الإسلام",6577,1],["عشرة أسباب للنجاة",6597,1],["أصول اعتقاد أهل السنة - اللالكائي",6610,1],["عشرة أسباب للنجاة",6619,1],["بلوغ المرام",6632],["منظومة البيقوني",6743,1],["الأرجوزة المائية",6768,1],["أصول السنة للإمام أحمد",6787,1]]],
-["ኡስታዝ አቡል ዓባስ ናሲር ሙሐመድ",[["الأصول الستة",3807],["مذكرة في أحكام الصيام",3814],["تحفة الأطفال",3822],["خلاصة نور اليقين - الجزء الأول",3841],["الجوهرة المكنونة",3864],["منظومة الإلبيري",3883],["الثلاثة الأصول",3894],["كتاب التوحيد",3915],["تنبيهات",3944]]],
-["ኡስታዝ ዐብዱረዛቅ ሙሐመድ ባጂ",[["ليس الغريب",1275],["ليس الغريب",1283],["نصيحة الإخوان",1288],["لامية ابن تيمية",1294],["شرح منظومة أبي إسحاق الإلبيري",1301],["منظومة الإلبيري في الأدب",1307],["منظومة الإلبيري",1313],["خلاصة تعظيم العلم",1321],["مفتاح طريق الأولياء",1342],["منظومة في السير إلى الله",1352],["القواعد الأربع",1358],["بهجة الطلب في آداب الطلب",1366],["ذم قسوة القلب",1372],["منظومة الجرجاني",6881],["نواقض الإسلام",6887],["انتبه أنت مراقب",14225,1],["تائية أبي إسحاق الإلبيري",14251]]],
-["ኡስታዝ አቡ የሕያ ዐብዱልዋሲዕ",[["الأصول الستة",7217],["شروط الصلاة",7226],["الركائز العشر",7240,1],["القواعد الأربع",7248,1],["مجالس شهر رمضان",7274],["خذ عقيدتك",7308],["صفة الصلاة لابن عثيمين",7325,1],["الأصول الثلاثة",7356],["مختصر عقيدة أهل السنة والجماعة",7372],["كشف الشبهات",7396],["المنظومة الحائية",7415],["الأربعون النووية",7424],["الدروس المهمة لعامة الأمة",7479],["كتاب التوحيد",7505],["عمدة الأحكام",7584],["أصول الإيمان",7681]]],
-["ኡስታዝ ሱልጣን ከድር",[["أصول الإيمان",7927],["الأربعون النووية",7956],["نواقض الإسلام",7974],["الدروس المهمة لعامة الأمة",7986],["شرح كتاب الصيام من عمدة الأحكام",8002,1],["منهاج المسلم",8010,1],["شرح القصيدة اللامية",8033]]],
-["ኡስታዝ ኢብኑ ሙነወር",[["شروط الصلاة",634],["رياض الصالحين",644],["كتاب التوحيد",842],["كتاب التوحيد",869],["حصن المسلم",948],["لامية ابن تيمية",974],["الأربعون النووية",984],["القواعد الأربع",1037],["الحائية لابن أبي داود",1042],["ضلال جماعة الأحباش",1048],["شرح السنة للبربهاري",1061],["ثلاثة الأصول",1101],["القواعد الأربع",1116],["شروط الصلاة وواجباتها وأركانها",1123],["العقيدة الواسطية",1139],["عمدة الأحكام",1167],["حلية طالب العلم",1225],["لمعة الاعتقاد",14234],["منهج السالكين",14334]]],
-["ሸይኽ ባሲጥ (ረሒመሁላህ)",[["الدروس المهمة لعامة الأمة",7172],["تفسير القرآن",7127],["المنظومة البيقونية",7917],["نصائح وتجارب الزواج",7122],["رسالة في القدر",7164],["شروط التوبة الخمسة",7168],["الإيمان بالله",7198,1],["نصيحة للطلاب",7202],["محمد رسول الله - معنى الشهادة",7206],["كيف نستقبل رمضان",7210],["شروط التوبة",7214]]],
-["ሸይኽ ሙሐመድዘይን ሸይኽ አደም",[["كشف الشبهات",1385],["بلوغ المرام",1409],["صحيح مسلم",1704],["صحيح البخاري",1932],["سنن أبي داود",2009],["ثلاثة الأصول",2334],["شرح مسائل الجاهلية",2344],["الدروس المهمة لعامة الأمة",2417],["شرح العقيدة الطحاوية",2427],["أصول في التفسير",2551],["الرحيق المختوم",2565],["رسالة العبودية",2678],["خلاصة نور اليقين",2718],["الأربعون النووية",2767],["القواعد الحسان",2775],["اللؤلؤ والمرجان",2831],["الثبات على الإسلام",3071],["دعائم منهاج النبوة",3080],["شرح السنة للبربهاري",3202],["الوجيز",3250],["أصول السنة",3314],["أصول السنة - 2",3328],["مذكرة في أحكام الصيام",3336],["مصطلح الحديث",3433],["مقدمة التفسير",3452],["سنن الترمذي",3500],["فتح المجيد شرح كتاب التوحيد",3600]]],
-["ሸይኽ ሙሐመድ ዓሊ ኣደም አልወለዊ",[["شرح سنن النسائي",9681],["شرح مقدمة الإمام مسلم",9749],["شرح صحيح البخاري",9788],["شرح صحيح مسلم",9853],["شرح نزهة النظر",9922],["شرح منظومة السيوطي",10008],["شرح ألفية السيوطي في علوم الحديث",10061],["ألفية التوحيد في اعتقاد أهل السنة",10127],["الفوائد السمية في القواعد",10131],["مصنفات الإمام محمد بن عبد الوهاب",10167],["سنن أبي داود",10185],["فوائد الإتيوبي",10212],["جامع الترمذي",11222],["شرح نزهة النظر",11236],["شرح صحيح البخاري",11264],["شرح كتاب التوحيد",11822,1],["شرح ألفية السيوطي في الحديث",11832],["شرح العقيدة الواسطية",11850],["شرح كتاب التوحيد",11866],["شرح الأصول الستة",11876],["شرح الكوكب الساطع - أصول الفقه",12341],["شرح صحيح مسلم - الحديث",12382],["شرح سنن أبي داود",12689],["شرح سنن النسائي",12799],["شرح التحفة المرضية - أصول الفقه",13100],["شرح علل الترمذي",13144],["شرح ألفية ابن مالك",13170],["شرح متن البناء - النحو والصرف",13299],["شرح الآجرومية - النحو والصرف",13310],["شرح لامية الأفعال",13323],["شرح أرجوزة التصريف",13339],["شرح تصريف العزي",13349],["شرح شذور الذهب",13373],["شرح فضل الإسلام",13395],["شرح عمدة التفسير",13400]]],
-["ሸይኽ ሙሐመድ ዓረብ",[["سفينة النجاة",4617],["متن أبي شجاع",4672],["العقيدة الطحاوية",4708],["صفة صلاة النبي ﷺ",4728],["لمعة الاعتقاد",4755],["القواعد المثلى",4784],["المقدمة الحضرمية",4812],["كتاب التوحيد - الفوزان",4869],["أصول في التفسير - ابن عثيمين",4898],["القول السديد في مقاصد التوحيد",4915],["تقريب التدمرية",4928],["عقيدة السلف وأصحاب الحديث",4964],["التحفة السنية",4978],["نخبة الفكر",5051],["القول السديد في مقاصد التوحيد",5069],["بلوغ المرام",5084],["الرحبية في علم الفرائض",5198,1],["القول السديد",5222],["موعظة النساء",5313],["العقيدة الواسطية",4651]]],
-["አቡ ጁነይድ ሳላህ አሕመድ",[["كشف الشبهات",7904,1]]],
-["ሸይኽ ሙሐመድ አማን አልጃሚ",[["شرح كتاب التوحيد",13409],["الواجبات المتحتمات على كل مسلم",13460],["شرح كتاب القواعد المثلى",13467],["شرح العقيدة الواسطية",13485],["شرح كتاب قرة عيون الموحدين",13521],["شرح العقيدة التدمرية",13553],["شرح الأصول الثلاثة والقواعد الأربعة وشروط الصلاة",13588],["شرح العقيدة الحموية",13600],["شرح العقيدة التدمرية",13631]]]
-["የነሕውና ሶርፍ ደርሶች — የተለያዩ መምህራን (Durus Nehw)",[
-["الآجرومية — الشيخ محمد علي آدم الإثيوبي",26,0,"Durus_Nehw","https://t.me/Durus_Nehw/26"],
-["الآجرومية — الشيخ محمد وَلّي",4,0,"Durus_Nehw","https://t.me/Durus_Nehw/4"],
-["الآجرومية — الشيخ محمد أمين (1)",562,0,"Durus_Nehw","https://t.me/Durus_Nehw/562"],
-["الآجرومية — الشيخ محمد أمين (2)",623,0,"Durus_Nehw","https://t.me/Durus_Nehw/623"],
-["الممتع في شرح الآجرومية — الأخ خالد عبد الله (فيديو)",1782,0,"Durus_Nehw","https://t.me/Durus_Nehw/1782"],
-["الآجرومية — الشيخ محمد زين شيخ آدم",1925,0,"Durus_Nehw","https://t.me/Durus_Nehw/1925"],
-["الآجرومية — الأستاذ محمد أمين (فيديو)",3405,0,"Durus_Nehw","https://t.me/Durus_Nehw/3405"],
-["الآجرومية — الشيخ محمد عرب",4323,0,"Durus_Nehw","https://t.me/Durus_Nehw/4323"],
-["الممتع في شرح الآجرومية — الشيخ أحمد أول",4582,0,"Durus_Nehw","https://t.me/Durus_Nehw/4582"],
-["شرح الآجرومية لابن عثيمين — الشيخ أحمد أول",3741,0,"Durus_Nehw","https://t.me/Durus_Nehw/3741"],
-["شرح الآجرومية لابن عثيمين — الشيخ أحمد أول (متابعة)",4673,0,"Durus_Nehw","https://t.me/Durus_Nehw/4673"],
-["الآجرومية — الشيخ ابن عثيمين (فيديو)",4962,0,"Durus_Nehw","https://t.me/Durus_Nehw/4962"],
-["الآجرومية — الشيخ ابن عثيمين (صوت)",5125,0,"Durus_Nehw","https://t.me/Durus_Nehw/5125"],
-["شرح نظم الآجرومية مع التشجير — الشيخ البشير عصام المراكشي",3537,0,"Durus_Nehw","https://t.me/Durus_Nehw/3537"],
-["الممتع في شرح الآجرومية — الأستاذ جمال يوسف",7085,0,"Durus_Nehw","https://t.me/Durus_Nehw/7085"],
-["الآجرومية — الشيخ محمد أمين",7221,0,"Durus_Nehw","https://t.me/Durus_Nehw/7221"],
-["متن الآجرومية — الشيخ محمد أمين (فيديو)",13656,0,"Durus_Nehw","https://t.me/Durus_Nehw/13656"],
-["شرح الممتع — الشيخ محمد أمين",7322,0,"Durus_Nehw","https://t.me/Durus_Nehw/7322"],
-["الآجرومية بالطريقة القروية — الشيخ عبد العزيز",7509,0,"Durus_Nehw","https://t.me/Durus_Nehw/7509"],
-["الآجرومية — الأستاذ عبد الشكور",7979,0,"Durus_Nehw","https://t.me/Durus_Nehw/7979"],
-["كتاب متن الآجرومية — درس باللغة الأورومية",7994,0,"Durus_Nehw","https://t.me/Durus_Nehw/7994"],
-["متن الآجرومية — الأستاذ سلسبيـل زومكان",8056,0,"Durus_Nehw","https://t.me/Durus_Nehw/8056"],
-["متممة الآجرومية — الأستاذ أبو حزام عبد الرحمن سعيد",8374,0,"Durus_Nehw","https://t.me/Durus_Nehw/8374"],
-["متن الآجرومية — أبو حزام عبد الرحمن بن سعيد",8430,0,"Durus_Nehw","https://t.me/Durus_Nehw/8430"],
-["متن الآجرومية للمبتدئين — أبو حزام عبد الرحمن سعيد",8399,0,"Durus_Nehw","https://t.me/Durus_Nehw/8399"],
-["ملحة الإعراب — الشيخ محمد زين شيخ آدم",245,0,"Durus_Nehw","https://t.me/Durus_Nehw/245"],
-["ملحة الإعراب — مشايخ الأرياف",1360,0,"Durus_Nehw","https://t.me/Durus_Nehw/1360"],
-["ملحة الإعراب — حُرّام الأرياف",2909,0,"Durus_Nehw","https://t.me/Durus_Nehw/2909"],
-["ملحة الإعراب — الأستاذ محمد أمين (1)",3885,0,"Durus_Nehw","https://t.me/Durus_Nehw/3885"],
-["ملحة الإعراب — الأستاذ محمد أمين (2)",3480,0,"Durus_Nehw","https://t.me/Durus_Nehw/3480"],
-["ملحة الإعراب — الشيخ محمد عرب",4374,0,"Durus_Nehw","https://t.me/Durus_Nehw/4374"],
-["ملحة الإعراب — الأستاذ جمال يوسف",7153,0,"Durus_Nehw","https://t.me/Durus_Nehw/7153"],
-["ملحة الإعراب — مع تطبيق التركيب",8564,0,"Durus_Nehw","https://t.me/Durus_Nehw/8564"],
-["كشف النقاب — الشيخ محمد زين شيخ آدم",319,0,"Durus_Nehw","https://t.me/Durus_Nehw/319"],
-["كشف النقاب — الأخ سعيد",1439,0,"Durus_Nehw","https://t.me/Durus_Nehw/1439"],
-["كشف النقاب — عبد الصمد محمد نور الجبرتي",1615,0,"Durus_Nehw","https://t.me/Durus_Nehw/1615"],
-["كشف النقاب — شمس الدين",2509,0,"Durus_Nehw","https://t.me/Durus_Nehw/2509"],
-["كشف النقاب — الشيخ أحمد",4397,0,"Durus_Nehw","https://t.me/Durus_Nehw/4397"],
-["الفواكه الجنية — الشيخ محمد زين شيخ آدم",406,0,"Durus_Nehw","https://t.me/Durus_Nehw/406"],
-["الفواكه الجنية — الشيخ حامد النحوي",2682,0,"Durus_Nehw","https://t.me/Durus_Nehw/2682"],
-["الفواكه الجنية — الشيخ محمد أمين",6868,0,"Durus_Nehw","https://t.me/Durus_Nehw/6868"],
-["متممة الآجرومية — الأستاذ أبو يحيى كمال ابن محمد",13509,0,"Durus_Nehw","https://t.me/Durus_Nehw/13509"],
-["ألفية ابن مالك — الشيخ محمد علي آدم الإثيوبي",49,0,"Durus_Nehw","https://t.me/Durus_Nehw/49"],
-["ألفية ابن مالك — الشيخ محمد أمين",902,0,"Durus_Nehw","https://t.me/c/2168431827/902"],
-["ألفية ابن مالك — الشيخ جلال",2145,0,"Durus_Nehw","https://t.me/Durus_Nehw/2145"],
-["شرح ابن عقيل على ألفية ابن مالك — الشيخ محمد زين آدم",911,0,"Durus_Nehw","https://t.me/c/2168431827/911"],
-["ألفية ابن مالك — الشيخ عبد الله قوجام",3038,0,"Durus_Nehw","https://t.me/Durus_Nehw/3038"],
-["ألفية ابن مالك — الأستاذ أبو البخاري مبارك",3992,0,"Durus_Nehw","https://t.me/Durus_Nehw/3992"],
-["ألفية ابن مالك — الشيخ محمد محمود الشنقيطي",5332,0,"Durus_Nehw","https://t.me/Durus_Nehw/5332"],
-["ألفية ابن مالك — الشيخ محمد صالح العثيمين",5419,0,"Durus_Nehw","https://t.me/Durus_Nehw/5419"],
-["شرح الأشموني على ألفية ابن مالك — الشيخ إبراهيم رفيق",5594,0,"Durus_Nehw","https://t.me/Durus_Nehw/5594"],
-["ألفية ابن مالك — الشيخ عبد الله بن صالح الفوزان",5805,0,"Durus_Nehw","https://t.me/Durus_Nehw/5805"],
-["متن البناء — الشيخ محمد علي آدم الإثيوبي",38,0,"Durus_Nehw","https://t.me/Durus_Nehw/38"],
-["متن البناء — الشيخ إلياس أحمد",1151,0,"Durus_Nehw","https://t.me/Durus_Nehw/1151"],
-["متن البناء — أبو زكريا سعيد",2405,0,"Durus_Nehw","https://t.me/Durus_Nehw/2405"],
-["متن البناء — الأستاذ أبو عمران",3861,0,"Durus_Nehw","https://t.me/Durus_Nehw/3861"],
-["متن البناء — الشيخ محمد عرب",4167,0,"Durus_Nehw","https://t.me/Durus_Nehw/4167"],
-["متن البناء — الشيخ أحمد أول أبو نوح",4819,0,"Durus_Nehw","https://t.me/Durus_Nehw/4819"],
-["متن البناء — الأستاذ أبو عمران (نسخة أخرى)",5495,0,"Durus_Nehw","https://t.me/Durus_Nehw/5495"],
-["متن البناء — الشيخ علي أمين (1)",6239,0,"Durus_Nehw","https://t.me/Durus_Nehw/6239"],
-["نظم متن البناء — الشيخ علي أمين (2)",6256,0,"Durus_Nehw","https://t.me/Durus_Nehw/6256"],
-["متن البناء مع تعليق أبي زكريا وتعليق الشيخ إبراهيم علي الحبشي",6732,0,"Durus_Nehw","https://t.me/Durus_Nehw/6732"],
-["متن البناء — الشيخ محمد أمين",6792,0,"Durus_Nehw","https://t.me/Durus_Nehw/6792"],
-["نيل المنى في نظم قواعد البناء — أبو فوزان إسحاق",4947,0,"Durus_Nehw","https://t.me/Durus_Nehw/4947"],
-["متن البناء — الأستاذ جمال يوسف",7281,0,"Durus_Nehw","https://t.me/Durus_Nehw/7281"],
-["متن البناء — محمد وراق",7750,0,"Durus_Nehw","https://t.me/Durus_Nehw/7750"],
-["متن البناء — أبو حزام عبد الرحمن سعيد",8486,0,"Durus_Nehw","https://t.me/Durus_Nehw/8486"],
-["المقصود في الصرف — عبد الصمد الجبرتي",1546,0,"Durus_Nehw","https://t.me/Durus_Nehw/1546"],
-["المقصود في الصرف — الشيخ محمد عرب",4180,0,"Durus_Nehw","https://t.me/Durus_Nehw/4180"],
-["المقصود في الصرف — الشيخ أحمد أول",4837,0,"Durus_Nehw","https://t.me/Durus_Nehw/4837"],
-["المقصود في الصرف — الأستاذ أبو عمران",5288,0,"Durus_Nehw","https://t.me/Durus_Nehw/5288"],
-["المقصود في الصرف — الشيخ علي أمين",6282,0,"Durus_Nehw","https://t.me/Durus_Nehw/6282"],
-["المقصود في الصرف — أبو زكريا",6500,0,"Durus_Nehw","https://t.me/Durus_Nehw/6500"],
-["نظم المقصود في الصرف — أبو زكريا",6541,0,"Durus_Nehw","https://t.me/Durus_Nehw/6541"],
-["إزالة القيود عن ألفاظ المقصود — أبو زكريا",6601,0,"Durus_Nehw","https://t.me/Durus_Nehw/6601"],
-["عون المعبود في شرح نظم المقصود — أبو زكريا",6648,0,"Durus_Nehw","https://t.me/Durus_Nehw/6648"],
-["المقصود في الصرف — الشيخ محمد أمين",6837,0,"Durus_Nehw","https://t.me/Durus_Nehw/6837"],
-["المقصود في الصرف — محمد وراق",7781,0,"Durus_Nehw","https://t.me/Durus_Nehw/7781"],
-["المقصود في الصرف — الشيخ داود",8082,0,"Durus_Nehw","https://t.me/Durus_Nehw/8082"],
-["المقصود في الصرف — أبو حزام عبد الرحمن",8507,0,"Durus_Nehw","https://t.me/Durus_Nehw/8507"],
-["تصريف العزي — الشيخ محمد علي آدم الإثيوبي",201,0,"Durus_Nehw","https://t.me/Durus_Nehw/201"],
-["تصريف العزي — الشيخ محمد عرب",4206,0,"Durus_Nehw","https://t.me/Durus_Nehw/4206"],
-["تصريف العزي — الشيخ أحمد أول أبو نوح",4769,0,"Durus_Nehw","https://t.me/Durus_Nehw/4769"],
-["تصريف العزي — الشيخ علي أمين",6213,0,"Durus_Nehw","https://t.me/Durus_Nehw/6213"],
-["تصريف العزي — الأستاذ عبد الصمد",2465,0,"Durus_Nehw","https://t.me/Durus_Nehw/2465"],
-["تصريف العزي — أبو زكريا",6570,0,"Durus_Nehw","https://t.me/Durus_Nehw/6570"],
-["تصريف العزي — أبو عمران",8329,0,"Durus_Nehw","https://t.me/Durus_Nehw/8329"],
-["شرح مراح الأرواح — الشيخ محمد عرب (1)",1811,0,"Durus_Nehw","https://t.me/Durus_Nehw/1811"],
-["شرح مراح الأرواح — الشيخ محمد عرب (2)",4223,0,"Durus_Nehw","https://t.me/Durus_Nehw/4223"],
-["شرح مراح الأرواح — أبو زكريا سعيد رضوان",5707,0,"Durus_Nehw","https://t.me/Durus_Nehw/5707"],
-["مراح الأرواح — محمد وراق",7830,0,"Durus_Nehw","https://t.me/Durus_Nehw/7830"],
-["مراح الأرواح — مدرس الصرف",7907,0,"Durus_Nehw","https://t.me/Durus_Nehw/7907"],
-["شرح مراح الأرواح — أبو عمران",8209,0,"Durus_Nehw","https://t.me/Durus_Nehw/8209"],
-["شافية ابن الحاجب — الشيخ محمد عرب",4307,0,"Durus_Nehw","https://t.me/Durus_Nehw/4307"],
-["شذا العرف في فن الصرف — الشيخ أبو ذر حسن",4878,0,"Durus_Nehw","https://t.me/Durus_Nehw/4878"],
-["شرح أرجوزة التصريف — الشيخ محمد آدم الإثيوبي",192,0,"Durus_Nehw","https://t.me/Durus_Nehw/192"],
-["شرح أرجوزة التصريف — الشيخ محمد آدم الإثيوبي (متابعة)",6194,0,"Durus_Nehw","https://t.me/Durus_Nehw/6194"],
-["فتح الخبير اللطيف بشرح متن الترصيف — الشيخ محمد بن علي آدم الإثيوبي",6174,0,"Durus_Nehw","https://t.me/Durus_Nehw/6174"],
-["قطر الندى وبل الصدى — أبو فوزان إسحاق (1)",1175,0,"Durus_Nehw","https://t.me/Durus_Nehw/1175"],
-["قطر الندى وبل الصدى — أبو فوزان إسحاق (2)",1953,0,"Durus_Nehw","https://t.me/Durus_Nehw/1953"],
-["شرح شذور الذهب — الشيخ محمد آدم الإثيوبي",225,0,"Durus_Nehw","https://t.me/Durus_Nehw/225"],
-["النحو المستطاب — الشيخ أبو ذر",1989,0,"Durus_Nehw","https://t.me/Durus_Nehw/1989"],
-["التحفة السنية — عبد الصمد الجبرتي",2805,0,"Durus_Nehw","https://t.me/Durus_Nehw/2805"],
-["كيف تتقن النحو — أبو إلهام محمد نور",4043,0,"Durus_Nehw","https://t.me/Durus_Nehw/4043"],
-["التحفة السنية — الشيخ محمد عرب",4519,0,"Durus_Nehw","https://t.me/Durus_Nehw/4519"],
-["لامية الأفعال — الشيخ محمد علي آدم الإثيوبي",177,0,"Durus_Nehw","https://t.me/Durus_Nehw/177"],
-["لامية الأفعال — الشيخ علي أمين",6390,0,"Durus_Nehw","https://t.me/Durus_Nehw/6390"],
-["لامية الأفعال — الشيخ محمد أمين",6811,0,"Durus_Nehw","https://t.me/Durus_Nehw/6811"],
-["لامية الأفعال — أبو زكريا",5545,0,"Durus_Nehw","https://t.me/Durus_Nehw/5545"],
-["لامية الأفعال بالطريقة القروية",7634,0,"Durus_Nehw","https://t.me/Durus_Nehw/7634"],
-["لامية الأفعال — أبو عمران",8119,0,"Durus_Nehw","https://t.me/Durus_Nehw/8119"],
-["المدخل إلى علم الصرف — أبو زكريا سعيد (1)",1893,0,"Durus_Nehw","https://t.me/Durus_Nehw/1893"],
-["المدخل إلى علم الصرف — أبو زكريا سعيد (2)",2433,0,"Durus_Nehw","https://t.me/Durus_Nehw/2433"],
-["الأمثلة المختلفة — أبو زكريا",6473,0,"Durus_Nehw","https://t.me/Durus_Nehw/6473"],
-["الصرف للمبتدئين — الشيخ محمد أمين",6763,0,"Durus_Nehw","https://t.me/Durus_Nehw/6763"],
-["الصرف الصغير — أبو زكريا",6362,0,"Durus_Nehw","https://t.me/Durus_Nehw/6362"],
-["الصرف للمبتدئين — أبو زكريا (صوت)",6331,0,"Durus_Nehw","https://t.me/Durus_Nehw/6331"],
-["الصرف للمبتدئين — أبو سالم طهار أحمد",5524,0,"Durus_Nehw","https://t.me/Durus_Nehw/5524"],
-["متممة الصرف للمبتدئين — أبو زكريا",6684,0,"Durus_Nehw","https://t.me/Durus_Nehw/6684"],
-["النحو الواضح — الأستاذ رضوان",8192,0,"Durus_Nehw","https://t.me/Durus_Nehw/8192"],
-["الجوهر المكنون — أبو فوزان إسحاق",4108,0,"Durus_Nehw","https://t.me/Durus_Nehw/4108"],
-["السلم المنورق في علم المنطق — أبو فوزان إسحاق",4929,0,"Durus_Nehw","https://t.me/Durus_Nehw/4929"],
-["شرح تحفة الإخوان في علم البيان — الشيخ محمد أمين",7459,0,"Durus_Nehw","https://t.me/Durus_Nehw/7459"],
-["متن تحفة الإخوان في علم البيان — الشيخ محمد أمين",7493,0,"Durus_Nehw","https://t.me/Durus_Nehw/7493"],
-["الرسالة السمرقندية — الشيخ محمد أمين",7698,0,"Durus_Nehw","https://t.me/Durus_Nehw/7698"],
-["شرح السمرقندية — الشيخ محمد أمين",7714,0,"Durus_Nehw","https://t.me/Durus_Nehw/7714"],
-["حسن الصياغة في فنون البلاغة — الشيخ علي أمين",8291,0,"Durus_Nehw","https://t.me/Durus_Nehw/8291"],
-["حسن الصياغة شرح دروس البلاغة — الشيخ علي أمين",8311,0,"Durus_Nehw","https://t.me/Durus_Nehw/8311"]
-]],
-];
+const T=window.ZM_LESSONS;
+;
 function updateStats(){
  const totalLessons=T.reduce((sum,teacher)=>sum+teacher[1].length,0);
  const uniqueTitles=new Set(T.flatMap(teacher=>teacher[1].map(lesson=>normalizeText(lesson[0]))));
@@ -289,6 +93,7 @@ function updateStats(){
  stats.querySelectorAll('.stat-card strong').forEach((node,index)=>node.textContent=values[index].toLocaleString('am-ET'));
 }
 const requestedSubject=new URLSearchParams(window.location.search).get('subject');
+const subjectExpanded=new Set();
 let currentView=requestedSubject?'subject':'teacher';
 function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}
  function isLessonSaved(post){return getSavedPosts().includes(String(post))}
@@ -352,7 +157,9 @@ function render(){
   const selectedCategory=requestedSubject?categories.find(cat=>normalizeText(cat.name)===normalizeText(requestedSubject)):null;
   const visibleBuckets=[...buckets.entries()].filter(([name,entries])=>entries.length&&(!selectedCategory||name===selectedCategory.name));
   list.innerHTML=visibleBuckets.map(([name,entries])=>{
-   return '<section class="teacher subject-category"><h2>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul></section>';
+   const query=document.getElementById('q').value.trim();
+   const shown=query||subjectExpanded.has(name)?entries:entries.slice(0,30);
+   return '<section class="teacher subject-category"><h2>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+shown.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul>'+(shown.length<entries.length?'<button type="button" class="subject-show-all" data-subject="'+name+'">ተጨማሪ ደርሶች አሳይ ('+(entries.length-shown.length)+')</button>':'')+'</section>';
   }).join('');
   if(!visibleBuckets.length)list.innerHTML='<p>በዚህ ዘርፍ የተመዘገበ ደርስ አልተገኘም።</p>';
  }
@@ -370,7 +177,7 @@ document.getElementById('bookView').addEventListener('click',()=>switchLessonVie
 document.getElementById('seriesView').addEventListener('click',()=>switchLessonView('series'));
 document.getElementById('subjectView').addEventListener('click',()=>switchLessonView('subject'));
 document.getElementById('savedView').addEventListener('click',()=>switchLessonView('saved'));
-document.getElementById('list').addEventListener('click',e=>{const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
+document.getElementById('list').addEventListener('click',e=>{const moreButton=e.target.closest('.subject-show-all');if(moreButton){subjectExpanded.add(moreButton.dataset.subject);render();return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
@@ -728,7 +535,7 @@ render();
 let searchDebounce=null;
 document.getElementById('q').addEventListener('input',()=>{
  clearTimeout(searchDebounce);
- searchDebounce=setTimeout(()=>searchLessons(),90);
+ searchDebounce=setTimeout(()=>{if(currentView==='subject')render();else searchLessons();},90);
 });
 const initialQuery=new URLSearchParams(window.location.search).get('q');
 if(initialQuery){document.getElementById('q').value=initialQuery;}
