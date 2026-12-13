@@ -14,7 +14,7 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 </style></head><body>
 <header><strong>ZULFIKAR MEDIA</strong><a href="index.html">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
-<input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." oninput="filter()">
+<input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ...">
 <div id="list"></div>
 <div class="note">የሸይኽ ሙሐመድ ወሌ ደርሶች ትክክለኛ የፖስት ሊንኮች ሲረጋገጡ ይጨመራሉ።<br>የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer>ZULFIKAR MEDIA • العلم والدعوة</footer>
@@ -41,7 +41,8 @@ const T=[
 ["አቡ ጁነይድ ሳላህ አሕመድ",[["كشف الشبهات",7904,1]]],
 ["ሸይኽ ሙሐመድ አማን አልጃሚ",[["شرح كتاب التوحيد",13409],["الواجبات المتحتمات على كل مسلم",13460],["شرح كتاب القواعد المثلى",13467],["شرح العقيدة الواسطية",13485],["شرح كتاب قرة عيون الموحدين",13521],["شرح العقيدة التدمرية",13553],["شرح الأصول الثلاثة والقواعد الأربعة وشروط الصلاة",13588],["شرح العقيدة الحموية",13600],["شرح العقيدة التدمرية",13631]]]
 ];
-function render(){document.getElementById('list').innerHTML=T.map((t,i)=>'<details class="teacher" open><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች)</span></summary><ul>'+t[1].map(x=>'<li>'+x[0]+' — <a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">ደርሱን ክፈት ↗</a></li>').join('')+'</ul></details>').join('')}
-function filter(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.teacher').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?'block':'none')}
-render();document.querySelectorAll('.teacher').forEach(el=>el.open=false);
+function render(){document.getElementById('list').innerHTML=T.map((t,i)=>'<details class="teacher"><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች)</span></summary><ul>'+t[1].map(x=>'<li>'+x[0]+' — <a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">ደርሱን ክፈት ↗</a></li>').join('')+'</ul></details>').join('')}
+function normalizeText(value){return value.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f\\u064B-\\u065F\\u0670\\u0640]/g,'').trim()}
+function searchLessons(){const q=normalizeText(document.getElementById('q').value);document.querySelectorAll('.teacher').forEach(card=>{const items=[...card.querySelectorAll('li')];let matched=0;items.forEach(item=>{const yes=!q||normalizeText(item.textContent).includes(q);item.style.display=yes?'':'none';if(yes)matched++});const teacherMatch=normalizeText(card.querySelector('summary').textContent).includes(q);const show=!q||teacherMatch||matched>0;card.style.display=show?'':'none';if(q&&show)card.open=true;else if(!q)card.open=false})}
+render();document.getElementById('q').addEventListener('input',searchLessons);
 </script></body></html>
