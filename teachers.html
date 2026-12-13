@@ -561,7 +561,7 @@ function searchLessons(announceVoice=false){
   const show=!q||cardMatch||matched>0;
   card.style.display=show?'':'none';
   if(q&&show)card.open=true;
-  else if(!q&&summary)card.open=false;
+  else if(!q&&summary&&currentView!=='subject')card.open=false;
   if(q&&show)teacherCount++;
   if(q&&show)lessonCount+=cardMatch?(items.length||bookRows.length||1):matched;
  });
