@@ -349,14 +349,15 @@ function render(){
  document.getElementById('seriesView').classList.toggle('view-active',currentView==='series');
  document.getElementById('subjectView').classList.toggle('view-active',currentView==='subject');
  document.getElementById('savedView').classList.toggle('view-active',currentView==='saved');
- if(currentView==='subject'&&requestedSubject){[...list.querySelectorAll('.teacher')].forEach(card=>{if(card.querySelector('summary')?.textContent.includes(requestedSubject))card.open=true;});}
+ if(currentView==='subject'){[...list.querySelectorAll('.teacher')].forEach(card=>{card.open=true;});}
  searchLessons();
 }
-document.getElementById('teacherView').addEventListener('click',()=>{currentView='teacher';render();});
-document.getElementById('bookView').addEventListener('click',()=>{currentView='book';render();});
-document.getElementById('seriesView').addEventListener('click',()=>{currentView='series';render();});
-document.getElementById('subjectView').addEventListener('click',()=>{currentView='subject';render();});
-document.getElementById('savedView').addEventListener('click',()=>{currentView='saved';render();});
+function switchLessonView(view){currentView=view;const search=document.getElementById('q');if(search)search.value='';render();}
+document.getElementById('teacherView').addEventListener('click',()=>switchLessonView('teacher'));
+document.getElementById('bookView').addEventListener('click',()=>switchLessonView('book'));
+document.getElementById('seriesView').addEventListener('click',()=>switchLessonView('series'));
+document.getElementById('subjectView').addEventListener('click',()=>switchLessonView('subject'));
+document.getElementById('savedView').addEventListener('click',()=>switchLessonView('saved'));
 document.getElementById('list').addEventListener('click',e=>{const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
