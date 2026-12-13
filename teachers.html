@@ -105,20 +105,66 @@ function searchableText(value){
  for(const [arabic,amharic] of titleAliases){if(result.includes(normalizeText(arabic)))result+=' '+normalizeText(amharic);}
  return result;
 }
+const intentGroups = [
+ ["ጾም","ፆም","ረመዳን","ረመዷን","صيام","الصيام","رمضان","الصوم","አፆም","የፆም"],
+ ["ሶላት","ሰላት","ሰላህ","صلاة","الصلاة","الصلاة","الصلاة"],
+ ["ዘካ","ዘካት","زكاة","الزكاة"],
+ ["ሐዲስ","ሀዲስ","ሀዲስ","حديث","الحديث","أحاديث"],
+ ["ዐቂዳ","አቂዳ","እምነት","عقيدة","العقيدة","توحيد","التوحيد"],
+ ["ፊቅህ","ፊቅር","የእስልምና ሕግ","فقه","الفقه","أحكام"],
+ ["ነህው","ነሕው","ሰዋሰው","نحو","النحو","الآجرومية"],
+ ["ሶርፍ","ሰርፍ","የቃላት ለውጥ","صرف","الصرف"],
+ ["ሲራ","የነብዩ ታሪክ","የረሱል ታሪክ","سيرة","السيرة","السيرة النبوية"],
+ ["ተጅዊድ","ቁርአን ንባብ","تجويد","القرآن","التجويد"],
+ ["ተፍሲር","የቁርአን ትርጓሜ","تفسير","التفسير"],
+ ["አዳብ","ስነምግባር","ስነ ምግባር","أدب","الأخلاق","الأداب"],
+ ["ኡሱል","መርሆች","የፊቅህ መርሆች","أصول","أصول الفقه"]
+];
+function expandIntent(query){
+ const expanded=[query];
+ for(const group of intentGroups){
+  if(group.some(word=>normalizeText(word)===query)){
+   expanded.push(...group.map(normalizeText));
+  }
+ }
+ return [...new Set(expanded.filter(Boolean))];
+}
+function editDistance(a,b){
+ if(Math.abs(a.length-b.length)>2)return 99;
+ let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const curr=[i];
+  for(let j=1;j<=b.length;j++){
+   curr[j]=Math.min(curr[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  }
+  prev=curr;
+ }
+ return prev[b.length];
+}
+function fuzzyContains(text,term){
+ if(text.includes(term))return true;
+ const limit=term.length>=7?2:term.length>=4?1:0;
+ if(!limit)return false;
+ return text.split(/\\s+/).some(word=>word.length>=term.length-2&&editDistance(word,term)<=limit);
+}
+function matchesQuery(text,terms){
+ const haystack=searchableText(text);
+ return terms.every(term=>fuzzyContains(haystack,term));
+}
 function searchLessons(){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
- const terms=q.split(/\s+/).filter(Boolean);
+ const terms=q.split(/\\s+/).filter(Boolean);
+ const expandedTerms=terms.flatMap(expandIntent);
  const cards=[...document.querySelectorAll('.teacher')];
  let teacherCount=0, lessonCount=0;
  cards.forEach(card=>{
   const summary=card.querySelector('summary');
-  const teacherMatch=terms.length>0&&terms.every(term=>searchableText(summary.textContent).includes(term));
+  const teacherMatch=terms.length>0&&matchesQuery(summary.textContent,expandedTerms);
   const items=[...card.querySelectorAll('li')];
   let matched=0;
   items.forEach(item=>{
-   const text=searchableText(item.textContent);
-   const yes=!q||teacherMatch||terms.every(term=>text.includes(term));
+   const yes=!q||teacherMatch||matchesQuery(item.textContent,expandedTerms);
    item.style.display=yes?'':'none';
    if(yes)matched++;
   });
@@ -133,7 +179,7 @@ function searchLessons(){
   ? 'በድምሩ '+cards.length+' መምህራን ተዘርዝረዋል።'
   : teacherCount
    ? 'የተገኙ መምህራን፦ '+teacherCount+' • የተዛመዱ ደርሶች፦ '+lessonCount
-   : 'ይህን ፍለጋ የሚዛመድ ደርስ አልተገኘም። ሌላ ቃል ይሞክሩ።';
+   : 'ትክክለኛ ውጤት አልተገኘም። የተለየ አጻጻፍ ወይም የትምህርቱን ዓይነት ይሞክሩ።';
 }
 render();
 document.getElementById('q').addEventListener('input',searchLessons);
