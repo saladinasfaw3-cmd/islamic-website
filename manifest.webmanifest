@@ -32,5 +32,7 @@
       "type": "image/jpeg",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./",
+  "prefer_related_applications": false
 }
