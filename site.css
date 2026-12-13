@@ -119,3 +119,15 @@ footer{padding:28px 18px;text-align:center}
 .footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .footer-links a:hover{color:var(--zm-gold)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* App installation invitation */
+.app-install-banner{position:fixed;z-index:9999;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;max-width:620px;margin:auto;padding:13px 14px;background:#0c2922;color:#fff;border:1px solid #d9bd7c;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.app-install-banner[hidden]{display:none}
+.app-install-banner img{width:48px;height:48px;flex:0 0 48px;border-radius:12px}
+.app-install-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.45}
+.app-install-copy strong{color:#f0d99f;font-size:14px}
+.app-install-copy span{color:#e3eae5;font-size:12px}
+.app-install-banner button{border:0;border-radius:9px;background:#d9bd7c;color:#0c2922;font-weight:700;padding:10px 13px;white-space:nowrap;cursor:pointer}
+.app-install-banner .app-install-close{padding:4px 8px;background:transparent;color:#fff;font-size:22px}
+@media(max-width:420px){.app-install-banner{left:8px;right:8px;gap:8px;padding:10px}.app-install-banner img{width:42px;height:42px;flex-basis:42px}.app-install-copy strong{font-size:13px}.app-install-copy span{font-size:11px}.app-install-banner button{padding:9px 10px;font-size:12px}}
