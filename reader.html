@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2922">
+<meta name="description" content="قارئ الكتب الإسلامية في ZULFIKAR MEDIA">
+<link rel="stylesheet" href="site.css?v=5">
+<title>قارئ الكتب | ZULFIKAR MEDIA</title>
+<style>
+:root{--g:#0c2922;--g2:#174638;--gold:#d9bd7c}
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#243a32;font-family:Arial,sans-serif;line-height:1.9}
+header{padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:white}
+header a{color:white;text-decoration:none}header .brand{color:var(--gold);font-weight:bold;font-size:19px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1050px;margin:auto;padding:24px 16px 60px}
+.hero{background:linear-gradient(135deg,#0c2922,#205541);color:#fff;text-align:center;border-radius:16px;padding:28px 16px;margin-bottom:18px}
+.hero h1{color:var(--gold);margin:0 0 5px;font-size:28px}
+.panel{background:#fff;border:1px solid #e0e7df;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #102e2708}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,.filelabel{border:0;border-radius:9px;background:#174638;color:#fff;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#edf2ec;color:#174638;border:1px solid #dce5dc}
+button.danger{background:#8c3d32}
+input[type=file]{display:none}
+input[type=search],input[type=text],textarea{font:inherit;border:1px solid #ccd8ce;border-radius:9px;padding:10px;width:100%;background:#fff}
+#bookTitle{font-weight:bold;color:#174638}
+#readerArea{background:#fff;border:1px solid #e1e7df;border-radius:13px;min-height:280px;overflow:hidden}
+#textReader{padding:clamp(18px,4vw,42px);font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:2.2;white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto}
+#pdfReader{width:100%;height:72vh;border:0;background:#eee}
+#empty{padding:50px 20px;text-align:center;color:#718078}
+#libraryList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.saved{border:1px solid #e0e7df;border-radius:10px;padding:12px;background:#fbfcfa}
+.saved strong{display:block;margin-bottom:7px;overflow-wrap:anywhere}
+.saved small{color:#68776f}
+.progress{height:6px;background:#e8eee8;border-radius:8px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#b99a5b}
+.note{background:#fff8e8;border-right:4px solid var(--gold);padding:12px 15px;border-radius:8px;color:#5e5746}
+#status{color:#68776f;font-size:14px}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}#textReader{font-size:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="library.html">المكتبة</a><a href="teachers.html">الدروس</a><a href="./">الرئيسية</a></nav></header>
+<main>
+<section class="hero"><h1>قارئ الكتب الإسلامية</h1><p>اقرأ كتبك داخل ZULFIKAR MEDIA، واحفظها على جهازك لتعود إليها لاحقًا.</p></section>
+<section class="panel">
+<h2 style="margin-top:0;color:#174638">إضافة كتاب من جهازك</h2>
+<div class="toolbar">
+<label class="filelabel" for="bookFile">＋ اختر كتابًا</label><input id="bookFile" type="file" accept=".pdf,.txt,.html,.htm,text/plain,text/html,application/pdf">
+<button class="secondary" id="fontDown" type="button">تصغير الخط −</button><button class="secondary" id="fontUp" type="button">تكبير الخط ＋</button>
+<button class="secondary" id="themeBtn" type="button">وضع القراءة</button>
+</div>
+<p id="status" aria-live="polite">الصيغ المدعومة حاليًا: PDF وTXT وHTML. يُحفَظ الكتاب داخل متصفح هذا الجهاز فقط.</p>
+</section>
+<section class="panel">
+<div class="toolbar" style="justify-content:space-between"><strong id="bookTitle">لم يتم اختيار كتاب</strong><button class="danger" id="deleteBtn" type="button" hidden>حذف الكتاب</button></div>
+<div id="readerArea" style="margin-top:12px"><div id="empty">اختر ملف كتاب من جهازك، وسيظهر هنا للقراءة.</div></div>
+</section>
+<section class="panel">
+<h2 style="margin:0;color:#174638">كتبي المحفوظة</h2>
+<div id="libraryList"></div>
+</section>
+<p class="note">تنبيه: هذه النسخة تقرأ الملفات التي تختارها بنفسك. لم ننسخ كتبًا محمية بحقوق نشر إلى خادم الموقع. أضف فقط الملفات التي تملك حق استخدامها أو نشرها.</p>
+</main>
+<script>
+(function(){
+'use strict';
+const DB='zmReaderDB', STORE='books';let db=null,currentId=null,currentType='',fontSize=22,night=false,currentUrl=null;
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allBooks(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.saved-a.saved));r.onerror=()=>reject(r.error);});}
+function getBook(id){return new Promise((resolve,reject)=>{const r=tx().get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function saveBook(book){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(book);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function removeBook(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+function safeText(html){const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,iframe,object,embed,form,link,meta').forEach(n=>n.remove());return doc.body.innerText||doc.body.textContent||'';}
+function showText(text,progress=0){const area=$('readerArea');area.innerHTML='';const box=document.createElement('article');box.id='textReader';box.textContent=text;box.style.fontSize=fontSize+'px';if(night){box.style.background='#17231f';box.style.color='#eee8d8';area.style.background='#17231f'}else{box.style.background='#fff';box.style.color='#263a32';area.style.background='#fff'}area.appendChild(box);if(progress>0)box.scrollTop=progress;box.addEventListener('scroll',()=>{if(!currentId)return;const max=box.scrollHeight-box.clientHeight;const p=max>0?box.scrollTop/max:0;getBook(currentId).then(b=>{if(b){b.progress=p;saveBook(b)}}).catch(()=>{});},{passive:true});}
+async function openBook(book){currentId=book.id;currentType=book.type;$('bookTitle').textContent=book.name;$('deleteBtn').hidden=false;if(currentUrl)URL.revokeObjectURL(currentUrl);if(book.type==='pdf'){currentUrl=URL.createObjectURL(book.blob);$('readerArea').innerHTML='';const frame=document.createElement('iframe');frame.id='pdfReader';frame.title=book.name;frame.src=currentUrl;$('readerArea').appendChild(frame);}else{showText(book.text||'',0);const box=$('textReader');if(book.progress)box.scrollTop=Math.round((box.scrollHeight-box.clientHeight)*book.progress);}await renderList();}
+async function renderList(){const list=$('libraryList');list.innerHTML='';const books=await allBooks();if(!books.length){list.textContent='لا توجد كتب محفوظة بعد.';return;}books.forEach(b=>{const card=document.createElement('div');card.className='saved';const title=document.createElement('strong');title.textContent=b.name;const small=document.createElement('small');small.textContent=(b.type.toUpperCase())+' · '+new Date(b.saved).toLocaleDateString();const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('span');fill.style.width=Math.round((b.progress||0)*100)+'%';bar.appendChild(fill);const btn=document.createElement('button');btn.type='button';btn.textContent='افتح الكتاب';btn.style.marginTop='9px';btn.onclick=()=>openBook(b);card.append(title,small,bar,btn);list.appendChild(card);});}
+$('bookFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const ext=file.name.split('.').pop().toLowerCase();if(!['pdf','txt','html','htm'].includes(ext)){$('status').textContent='هذا النوع غير مدعوم في هذه النسخة.';return;}try{$('status').textContent='جارٍ حفظ الكتاب...';const type=ext==='pdf'?'pdf':'text';const book={id:'b'+Date.now()+Math.random().toString(16).slice(2),name:file.name,type,blob:type==='pdf'?file:null,text:type==='text'?safeText(await file.text()):'',progress:0,saved:Date.now()};await saveBook(book);$('status').textContent='تم حفظ الكتاب على هذا الجهاز.';await openBook(book);}catch(err){$('status').textContent='تعذر حفظ الملف. قد تكون مساحة التخزين غير كافية.';}e.target.value='';});
+$('fontUp').onclick=()=>{fontSize=Math.min(38,fontSize+2);const t=$('textReader');if(t)t.style.fontSize=fontSize+'px';};
+$('fontDown').onclick=()=>{fontSize=Math.max(14,fontSize-2);const t=$('textReader');if(t)t.style.fontSize=fontSize+'px';};
+$('themeBtn').onclick=()=>{night=!night;const t=$('textReader');if(t){t.style.background=night?'#17231f':'#fff';t.style.color=night?'#eee8d8':'#263a32';$('readerArea').style.background=night?'#17231f':'#fff';}};
+$('deleteBtn').onclick=async()=>{if(!currentId)return;if(!confirm('هل تريد حذف هذا الكتاب من الجهاز؟'))return;await removeBook(currentId);currentId=null;$('bookTitle').textContent='لم يتم اختيار كتاب';$('deleteBtn').hidden=true;$('readerArea').innerHTML='<div id="empty">اختر كتابًا من القائمة أو أضف ملفًا جديدًا.</div>';if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;await renderList();};
+openDB().then(renderList).catch(()=>{$('status').textContent='تعذر فتح مساحة حفظ الكتب في المتصفح. جرّب تحديث الصفحة.';});
+window.addEventListener('beforeunload',()=>{if(currentUrl)URL.revokeObjectURL(currentUrl);});
+})();
+</script>
+</body>
+</html>
