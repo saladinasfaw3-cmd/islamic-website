@@ -85,3 +85,11 @@ footer{margin-top:20px}
 }
 @media(max-width:360px){.cards{grid-template-columns:1fr}.card p{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Search feedback and lightweight rendering refinements */
+.search-status{min-height:1.6em;margin:-16px auto 20px;color:var(--zm-muted);font-size:14px;text-align:center}
+#cards .card[hidden]{display:none!important}
+.teacher-avatar img{aspect-ratio:1/1}
+button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:420px){.search-status{font-size:13px;margin-bottom:14px}}
