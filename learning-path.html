@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2922">
+<meta name="description" content="የZULFIKAR MEDIA ለጀማሪዎች የእስላማዊ እውቀት ተከታታይ የመማር መንገድ።">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="zulfikar-logo-128.jpg">
+<link rel="canonical" href="https://saladinasfaw3-cmd.github.io/islamic-website/learning-path.html">
+<title>የጀማሪ የእውቀት መንገድ | ZULFIKAR MEDIA</title>
+<style>
+:root{--g:#0c2922;--g2:#174638;--gold:#c8a96a;--paper:#f7f6f0;--ink:#263a32;--line:#dce5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Ethiopic",sans-serif;line-height:1.8}
+header{background:var(--g);color:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#f0d28d;text-decoration:none;font-weight:700}
+main{max-width:900px;margin:auto;padding:22px 15px 55px}
+.hero{background:linear-gradient(135deg,#0c2922,#205541);color:#fff;border-radius:16px;padding:25px 18px;text-align:center}
+.hero h1{color:#efd28d;margin:0 0 5px;font-size:27px}.arabic{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;font-size:22px}
+.progress-card,.stage{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0;box-shadow:0 4px 14px #102e2708}
+.progress-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}
+.track{height:10px;background:#e9eee8;border-radius:20px;overflow:hidden;margin:10px 0}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#174638,#c8a96a);transition:width .2s}
+.stage{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
+.number{width:40px;height:40px;border-radius:50%;background:#174638;color:#f4d991;display:grid;place-items:center;font-weight:700}
+.stage h2{font-size:19px;color:var(--g2);margin:0}.stage .ar{font-family:serif;direction:rtl;color:#6d765f}
+.stage p{margin:5px 0}.stage ul{margin:6px 0;padding-inline-start:22px}
+.stage a{color:#176044;font-weight:700;text-decoration:none}.stage a:hover{text-decoration:underline}
+.done{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:9px;border-top:1px solid #edf0eb;font-weight:700}
+.done input{width:20px;height:20px;accent-color:#174638}
+.note{background:#fff8e7;border-right:4px solid var(--gold);padding:13px;border-radius:9px;margin:16px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{border:1px solid #cbd8ce;border-radius:9px;padding:9px 13px;background:#fff;color:#174638;font:inherit;cursor:pointer}
+button.primary{background:#174638;color:#fff;border-color:#174638}
+footer{text-align:center;color:#66766d;font-size:13px;padding:20px}
+@media(max-width:560px){.hero h1{font-size:23px}.stage{grid-template-columns:34px 1fr;padding:13px}.number{width:34px;height:34px}.stage h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header><a href="./">← ZULFIKAR MEDIA</a><span>የጀማሪ የእውቀት መንገድ</span></header>
+<main>
+<section class="hero">
+<div class="arabic">طريق طالب العلم المبتدئ</div>
+<h1>የእስላማዊ እውቀት የመማር መንገድ</h1>
+<p>ከመሠረታዊ እውቀት ጀምረው በቀስታና በተከታታይ ይማሩ።</p>
+</section>
+<section class="progress-card" aria-live="polite">
+<div class="progress-head"><span>የእድገት ሁኔታ</span><span id="progressText">0 / 6</span></div>
+<div class="track"><span id="progressBar"></span></div>
+<div id="progressCaption">ጉዞዎን ይጀምሩ። ያጠናቀቁትን ደረጃ ምልክት ያድርጉ።</div>
+<div class="actions"><button id="resetProgress" type="button">እድገትን አጽዳ</button><a href="teachers.html" style="align-self:center;color:#176044;font-weight:700;text-decoration:none">የደርሶች መዝገብ ↗</a></div>
+</section>
+<section class="stage">
+<div class="number">1</div><div><h2>ቁርአን ማንበብና ተጅዊድ</h2><div class="ar">القرآن الكريم والتجويد</div><p>በትክክለኛ ንባብ ይጀምሩ፤ የፊደላት መውጫና መሠረታዊ የተጅዊድ ደንቦችን ከብቁ አስተማሪ ይማሩ።</p><ul><li>በየቀኑ ትንሽ ክፍል ማንበብና መድገም።</li><li>የተማሩትን ንባብ ለአስተማሪ ማስተካከል።</li></ul><a href="teachers.html?subject=ተጅዊድና የቁርአን ንባብ">የተጅዊድ ደርሶችን ይፈልጉ ↗</a><label class="done"><input type="checkbox" data-step="1"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<section class="stage">
+<div class="number">2</div><div><h2>ዐቂዳና ተውሒድ</h2><div class="ar">العقيدة والتوحيد</div><p>የእስልምናን የእምነት መሠረቶች፣ የተውሒድ ትርጉምና መሠረታዊ ጉዳዮችን በሥርዓት ይማሩ።</p><a href="teachers.html?subject=ዐቂዳና ተውሒድ">የዐቂዳ ደርሶችን ይፈልጉ ↗</a><label class="done"><input type="checkbox" data-step="2"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<section class="stage">
+<div class="number">3</div><div><h2>የዒባዳ ፊቅህ</h2><div class="ar">فقه العبادات</div><p>የጥርትና፣ የሶላት፣ የጾምና ሌሎች የዒባዳ ድንጋጌዎችን በሚከተሉት የፊቅህ መርሆች መሠረት ይማሩ።</p><a href="teachers.html?subject=ፊቅህና የዒባዳ ሕግጋት">የፊቅህ ደርሶችን ይፈልጉ ↗</a><label class="done"><input type="checkbox" data-step="3"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<section class="stage">
+<div class="number">4</div><div><h2>የዓረብኛ ቋንቋ መሠረቶች</h2><div class="ar">النحو والصرف</div><p>ቀላል የዓረብኛ ንባብን በማጠናከር ነሕውና ሶርፍን ከመሠረታዊ መጽሐፍት ጋር ይማሩ።</p><a href="teachers.html?subject=ነሕውና ሶርፍ">የነሕውና ሶርፍ ደርሶችን ይፈልጉ ↗</a><label class="done"><input type="checkbox" data-step="4"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<section class="stage">
+<div class="number">5</div><div><h2>ሐዲስና የሐዲስ መርሆች</h2><div class="ar">الحديث ومصطلح الحديث</div><p>ከመሠረታዊ ሐዲሶች ጀምረው የሐዲስ ዘገባ፣ የሐዲስ ክፍሎችና የማስረጃ አጠቃቀምን ይማሩ።</p><a href="teachers.html?subject=ሐዲስና ሙስጠለሑል ሐዲስ">የሐዲስ ደርሶችን ይፈልጉ ↗</a><label class="done"><input type="checkbox" data-step="5"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<section class="stage">
+<div class="number">6</div><div><h2>ሲራ፣ አዳብና ተርቢያ</h2><div class="ar">السيرة والآداب والتربية</div><p>የነቢዩ ﷺ ሕይወትን፣ የእውቀት ፈላጊ ሥነ-ምግባርንና የተግባር ማሻሻያን ይማሩ።</p><a href="teachers.html?subject=ሲራና የነብያት ታሪክ">የሲራ ደርሶችን ይፈልጉ ↗</a> · <a href="teachers.html?subject=ተርቢያ፣ አዳብና ስነ-ምግባር">የአዳብ ደርሶች ↗</a><label class="done"><input type="checkbox" data-step="6"> ይህን ደረጃ አጠናቅቄያለሁ</label></div>
+</section>
+<div class="note">ማስታወሻ፦ ይህ አጠቃላይ የጀማሪ መመሪያ ነው፤ የሁሉም ሰው የመማር ደረጃና ሁኔታ አንድ አይደለም። በተለይ የዐቂዳና የፊቅህ ጉዳዮችን በብቁ አስተማሪ መመሪያ ይማሩ፤ ከአንድ ደረጃ ወደ ሌላ ሲሄዱ የቀደመውን እውቀት ይድገሙ።</div>
+</main>
+<footer><a href="./" style="color:#176044">ZULFIKAR MEDIA</a> · العلم • الهداية • الدعوة</footer>
+<script>
+(function(){
+const key="zmLearningPathV1";
+const boxes=[...document.querySelectorAll("[data-step]")];
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){saved={};}
+function render(){
+ let done=0;
+ boxes.forEach(box=>{box.checked=!!saved[box.dataset.step];if(box.checked)done++;});
+ document.getElementById("progressText").textContent=done+" / "+boxes.length;
+ document.getElementById("progressBar").style.width=(done/boxes.length*100)+"%";
+ document.getElementById("progressCaption").textContent=done===boxes.length?"ما شاء الله! ሁሉንም ደረጃዎች ምልክት አድርገዋል።":done?"የጉዞዎን "+done+" ደረጃ አጠናቅቀዋል። በቀስታ ይቀጥሉ።":"ጉዞዎን ይጀምሩ። ያጠናቀቁትን ደረጃ ምልክት ያድርጉ።";
+}
+boxes.forEach(box=>box.addEventListener("change",()=>{saved[box.dataset.step]=box.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}render();}));
+document.getElementById("resetProgress").addEventListener("click",()=>{if(!confirm("የተቀመጠውን የመማር እድገት ማጥፋት ይፈልጋሉ?"))return;saved={};try{localStorage.removeItem(key);}catch(e){}render();});
+render();
+})();
+</script>
+</body>
+</html>
