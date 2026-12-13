@@ -340,8 +340,8 @@ function render(){
    buckets.get(found?found.name:'ሌሎች / ያልተመደቡ').push({teacher:t[0],lesson:x});
   }));
   list.innerHTML=[...buckets.entries()].filter(([name,entries])=>entries.length).map(([name,entries])=>
-   '<details class="teacher"><summary>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></summary><ul>'+
-   entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+lessonMarkup(e.lesson)+'</li>').join('')+'</ul></details>'
+   '<section class="teacher subject-category"><h2>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+
+   entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+lessonMarkup(e.lesson)+'</li>').join('')+'</ul></section>'
   ).join('');
  }
  document.getElementById('teacherView').classList.toggle('view-active',currentView==='teacher');
