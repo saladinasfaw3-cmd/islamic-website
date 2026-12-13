@@ -6,6 +6,7 @@
 header{background:#0c2922;color:#d9bd7c;padding:20px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 header a{color:white;text-decoration:none}.wrap{max-width:1050px;margin:auto;padding:35px 5%}
 h1,h2{color:#174638}.intro{text-align:center;padding:25px 0}.search{width:100%;padding:14px;border:1px solid #ccd6ce;border-radius:8px;font-size:16px;margin:12px 0 25px}
+.search-highlight{background:#ffe08a;color:#3b2b00;border-radius:3px;padding:0 2px;font-weight:700}
 .teacher{background:white;border:1px solid #e3e8e1;border-radius:10px;margin:12px 0;padding:16px 20px}
 .teacher h2{font-size:19px;margin:0}.teacher summary{cursor:pointer;font-weight:bold;color:#174638}
 ul{padding-right:24px}li{margin:5px 0}li a{color:#17634a;text-decoration:none}li a:hover{text-decoration:underline}.voice-box{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:20px;margin:0 0 22px;text-align:center;box-shadow:0 5px 18px #102e270d}.voice-box strong{color:#174638;font-size:19px}.voice-box p{color:#68766e;margin:6px 0}.voice-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:13px 0}.voice-actions button,.voice-actions select{border:0;border-radius:7px;padding:11px 15px;font-size:15px}.voice-actions button{background:#174638;color:white}.voice-actions button:last-child{background:#e9eee8;color:#174638}.voice-actions select{border:1px solid #d7ded8;background:#fff;color:#243a32}#assistantReply{font-weight:bold;color:#174638}#assistantResults{text-align:right;margin-top:12px}#assistantResults a{display:block;background:#f3f6f1;border:1px solid #e1e8df;border-radius:7px;padding:9px 12px;margin:7px 0;color:#17634a;text-decoration:none}#assistantResults a:hover{background:#e9eee8}.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.lesson-actions a,.lesson-actions button{font:inherit;font-size:13px;border:1px solid #dce6dc;border-radius:7px;padding:6px 10px;background:#f3f6f1;color:#17634a;text-decoration:none;cursor:pointer}.lesson-actions button{background:#174638;color:#fff;border-color:#174638}.telegram-preview{margin-top:10px;padding:10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px;overflow:hidden}.telegram-preview[hidden]{display:none}.telegram-preview iframe{max-width:100%!important}
@@ -343,6 +344,28 @@ function relevanceScore(value,q,terms,groups){
  });
  return score;
 }
+function highlightSearchTerms(raw){
+ const list=document.getElementById('list');
+ list.querySelectorAll('.search-highlight').forEach(mark=>mark.replaceWith(document.createTextNode(mark.textContent)));
+ const terms=normalizeText(raw).split(/\\s+/).filter(term=>term.length>1&&!searchStopWords.has(term));
+ if(!terms.length)return;
+ const targets=list.querySelectorAll('.teacher > ul > li > strong,.teacher > strong');
+ targets.forEach(node=>{
+  const original=node.textContent,lower=original.toLowerCase();
+  const hits=[];
+  terms.forEach(term=>{let at=lower.indexOf(term.toLowerCase());while(at!==-1){hits.push([at,at+term.length]);at=lower.indexOf(term.toLowerCase(),at+term.length);}});
+  hits.sort((a,b)=>a[0]-b[0]);
+  if(!hits.length)return;
+  const fragment=document.createDocumentFragment();let pos=0;
+  hits.forEach(([start,end])=>{
+   if(start<pos)return;
+   fragment.appendChild(document.createTextNode(original.slice(pos,start)));
+   const mark=document.createElement('mark');mark.className='search-highlight';mark.textContent=original.slice(start,end);fragment.appendChild(mark);pos=end;
+  });
+  fragment.appendChild(document.createTextNode(original.slice(pos)));
+  node.replaceChildren(fragment);
+ });
+}
 function searchLessons(announceVoice=false){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
@@ -402,6 +425,7 @@ function searchLessons(announceVoice=false){
   });
   cards.sort((a,b)=>Number(a.dataset.searchOrder||0)-Number(b.dataset.searchOrder||0)).forEach(card=>card.parentNode.appendChild(card));
  }
+ highlightSearchTerms(raw);
  document.getElementById('searchStatus').textContent=!q
   ? 'በድምሩ '+cards.length+' የዝርዝር ክፍሎች ተዘርዝረዋል።'
   : teacherCount
