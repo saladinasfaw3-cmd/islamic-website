@@ -235,6 +235,25 @@ html.zm-splash-seen #zmSplash{display:none}
 @media(max-width:480px){.zm-splash-emblem{width:136px;height:136px}.zm-splash-logo{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){#zmSplash *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
+
+/* Ibadah tools shortcut section */
+.ibadah-tools{background:linear-gradient(180deg,#edf2eb 0%,#f7f6f0 100%);padding-top:48px;padding-bottom:52px}
+.ibadah-tools .tools-wrap{max-width:1120px;margin:0 auto}
+.ibadah-tools .tools-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.ibadah-tools .tools-heading .tools-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#174638;color:#e4c47b;font-size:23px;box-shadow:0 5px 14px #17463820}
+.ibadah-tools .tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.ibadah-tools .tool-card{position:relative;display:flex;align-items:center;gap:13px;text-align:left;padding:17px 15px;background:#fff;border:1px solid #e1e8df;border-radius:14px;text-decoration:none;box-shadow:0 5px 18px #102e2709;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ibadah-tools .tool-card:hover{transform:translateY(-4px);border-color:#c6ad72;box-shadow:0 12px 25px #102e2716}
+.ibadah-tools .tool-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#edf3ed;font-size:24px}
+.ibadah-tools .tool-copy{min-width:0}
+.ibadah-tools .tool-copy strong{display:block;color:#174638;font-size:16px}
+.ibadah-tools .tool-copy small{display:block;color:#718078;font-size:12px;line-height:1.5}
+.ibadah-tools .tool-arrow{margin-left:auto;color:#b08a43;font-size:20px}
+.ibadah-tools .tools-cta{display:inline-block;margin-top:22px;padding:10px 23px;border-radius:30px;background:#174638;color:#fff;text-decoration:none;font-weight:bold;box-shadow:0 5px 14px #17463820}
+.ibadah-tools .tools-cta:hover{background:#0c2922}
+@media(max-width:760px){.ibadah-tools .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ibadah-tools .tool-card{padding:13px 11px;gap:10px}.ibadah-tools .tool-icon{width:40px;height:40px;flex-basis:40px;font-size:21px}.ibadah-tools .tool-copy strong{font-size:14px}}
+@media(max-width:390px){.ibadah-tools .tools-grid{grid-template-columns:1fr}.ibadah-tools .tool-card{max-width:100%}}
+
 </style>
 
 <link rel="stylesheet" href="site.css?v=5">
@@ -294,6 +313,20 @@ html.zm-splash-seen #zmSplash{display:none}
 </div>
 </section>
 
+
+<section class="section ibadah-tools" id="ibadah-tools">
+ <div class="tools-wrap">
+  <div class="tools-heading"><span class="tools-mark" aria-hidden="true">☪</span><h2 class="section-title">የኢባዳ መሣሪያዎች</h2></div>
+  <p class="subtitle">ለዕለታዊ ኢባዳዎቻችሁ የሚያግዙ ቀላልና ጠቃሚ መሣሪያዎች</p>
+  <div class="tools-grid">
+   <a class="tool-card" href="ibadah.html"><span class="tool-icon">🕌</span><span class="tool-copy"><strong>የሶላት ሰዓት</strong><small>የአምስቱን ሶላቶች ሰዓት ይመልከቱ</small></span><span class="tool-arrow">←</span></a>
+   <a class="tool-card" href="ibadah.html"><span class="tool-icon">🧭</span><span class="tool-copy"><strong>የቂብላ አቅጣጫ</strong><small>ወደ ቅዱስ ካዕባ ያለውን አቅጣጫ ይወቁ</small></span><span class="tool-arrow">←</span></a>
+   <a class="tool-card" href="ibadah.html"><span class="tool-icon">📖</span><span class="tool-copy"><strong>የቁርአን አንባቢ</strong><small>ሱራዎችን በዓረብኛ እና ትርጉም ያንብቡ</small></span><span class="tool-arrow">←</span></a>
+   <a class="tool-card" href="ibadah.html"><span class="tool-icon">💰</span><span class="tool-copy"><strong>የዘካ ማስያ</strong><small>የዘካ መጠንን በግምት ያስሉ</small></span><span class="tool-arrow">←</span></a>
+  </div>
+  <a class="tools-cta" href="ibadah.html">ሁሉንም መሣሪያዎች ይክፈቱ ←</a>
+ </div>
+</section>
 
 <section class="section" id="voice">
 <h2 class="section-title">የድምፅ ረዳት</h2>
