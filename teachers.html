@@ -268,7 +268,7 @@ function matchesQuery(text,groups){
 function searchLessons(announceVoice=false){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
- const terms=q.split(/\\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
+ const terms=q.split(/\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
  const queryGroups=terms.map(expandIntent);
  const cards=[...document.querySelectorAll('.teacher')];
  let teacherCount=0, lessonCount=0;
