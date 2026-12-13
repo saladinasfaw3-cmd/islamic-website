@@ -36,7 +36,24 @@ function act(action,id,card){const s=state(id);
   if(action==='collection'){const v=prompt('اسم القائمة الشخصية:',s.collection||'قائمتي');if(v!==null){s.collection=v.trim();if(v.trim()&&!data.collections.includes(v.trim()))data.collections.push(v.trim());save();syncCollectionOptions();$('libFilter').value='collection:'+encodeURIComponent(v.trim());apply();renderPersonal('collection:'+encodeURIComponent(v.trim()));}}
   if(action==='share'){const url=new URL(bookLink(card)||location.href,location.href).href;if(navigator.share)navigator.share({title:title(card)+' | ZULFIKAR MEDIA',url}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>alert('تم نسخ رابط الكتاب.')).catch(()=>prompt('انسخ الرابط:',url));else prompt('انسخ الرابط:',url);}
 }
-cards.forEach(card=>{addTools(card);const read=card.querySelector('.book-read-btn');if(read)read.addEventListener('click',()=>{const s=state(getId(card));s.last=Date.now();s.visits=(s.visits||0)+1;s.progress=0;save();});});
+cards.forEach(card=>{
+ addTools(card);
+ const read=card.querySelector('.book-read-btn');
+ if(read)read.addEventListener('click',()=>{const s=state(getId(card));s.last=Date.now();s.visits=(s.visits||0)+1;s.progress=0;save();});
+ // Tapping the book card itself opens the book; inner links and controls keep their own actions.
+ card.style.cursor='pointer';
+ card.setAttribute('tabindex','0');
+ card.setAttribute('role','link');
+ card.setAttribute('aria-label','فتح الكتاب: '+title(card));
+ const openBook=()=>{
+   const direct=card.querySelector('.book-read-btn');
+   if(direct){const s=state(getId(card));s.last=Date.now();s.visits=(s.visits||0)+1;s.progress=0;save();location.href=direct.href;return;}
+   const source=card.querySelector('.links a[href]');
+   if(source)window.open(source.href,'_blank','noopener');
+ };
+ card.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea,summary'))return;openBook();});
+ card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();openBook();}});
+});
 const categorySelect=$('libCategory');
 groups.forEach(g=>{const o=document.createElement('option');o.value=g.dataset.group;o.textContent=groupNames[g.dataset.group]||g.dataset.group;categorySelect.appendChild(o);});
 function visibleCards(){return cards.filter(c=>!c.hidden);}
