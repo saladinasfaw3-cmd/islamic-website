@@ -363,5 +363,57 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<aside id="appInstallBanner" class="app-install-banner" hidden aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
+  <img src="app-icon.svg" alt="" width="48" height="48">
+  <div class="app-install-copy"><strong>ZULFIKAR MEDIA አፕ ይጫኑ</strong><span>ደርሶችን በስልክዎ ላይ በቀጥታ ይክፈቱ።</span></div>
+  <button type="button" id="appInstallButton">አፕ ጫን</button>
+  <button type="button" id="appInstallClose" class="app-install-close" aria-label="ዝጋ">×</button>
+</aside>
+<script>
+(function(){
+ const banner=document.getElementById("appInstallBanner");
+ const installButton=document.getElementById("appInstallButton");
+ const closeButton=document.getElementById("appInstallClose");
+ if(!banner||!installButton||!closeButton)return;
+ let installPrompt=null;
+ const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(isStandalone)return;
+ const dismissedAt=Number(localStorage.getItem("zmInstallDismissedAt")||0);
+ const show=()=>{if(Date.now()-dismissedAt>7*24*60*60*1000)banner.hidden=false;};
+ window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+  installButton.textContent="አፕ ጫን";
+  show();
+ });
+ window.addEventListener("appinstalled",()=>{
+  banner.hidden=true;
+  installPrompt=null;
+  localStorage.removeItem("zmInstallDismissedAt");
+ });
+ window.addEventListener("load",()=>setTimeout(show,1800));
+ installButton.addEventListener("click",async()=>{
+  if(installPrompt){
+   installPrompt.prompt();
+   await installPrompt.userChoice;
+   installPrompt=null;
+   banner.hidden=true;
+   return;
+  }
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid=/android/i.test(navigator.userAgent);
+  const msg=isIOS
+   ?"በSafari ውስጥ ይክፈቱ፤ Share ይጫኑና “Add to Home Screen” ይምረጡ።"
+   :isAndroid
+    ?"በChrome ውስጥ ይክፈቱ፤ ከላይ ⋮ ይጫኑና “Install app” ወይም “Add to Home screen” ይምረጡ።"
+    :"በስልክዎ Chrome ወይም Safari ውስጥ ይክፈቱና ከBrowser ማውጫው “Install app” ወይም “Add to Home Screen” ይምረጡ።";
+  alert(msg);
+ });
+ closeButton.addEventListener("click",()=>{
+  banner.hidden=true;
+  localStorage.setItem("zmInstallDismissedAt",String(Date.now()));
+ });
+})();
+</script>
 </body>
 </html>
