@@ -34,5 +34,37 @@
     }
   ],
   "id": "./",
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "የእስላማዊ ቤተ-መፅሐፍ",
+      "short_name": "ቤተ-መፅሐፍ",
+      "description": "ኪታቦችን ይፈልጉና ያንብቡ",
+      "url": "./library.html"
+    },
+    {
+      "name": "ደርሶችና መምህራን",
+      "short_name": "ደርሶች",
+      "description": "የእስላማዊ ትምህርቶችን ይክፈቱ",
+      "url": "./teachers.html"
+    },
+    {
+      "name": "የኢባዳ መሳሪያዎች",
+      "short_name": "ኢባዳ",
+      "description": "ሶላት፣ ቂብላና ዘካ",
+      "url": "./ibadah.html"
+    },
+    {
+      "name": "ቁርኣን ቲላዋ",
+      "short_name": "ቁርኣን",
+      "description": "የቁርኣን ንባብ ይክፈቱ",
+      "url": "./#quran-recitation"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing"
+    ]
+  }
 }
