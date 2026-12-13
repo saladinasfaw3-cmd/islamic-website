@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="ZULFIKAR MEDIA — የእስላማዊ እውቀት፣ የመምህራን ደርሶችና የኪታብ ትምህርቶች።">
 <meta name="theme-color" content="#0c2922">
-<title>ZULFIKAR MEDIA | منصة العلم والدعوة</title>
+<title>ZULFIKAR MEDIA | የእስላማዊ እውቀት መድረክ</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -187,92 +187,33 @@ nav{justify-content:center;gap:15px}
 
 <header>
 <div class="logo">ZULFIKAR MEDIA</div>
-<nav>
-<a href="#home">Home</a>
-<a href="teachers.html">የመምህራን ደርሶች</a>
-<a href="#lessons">Lessons</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
+<nav aria-label="ዋና ማውጫ">
+<a href="#home">መነሻ</a><a href="teachers.html">የመምህራን ደርሶች</a><a href="#lessons">የትምህርት ዘርፎች</a><a href="#about">ስለ መድረኩ</a><a href="#contact">አግኙን</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
-<div class="arabic">منصة العلم والدعوة</div>
+<div class="arabic" lang="ar" dir="rtl">منصة العلم الشرعي والدعوة</div>
 <h1>ZULFIKAR MEDIA</h1>
-<p>
-A platform dedicated to Islamic knowledge,
-authentic teachings and beneficial lessons.
-</p>
-<p dir="rtl">منارة لنشر العلم الشرعي والدعوة إلى الله</p>
-<a href="#lessons" class="btn">Explore Lessons ←</a>
+<p>መሠረታዊና ጥልቅ የእስልምና እውቀትን፣ የዑለማዎችን ትምህርቶችና ጠቃሚ ደርሶችን በቀላሉ ለማግኘት የተዘጋጀ መድረክ።</p>
+<p dir="rtl" lang="ar">منارة لنشر العلم الشرعي والدعوة إلى الله على منهج أهل السنة والجماعة</p>
+<a href="#lessons" class="btn">ደርሶችን ይመልከቱ ←</a>
 </section>
 
 <section class="section" id="lessons">
-<h2 class="section-title">የእስላማዊ ትምህርት ክፍሎች</h2>
-<p class="subtitle">የሚፈልጉትን የእውቀት ዘርፍ ይምረጡ</p>
-
-<input class="search" id="search"
-placeholder="🔍 ትምህርት ይፈልጉ..." type="search"
-oninput="filterLessons()">
+<h2 class="section-title">የእስላማዊ ትምህርት ዘርፎች</h2>
+<p class="subtitle">የሚፈልጉትን ዘርፍ በአማርኛ ወይም በዓረብኛ ይፈልጉና ይምረጡ</p>
+<input class="search" id="search" aria-label="የትምህርት ዘርፍ ፍለጋ" placeholder="🔍 ሐዲስ / الحديث / ፊቅህ / الفقه..." type="search" oninput="filterLessons()">
 
 <div class="cards" id="cards">
-
-<div class="card">
-<div class="symbol">📖</div>
-<h3>Hadith</h3>
-<p>የሐዲስ ትምህርቶች</p>
-<a href="teachers.html?subject=ሐዲስና ሙስጠለሑል ሐዲስ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">⚖️</div>
-<h3>Fiqh</h3>
-<p>የፊቅህ ትምህርቶች</p>
-<a href="teachers.html?subject=ፊቅህና የዒባዳ ሕግጋት">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">📚</div>
-<h3>Aqidah</h3>
-<p>የዐቂዳ ትምህርቶች</p>
-<a href="teachers.html?subject=ዐቂዳና ተውሒድ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">✍️</div>
-<h3>Nahw & Sarf</h3>
-<p>የዐረብኛ ሰዋሰው ትምህርቶች</p>
-<a href="teachers.html?subject=ነሕውና ሶርፍ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">🌙</div>
-<h3>Sirah</h3>
-<p>የነቢዩ ﷺ ታሪክ</p>
-<a href="teachers.html?subject=ሲራና የነብያት ታሪክ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">📜</div>
-<h3>Mustalah al-Hadith</h3>
-<p>የሐዲስ ሳይንስ</p>
-<a href="teachers.html?subject=ሐዲስና ሙስጠለሑል ሐዲስ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">🎓</div>
-<h3>Usul al-Fiqh</h3>
-<p>የፊቅህ መርሆች</p>
-<a href="teachers.html?subject=ኡሱሉል ፊቅህ">View Lessons →</a>
-</div>
-
-<div class="card">
-<div class="symbol">🌿</div>
-<h3>Tarbiyah</h3>
-<p>የእስላማዊ አስተዳደግና ትምህርት</p>
-<a href="teachers.html?subject=ተርቢያ፣ አዳብና ስነ-ምግባር">View Lessons →</a>
-</div>
-
+<div class="card"><div class="symbol">📖</div><h3>ሐዲስ</h3><p>የነቢዩ ﷺ ሐዲሶች</p><p class="category-arabic" lang="ar" dir="rtl">الحديث النبوي</p><a href="teachers.html?subject=ሐዲስና ሙስጠለሑል ሐዲስ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">⚖️</div><h3>ፊቅህ</h3><p>የዒባዳና የሸሪዓ ሕግጋት</p><p class="category-arabic" lang="ar" dir="rtl">الفقه وأحكام العبادات</p><a href="teachers.html?subject=ፊቅህና የዒባዳ ሕግጋት">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">📚</div><h3>ዐቂዳና ተውሒድ</h3><p>የእምነትና የተውሒድ ትምህርቶች</p><p class="category-arabic" lang="ar" dir="rtl">العقيدة والتوحيد</p><a href="teachers.html?subject=ዐቂዳና ተውሒድ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">✍️</div><h3>ነሕውና ሶርፍ</h3><p>የዐረብኛ ሰዋሰውና ቃላት አቀራረጽ</p><p class="category-arabic" lang="ar" dir="rtl">النحو والصرف</p><a href="teachers.html?subject=ነሕውና ሶርፍ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">🌙</div><h3>ሲራ</h3><p>የነቢያትና የነቢዩ ﷺ ታሪክ</p><p class="category-arabic" lang="ar" dir="rtl">السيرة النبوية</p><a href="teachers.html?subject=ሲራና የነብያት ታሪክ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">📜</div><h3>ሙስጠለሑል ሐዲስ</h3><p>የሐዲስ ሳይንስና መርሆች</p><p class="category-arabic" lang="ar" dir="rtl">مصطلح الحديث</p><a href="teachers.html?subject=ሐዲስና ሙስጠለሑል ሐዲስ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">🎓</div><h3>ኡሱሉል ፊቅህ</h3><p>የፊቅህ መርሆችና መሠረቶች</p><p class="category-arabic" lang="ar" dir="rtl">أصول الفقه</p><a href="teachers.html?subject=ኡሱሉል ፊቅህ">ደርሶችን ይመልከቱ ←</a></div>
+<div class="card"><div class="symbol">🌿</div><h3>ተርቢያና አዳብ</h3><p>የእስላማዊ አስተዳደግና ሥነ-ምግባር</p><p class="category-arabic" lang="ar" dir="rtl">التربية والآداب</p><a href="teachers.html?subject=ተርቢያ፣ አዳብና ስነ-ምግባር">ደርሶችን ይመልከቱ ←</a></div>
 </div>
 </section>
 
@@ -299,15 +240,9 @@ oninput="filterLessons()">
 </section>
 
 <section class="section about" id="about">
-<h2 class="section-title">About ZULFIKAR MEDIA</h2>
-<p>
-ZULFIKAR MEDIA is an Islamic educational platform
-created to share beneficial knowledge, lessons
-and authentic Islamic teachings.
-</p>
-<p dir="rtl">
-موقع لنشر الدروس العلمية والعلوم الشرعية
-</p>
+<h2 class="section-title">ስለ ZULFIKAR MEDIA</h2>
+<p>ይህ መድረክ የእስልምና እውቀትን፣ የመምህራንን የኪታብ ደርሶችና ጠቃሚ ትምህርቶችን በሥርዓት ለማቅረብ የተዘጋጀ ነው። በመምህር፣ በኪታብ ወይም በትምህርት ዘርፍ በመፈለግ የሚፈልጉትን ደርስ ማግኘት ይችላሉ።</p>
+<p dir="rtl" lang="ar">منصة لترتيب الدروس العلمية وتيسير الوصول إليها حسب العلماء والكتب والموضوعات.</p>
 </section>
 
 <section class="social" id="contact">
@@ -316,11 +251,7 @@ and authentic Islamic teachings.
 <a class="btn" href="https://t.me/Durus_Tv1">Visit Our Telegram</a>
 </section>
 
-<footer>
-<strong>ZULFIKAR MEDIA</strong>
-<p>Knowledge • Guidance • Dawah</p>
-<p>© 2026 ZULFIKAR MEDIA. All Rights Reserved.</p>
-</footer>
+<footer><strong>ZULFIKAR MEDIA</strong><p>እውቀት • መመሪያ • ዳዕዋ</p><p dir="rtl" lang="ar">العلم • الهداية • الدعوة</p><p>© 2026 ZULFIKAR MEDIA • መብቱ የተጠበቀ ነው</p></footer>
 
 
 <script>
