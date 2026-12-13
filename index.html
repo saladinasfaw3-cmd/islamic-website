@@ -219,7 +219,7 @@ html.zm-splash-seen #zmSplash{display:none}
 .zm-splash-tag{font-size:14px;letter-spacing:2px;color:rgba(246,240,220,.78);margin-top:9px}
 .zm-splash-line{height:2px;width:130px;margin:25px auto 0;background:rgba(225,197,135,.2);overflow:hidden;border-radius:4px}
 .zm-splash-line:after{content:"";display:block;width:45%;height:100%;background:#e1c582;box-shadow:0 0 12px #e1c582;animation:zmLoad 2.5s ease-in-out infinite}
-.zm-splash-listen{position:relative;z-index:3;margin:0 0 10px;padding:11px 20px;border:1px solid rgba(232,205,145,.75);border-radius:30px;background:rgba(230,198,125,.13);color:#f8edcf;font:600 14px inherit;cursor:pointer;box-shadow:0 4px 22px rgba(0,0,0,.12)}
+.zm-splash-listen{position:relative;z-index:3;margin:0 0 10px;padding:11px 20px;border:1px solid rgba(232,205,145,.75);border-radius:30px;background:rgba(230,198,125,.13);color:#f8edcf;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 22px rgba(0,0,0,.12)}
 .zm-splash-listen:active{transform:scale(.97)}
 .zm-splash-skip{position:absolute;z-index:3;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid rgba(225,197,135,.45);background:rgba(255,255,255,.06);color:#f5e7bf;border-radius:30px;padding:9px 22px;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
 .zm-splash-hide{animation:zmFadeOut .65s ease forwards}
@@ -235,7 +235,7 @@ html.zm-splash-seen #zmSplash{display:none}
 @media(prefers-reduced-motion:reduce){#zmSplash *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
 </style>
-<script>try{if(sessionStorage.getItem('zmSplashSeen')==='1')document.documentElement.classList.add('zm-splash-seen');else sessionStorage.setItem('zmSplashSeen','1')}catch(e){}</script>
+
 <link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="app-enhancements.css?v=1">
 </head>
@@ -496,7 +496,7 @@ if ("serviceWorker" in navigator) {
  // Try to start the recitation as soon as the app opens.
  audio.play().then(()=>{
   if(listen)listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
-  if(splash&&!document.documentElement.classList.contains('zm-splash-seen')){
+  if(splash){
    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    setTimeout(closeSplash,reduced?650:3400);
   }
@@ -504,7 +504,7 @@ if ("serviceWorker" in navigator) {
   // Browsers often block sound until the user taps; keep the listen button visible.
   if(listen)listen.hidden=false;
  });
- if(splash&&document.documentElement.classList.contains('zm-splash-seen'))closeSplash();
+
 })();
 </script>
 <script src="app-enhancements.js?v=1"></script>
