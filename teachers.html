@@ -346,15 +346,61 @@ function assistantSpeak(message){
  const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));if(male)u.voice=male;else if(matching.length)u.voice=matching[0];window.speechSynthesis.speak(u);
 }
 let assistantRecognition=null;
-document.getElementById('assistantMic').addEventListener('click',()=>{
+const assistantMic=document.getElementById('assistantMic');
+const assistantStop=document.getElementById('assistantStop');
+const assistantLang=document.getElementById('assistantLang');
+const assistantVoiceStatus=document.getElementById('assistantVoiceStatus');
+function setListening(listening){
+ assistantMic.disabled=listening;
+ assistantStop.disabled=!listening;
+ assistantMic.textContent=listening?'🎙️ እየሰማሁ ነው...':'🎤 ተናገር';
+}
+setListening(false);
+assistantMic.addEventListener('click',()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){document.getElementById('assistantVoiceStatus').textContent='ይህ አሳሽ የድምፅ መለየትን አይደግፍም። በጽሑፍ ይፈልጉ።';return;}
- assistantRecognition=new SR();assistantRecognition.lang=document.getElementById('assistantLang').value;assistantRecognition.continuous=false;assistantRecognition.interimResults=false;
- document.getElementById('assistantVoiceStatus').textContent='እየሰማሁ ነው... ይናገሩ።';
- assistantRecognition.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;document.getElementById('assistantVoiceStatus').textContent='የተሰማው፦ '+e.results[0][0].transcript;searchLessons(true);};
- assistantRecognition.onerror=e=>{document.getElementById('assistantVoiceStatus').textContent=e.error==='not-allowed'?'ማይክሮፎን ፈቃድ አልተሰጠም።':'ድምፁን መለየት አልተቻለም።';};assistantRecognition.start();
+ if(!SR){assistantVoiceStatus.textContent='ይህ አሳሽ የድምፅ መለየትን አይደግፍም። Chrome ይጠቀሙ ወይም በጽሑፍ ይፈልጉ።';return;}
+ if(assistantRecognition){try{assistantRecognition.abort();}catch(err){}}
+ assistantRecognition=new SR();
+ assistantRecognition.lang=assistantLang.value;
+ assistantRecognition.continuous=false;
+ assistantRecognition.interimResults=false;
+ assistantRecognition.maxAlternatives=3;
+ assistantVoiceStatus.textContent='እየሰማሁ ነው... በግልጽ ይናገሩ።';
+ document.getElementById('assistantReply').textContent='';
+ document.getElementById('assistantResults').innerHTML='';
+ assistantRecognition.onstart=()=>setListening(true);
+ assistantRecognition.onresult=e=>{
+  const transcript=e.results[0]&&e.results[0][0]?e.results[0][0].transcript.trim():'';
+  if(!transcript){assistantVoiceStatus.textContent='ድምፁ በትክክል አልተለየም። እንደገና ይሞክሩ።';return;}
+  document.getElementById('q').value=transcript;
+  assistantVoiceStatus.textContent='የተሰማው፦ '+transcript;
+  searchLessons(true);
+ };
+ assistantRecognition.onerror=e=>{
+  const messages={
+   'not-allowed':'ማይክሮፎን ፈቃድ አልተሰጠም። ከChrome ቅንብር ፈቃድ ይስጡ።',
+   'service-not-allowed':'የድምፅ አገልግሎቱ አልተፈቀደም። በጽሑፍ ይፈልጉ።',
+   'no-speech':'ምንም ድምፅ አልተሰማም። ማይክሮፎኑ አጠገብ በግልጽ ይናገሩ።',
+   'audio-capture':'ማይክሮፎኑ አልተገኘም። የስልኩን ማይክሮፎን ይፈትሹ።',
+   'network':'የኢንተርኔት ችግር ተፈጥሯል። ግንኙነቱን ይፈትሹ።',
+   'aborted':'ማዳመጥ ተቋርጧል።'
+  };
+  assistantVoiceStatus.textContent=messages[e.error]||'ድምፁን መለየት አልተቻለም። እንደገና ይሞክሩ ወይም በጽሑፍ ይፈልጉ።';
+ };
+ assistantRecognition.onend=()=>setListening(false);
+ try{assistantRecognition.start();}catch(err){setListening(false);assistantVoiceStatus.textContent='ማዳመጥ መጀመር አልተቻለም። እንደገና ይሞክሩ።';}
 });
-document.getElementById('assistantStop').addEventListener('click',()=>{if(assistantRecognition)assistantRecognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();document.getElementById('assistantVoiceStatus').textContent='ድምፅ ቆሟል።';});
+assistantStop.addEventListener('click',()=>{
+ if(assistantRecognition){try{assistantRecognition.stop();}catch(err){}}
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ setListening(false);
+ assistantVoiceStatus.textContent='ማዳመጥ ቆሟል።';
+});
+assistantLang.addEventListener('change',()=>{
+ if(assistantRecognition){try{assistantRecognition.abort();}catch(err){}}
+ setListening(false);
+ assistantVoiceStatus.textContent=assistantLang.value==='ar-SA'?'تم تغيير لغة البحث إلى العربية.':'የፍለጋ ቋንቋው ወደ አማርኛ ተቀይሯል።';
+});
 updateStats();
 render();
 document.getElementById('q').addEventListener('input',searchLessons);
