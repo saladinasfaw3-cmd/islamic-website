@@ -219,42 +219,71 @@ function matchesQuery(text,groups){
 function searchLessons(announceVoice=false){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
- const terms=q.split(/\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
+ const terms=q.split(/\\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
  const queryGroups=terms.map(expandIntent);
  const cards=[...document.querySelectorAll('.teacher')];
  let teacherCount=0, lessonCount=0;
  cards.forEach(card=>{
   const summary=card.querySelector('summary');
-  const teacherMatch=terms.length>0&&matchesQuery(summary.textContent,queryGroups);
-  const items=[...card.querySelectorAll('li')];
+  const cardMatch=terms.length>0&&matchesQuery(summary?.textContent||'',queryGroups);
+  const items=[...card.querySelectorAll(':scope > ul > li')];
+  const bookRows=[...card.querySelectorAll(':scope > .book-teacher')];
   let matched=0;
-  items.forEach(item=>{
-   const yes=!q||teacherMatch||matchesQuery(item.textContent,queryGroups);
-   item.style.display=yes?'':'none';
-   if(yes)matched++;
-  });
-  const show=!q||teacherMatch||matched>0;
+  if(items.length){
+   items.forEach(item=>{
+    const yes=!q||cardMatch||matchesQuery(item.textContent,queryGroups);
+    item.style.display=yes?'':'none';
+    if(yes)matched++;
+   });
+  }else if(bookRows.length){
+   bookRows.forEach(item=>{
+    const yes=!q||cardMatch||matchesQuery(item.textContent,queryGroups);
+    item.style.display=yes?'':'none';
+    if(yes)matched++;
+   });
+  }else{
+   matched=!q||matchesQuery(card.textContent,queryGroups)?1:0;
+  }
+  const show=!q||cardMatch||matched>0;
   card.style.display=show?'':'none';
   if(q&&show)card.open=true;
-  else if(!q)card.open=false;
-  if(show&&q)teacherCount++;
-  if(q&&show)lessonCount+=teacherMatch?items.length:matched;
+  else if(!q&&summary)card.open=false;
+  if(q&&show)teacherCount++;
+  if(q&&show)lessonCount+=cardMatch?(items.length||bookRows.length||1):matched;
  });
  document.getElementById('searchStatus').textContent=!q
-  ? 'በድምሩ '+cards.length+' መምህራን ተዘርዝረዋል።'
+  ? 'በድምሩ '+cards.length+' የዝርዝር ክፍሎች ተዘርዝረዋል።'
   : teacherCount
-   ? 'የተገኙ መምህራን፦ '+teacherCount+' • የተዛመዱ ደርሶች፦ '+lessonCount
+   ? 'የተገኙ ውጤቶች፦ '+teacherCount+' ክፍሎች • የተዛመዱ ደርሶች፦ '+lessonCount
    : 'ትክክለኛ ውጤት አልተገኘም። የተለየ አጻጻፍ ወይም የትምህርቱን ዓይነት ይሞክሩ።';
  if(announceVoice){
   const visible=[...document.querySelectorAll('.teacher')].filter(card=>card.style.display!=='none');
-  const resultItems=visible.flatMap(card=>[...card.querySelectorAll('li')].filter(li=>li.style.display!=='none').map(li=>({teacher:card.querySelector('summary').childNodes[0].textContent.trim(),title:li.childNodes[0].textContent.trim(),url:li.querySelector('a')?.href}))).slice(0,5);
+  const resultItems=[];
+  const seen=new Set();
+  visible.forEach(card=>{
+   card.querySelectorAll('a[href*="t.me/Durus_Tv1/"]').forEach(a=>{
+    const row=a.closest('li,.book-teacher');
+    if(row&&row.style.display==='none')return;
+    if(seen.has(a.href))return;
+    seen.add(a.href);
+    const title=row?.querySelector('li strong')?.textContent?.trim()
+      ||card.querySelector('summary')?.childNodes[0]?.textContent?.trim()
+      ||card.querySelector(':scope > strong')?.textContent?.trim()
+      ||'ደርስ';
+    const teacher=row?.classList.contains('book-teacher')
+      ?row.querySelector('strong')?.textContent?.trim()
+      :card.querySelector('.count')?.textContent?.trim()||'ZULFIKAR MEDIA';
+    resultItems.push({teacher,title,url:a.href});
+   });
+  });
+  const limitedResults=resultItems.slice(0,5);
   const lang=document.getElementById('assistantLang').value;let reply;
   const resultsBox=document.getElementById('assistantResults');resultsBox.innerHTML='';
-  resultItems.forEach(item=>{if(!item.url)return;const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener';a.textContent=item.teacher+' — '+item.title+' — ደርሱን ክፈት ↗';resultsBox.appendChild(a);});
+  limitedResults.forEach(item=>{const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener';a.textContent=item.teacher+' — '+item.title+' — ደርሱን ክፈት ↗';resultsBox.appendChild(a);});
   if(!q)reply=lang==='ar-SA'?'من فضلك اذكر اسم المعلم أو عنوان الدرس.':'እባክዎ የመምህሩን ወይም የደርሱን ስም ይናገሩ።';
   else if(!teacherCount)reply=lang==='ar-SA'?'لم أجد نتيجة مطابقة في فهرس الدروس.':'በደርሶች ዝርዝራችን ውስጥ የሚዛመድ ውጤት አላገኘሁም።';
-  else if(lang==='ar-SA')reply='وجدت '+lessonCount+' درساً لدى '+teacherCount+' من المعلمين. '+resultItems.map(x=>x.teacher+': '+x.title).join('. ');
-  else reply='የተገኙት '+teacherCount+' መምህራን እና '+lessonCount+' ደርሶች ናቸው። '+resultItems.map(x=>x.teacher+'፦ '+x.title).join('። ');
+  else if(lang==='ar-SA')reply='وجدت '+lessonCount+' نتيجة في الفهرس. '+limitedResults.map(x=>x.teacher+': '+x.title).join('. ');
+  else reply='በዝርዝሩ ውስጥ '+lessonCount+' የሚዛመዱ ውጤቶች ተገኝተዋል። '+limitedResults.map(x=>x.teacher+'፦ '+x.title).join('። ');
   document.getElementById('assistantReply').textContent=reply;assistantSpeak(reply);
  }
 }
