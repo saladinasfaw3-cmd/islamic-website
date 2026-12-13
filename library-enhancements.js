@@ -31,7 +31,7 @@ function act(action,id,card){const s=state(id);
  if(action==='collection'){const v=prompt('የግል ዝርዝር/ፕሌይሊስት ስም፦',s.collection||'የእኔ ዝርዝር');if(v!==null){s.collection=v.trim();if(v.trim()&&!data.collections.includes(v.trim()))data.collections.push(v.trim());save();renderPersonal('collections');}}
  if(action==='share'){const url=new URL(bookLink(card)||location.href,location.href).href;if(navigator.share)navigator.share({title:title(card)+' | ZULFIKAR MEDIA',url}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>alert('የመጽሐፉ አገናኝ ተቀድቷል።')).catch(()=>prompt('አገናኙን ይቅዱ፦',url));else prompt('አገናኙን ይቅዱ፦',url);}
 }
-cards.forEach(addTools);
+cards.forEach(card=>{addTools(card);const read=card.querySelector('.book-read-btn');if(read)read.addEventListener('click',()=>{const s=state(getId(card));s.last=Date.now();s.visits=(s.visits||0)+1;s.progress=0;save();});});
 const categorySelect=$('libCategory');
 groups.forEach(g=>{const o=document.createElement('option');o.value=g.dataset.group;o.textContent=groupNames[g.dataset.group]||g.dataset.group;categorySelect.appendChild(o);});
 function visibleCards(){return cards.filter(c=>!c.hidden);}
