@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ZULFIKAR MEDIA - Islamic Knowledge and Education">
+<meta name="description" content="ZULFIKAR MEDIA — የእስላማዊ እውቀት፣ የመምህራን ደርሶችና የኪታብ ትምህርቶች።">\n<meta name="theme-color" content="#0c2922">
 <title>ZULFIKAR MEDIA | منصة العلم والدعوة</title>
 
 <style>
@@ -323,11 +323,27 @@ and authentic Islamic teachings.
 
 
 <script>
+function normalizeHomeSearch(value){
+return String(value||"").toLowerCase().normalize("NFKC")
+.replace(/[أإآٱ]/g,"ا").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي")
+.replace(/ى/g,"ي").replace(/ة/g,"ه")
+.replace(/[ሐኀ]/g,"ሀ").replace(/ሠ/g,"ሰ").replace(/ፀ/g,"ጸ")
+.replace(/ዐ/g,"አ").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
 function filterLessons(){
-const value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+const raw=document.getElementById("search").value;
+const terms=normalizeHomeSearch(raw).split(/\s+/).filter(Boolean);
+let shown=0;
+document.querySelectorAll("#cards .card").forEach(card=>{
+const text=normalizeHomeSearch(card.innerText);
+const match=!terms.length||terms.every(term=>text.includes(term));
+card.hidden=!match;
+if(match)shown++;
 });
+const status=document.getElementById("homeSearchStatus");
+if(status)status.textContent=!terms.length?"":shown
+? "የተገኙ የትምህርት ዘርፎች፦ "+shown
+: "የሚዛመድ የትምህርት ዘርፍ አልተገኘም። ሌላ ቃል ይሞክሩ።";
 }
 (function(){
 const start=document.getElementById('voiceStart');
