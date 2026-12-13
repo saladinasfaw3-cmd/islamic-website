@@ -110,7 +110,7 @@ function render(){
    const grouped=new Map();
    t[1].forEach(x=>{const key=normalizeText(x[0]);if(!grouped.has(key))grouped.set(key,{title:x[0],lessons:[]});grouped.get(key).lessons.push(x);});
    const entries=[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar'));
-   const initial=Array.from(t[0].replace(/^(ሸይኽ|ኡስታዝ)\\s*/,'').trim())[0]||'د';
+   const initial=Array.from(t[0].replace(/^(ሸይኽ|ኡስታዝ)\s*/,'').trim())[0]||'د';
    return '<details class="teacher"><summary class="teacher-summary"><span class="teacher-avatar" aria-hidden="true">'+initial+'</span><span class="teacher-info"><span class="teacher-name">'+t[0]+'</span><span class="teacher-meta">'+t[1].length+' ደርስ ልጥፎች • '+entries.length+' የተለያዩ ርዕሶች</span></span><span class="teacher-chevron" aria-hidden="true">⌄</span></summary><ul>'+
     entries.map(g=>'<li><strong>'+g.title+'</strong>'+(g.lessons.length>1?' <span class="count">('+g.lessons.length+' ልጥፎች)</span>':'')+g.lessons.map(lessonMarkup).join('')+'</li>').join('')+'</ul></details>';
   }).join('');
