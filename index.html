@@ -19,6 +19,13 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"ZULFIKAR MEDIA","url":"https://saladinasfaw3-cmd.github.io/islamic-website/","description":"በአማርኛና በዓረብኛ የእስላማዊ ደርሶች፣ መምህራንና የኪታብ ትምህርቶች መድረክ።","inLanguage":["am","ar"],"publisher":{"@type":"Organization","name":"ZULFIKAR MEDIA","sameAs":["https://t.me/Durus_Tv1","https://t.me/Durus_Nehw"]}}
 </script>
 <meta name="theme-color" content="#0c2922">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZULFIKAR MEDIA">
+
 <title>ZULFIKAR MEDIA | የእስላማዊ እውቀት መድረክ</title>
 
 <style>
@@ -347,5 +354,14 @@ stop.addEventListener('click',()=>{if(recognition)recognition.stop();if('speechS
 })();
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.error("ZULFIKAR MEDIA app setup:", error);
+    });
+  });
+}
+</script>
 </body>
 </html>
