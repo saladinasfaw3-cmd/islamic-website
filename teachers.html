@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="am"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="am"><head><meta charset="UTF-8"><meta name="theme-color" content="#0c2922"><meta name="description" content="የZULFIKAR MEDIA የእስላማዊ ደርሶች መዝገብ፤ በመምህር፣ በኪታብና በትምህርት ዘርፍ ይፈልጉ።"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>የመምህራን ደርሶች | ZULFIKAR MEDIA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#243a32;font-family:Arial,sans-serif;line-height:1.8}
@@ -265,8 +265,11 @@ const bookTitleVariants=[
  ["مصطلح الحديث","علم مصطلح الحديث"],
  ["السيرة النبوية","سيرة النبي"]
 ];
+const searchableTextCache=new Map();
 function searchableText(value){
- let result=normalizeText(value);
+ const source=String(value??"");
+ if(searchableTextCache.has(source))return searchableTextCache.get(source);
+ let result=normalizeText(source);
  for(const group of bookTitleVariants){
   const forms=group.map(normalizeText);
   if(forms.some(form=>form&&result.includes(form)))result+=' '+forms.join(' ');
@@ -274,6 +277,8 @@ function searchableText(value){
  for(const [arabic,amharic] of titleAliases){if(result.includes(normalizeText(arabic)))result+=' '+normalizeText(amharic);}
  for(const [teacher,spoken] of teacherAliases){if(result.includes(normalizeText(teacher)))result+=' '+normalizeText(spoken);}
  for(const [teacher,arabic] of arabicTeacherAliases){if(result.includes(normalizeText(teacher)))result+=' '+normalizeText(arabic);}
+ if(searchableTextCache.size>5000)searchableTextCache.clear();
+ searchableTextCache.set(source,result);
  return result;
 }
 const intentGroups = [
@@ -347,7 +352,7 @@ function relevanceScore(value,q,terms,groups){
 function highlightSearchTerms(raw){
  const list=document.getElementById('list');
  list.querySelectorAll('.search-highlight').forEach(mark=>mark.replaceWith(document.createTextNode(mark.textContent)));
- const terms=normalizeText(raw).split(/\\s+/).filter(term=>term.length>1&&!searchStopWords.has(term));
+ const terms=normalizeText(raw).split(/\s+/).filter(term=>term.length>1&&!searchStopWords.has(term));
  if(!terms.length)return;
  const targets=list.querySelectorAll('.teacher > ul > li > strong,.teacher > strong');
  targets.forEach(node=>{
@@ -549,7 +554,11 @@ assistantLang.addEventListener('change',()=>{
 });
 updateStats();
 render();
-document.getElementById('q').addEventListener('input',searchLessons);
+let searchDebounce=null;
+document.getElementById('q').addEventListener('input',()=>{
+ clearTimeout(searchDebounce);
+ searchDebounce=setTimeout(()=>searchLessons(),90);
+});
 const initialQuery=new URLSearchParams(window.location.search).get('q');
 if(initialQuery){document.getElementById('q').value=initialQuery;}
 searchLessons();
