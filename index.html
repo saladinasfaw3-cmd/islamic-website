@@ -306,6 +306,15 @@ html.zm-splash-seen #zmSplash{display:none}
 @media(max-width:650px){.women-feature{padding:45px 5%}.women-feature .women-panel{grid-template-columns:1fr;gap:20px;text-align:center;padding:25px 19px}.women-feature .women-emblem{grid-row:1;width:128px;height:128px}.women-feature .women-topics{justify-content:center}.women-feature .women-description{margin:auto}.women-feature .women-cta{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.women-feature .women-cta{transition:none}}
 
+
+/* Quran recitation section */
+.qari-section{padding:54px 5%;background:linear-gradient(135deg,#092e27,#10483b 58%,#0b352e);color:#fff}
+.qari-wrap{max-width:1080px;margin:auto}.qari-head{text-align:center;margin-bottom:24px}.qari-kicker{color:#e6c879;font-size:13px}.qari-title{font-size:clamp(25px,4vw,34px);margin:8px 0;color:#fff}.qari-subtitle{color:#d8e8df;margin:0 auto;max-width:650px;line-height:1.8}
+.qari-panel{max-width:760px;margin:auto;padding:24px;border:1px solid rgba(230,200,121,.45);border-radius:22px;background:rgba(255,255,255,.07);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+.qari-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qari-field label{display:block;color:#f0d991;font-size:13px;font-weight:700;margin:0 0 7px}.qari-field select{width:100%;min-height:48px;border-radius:12px;border:1px solid #d8c58b;background:#fff;color:#17382f;padding:10px;font:inherit}
+.qari-now{margin:20px 0 10px;text-align:center}.qari-now strong{display:block;font-size:21px;color:#fff}.qari-now span{font-size:13px;color:#d5e5dd}.qari-audio{width:100%;margin:8px 0 2px}
+.qari-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.qari-actions button,.qari-actions a{border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.qari-play{background:#e5c36d;color:#16382f}.qari-download{background:#fff;color:#16382f}.qari-status{text-align:center;min-height:24px;color:#e9dba9;font-size:13px;margin:12px 0 0}.qari-note{text-align:center;color:#c9dbd2;font-size:11px;margin:16px 0 0;line-height:1.7}
+@media(max-width:560px){.qari-section{padding:42px 5%}.qari-panel{padding:17px 14px}.qari-fields{grid-template-columns:1fr}.qari-actions button,.qari-actions a{flex:1;text-align:center}}
 </style>
 
 <link rel="stylesheet" href="site.css?v=5">
@@ -415,6 +424,23 @@ html.zm-splash-seen #zmSplash{display:none}
  </div>
 </section>
 
+
+<section class="qari-section" id="quran-recitation" aria-labelledby="qari-title">
+ <div class="qari-wrap">
+  <div class="qari-head"><span class="qari-kicker">تِلَاوَاتٌ خَاشِعَةٌ · የቁርአን ንባቦች</span><h2 class="qari-title" id="qari-title">የቁርአን ቃሪኦች ድምፅ</h2><p class="qari-subtitle">የሚወዱትን ቃሪ እና ሱራ ይምረጡ፤ ቁርአንን በቀጥታ በድረገፃችን ያዳምጡ።</p></div>
+  <div class="qari-panel">
+   <div class="qari-fields">
+    <div class="qari-field"><label for="qariSelect">ቃሪ ይምረጡ</label><select id="qariSelect"><option value="Alafasy_128kbps">ሚሽዓሪ ራሺድ አልዓፋሲ · مشاري العفاسي</option><option value="Abdul_Basit_Murattal_192kbps">ዓብዱልባሲጥ ዓብዱሳመድ · عبد الباسط</option><option value="Abdurrahmaan_As-Sudais_192kbps">ዓብዱረህማን አስሱደይስ · السديس</option><option value="MaherAlMuaiqly128kbps">ማሂር አልሙዐይቂሊ · المعيقلي</option><option value="Husary_128kbps">ማሕሙድ አልሑሰሪ · الحصري</option></select></div>
+    <div class="qari-field"><label for="qariSurah">ሱራ ይምረጡ</label><select id="qariSurah"></select></div>
+   </div>
+   <div class="qari-now"><strong id="qariCurrent">سورة الفاتحة</strong><span id="qariAyah">አያ 1</span></div>
+   <audio id="qariAudio" class="qari-audio" controls preload="none" playsinline></audio>
+   <div class="qari-actions"><button class="qari-play" id="qariStart" type="button">▶ ማዳመጥ ጀምር</button><a class="qari-download" id="qariDownload" href="https://everyayah.com/data/Alafasy_128kbps/001001.mp3" download target="_blank" rel="noopener noreferrer">⬇ የአሁኑን አያ አውርድ</a></div>
+   <p class="qari-status" id="qariStatus" role="status" aria-live="polite">ቃሪንና ሱራን መርጠው ማዳመጥ ይጀምሩ።</p>
+   <p class="qari-note">ድምፆቹ ከEveryAyah ይለቀቃሉ፤ ለማዳመጥ ኢንተርኔት ያስፈልጋል። እያንዳንዱ አያ በተከታታይ ይጫወታል።</p>
+  </div>
+ </div>
+</section>
 <section class="section ibadah-tools" id="beginner-path">
  <div class="tools-wrap">
   <div class="tools-heading"><span class="tools-mark" aria-hidden="true">🧭</span><h2 class="section-title">የጀማሪ መንገድ</h2></div>
