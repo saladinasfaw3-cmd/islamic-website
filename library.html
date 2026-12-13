@@ -33,6 +33,9 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 [hidden]{display:none!important}
 @media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero h1{font-size:26px}}
 .book-reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.book-reader-actions a{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:8px;padding:9px 11px;text-decoration:none;font-size:13px;font-weight:bold}.book-read-btn{background:#174638;color:#fff!important}.book-download-btn{background:#fff8e8;color:#73551d!important;border:1px solid #e5d4a5}.book-reader-actions a:hover{filter:brightness(.96)}
+
+/* Library personal tools */
+.library-tools{background:#fff;border:1px solid #e0e7df;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 4px 14px #102e2708}.library-tools h2{margin:0 0 10px;font-size:19px}.library-tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.library-tool-row select,.library-tool-row button{border:1px solid #d5dfd6;background:#f7faf6;color:#174638;border-radius:9px;padding:9px 11px;font:inherit;font-size:13px}.library-tool-row button{cursor:pointer;font-weight:bold}.library-tool-row button.active{background:#174638;color:white}.library-tool-note{font-size:12px;color:#6d7a72;margin:8px 0 0}.library-personal{background:#f1f5ef;border:1px solid #dce6dc;border-radius:12px;padding:12px;margin:12px 0}.library-personal h3{margin:0 0 8px;color:#174638}.library-personal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.library-personal-item{background:#fff;border:1px solid #e0e7df;border-radius:9px;padding:10px}.library-personal-item button{margin:5px 4px 0 0;border:0;border-radius:7px;padding:6px 9px;background:#edf2ec;color:#174638}.library-card-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #edf0eb}.library-card-tools button{border:1px solid #dce4dc;background:#f7faf6;color:#315448;border-radius:7px;padding:6px 8px;font-size:12px;cursor:pointer}.library-card-tools button.is-on{background:#fff4d9;border-color:#e6d5a6;color:#76591e}.library-cover{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;margin:-2px -2px 10px;padding:10px;border-radius:8px;background:linear-gradient(135deg,#0c2922,#285c49);color:#e8d39b;font-weight:bold;font-size:18px;border:3px double #d9bd7c}.library-cover small{display:block;font-size:10px;color:#f5ecd5;font-weight:normal}.library-card-meta{font-size:11px;color:#718078;margin-top:4px}.library-empty{padding:12px;color:#65766d;text-align:center}
 </style>
 </head>
 <body>
@@ -46,6 +49,16 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 </section>
 <input id="bookSearch" class="search" type="search" placeholder="ابحث عن كتاب أو علم... | መጽሐፍ ወይም የዕውቀት ዘርፍ ፈልግ..." aria-label="البحث في المكتبة | Search library">
 <p id="status" aria-live="polite" style="text-align:center;color:#63736a"></p>
+<section class="library-tools" aria-label="የቤተ-መጻሕፍት ማጣሪያና የግል ዝርዝር">
+<h2>የንባብ ማዕከል | የግል ቤተ-መጻሕፍት</h2>
+<div class="library-tool-row">
+<select id="libCategory" aria-label="የዕውቀት ዘርፍ"><option value="">ሁሉም ዘርፎች</option></select>
+<select id="libFilter" aria-label="ማጣሪያ"><option value="all">ሁሉም መጻሕፍት</option><option value="saved">የተወደዱ / የተቀመጡ</option><option value="completed">የተጠናቀቁ</option><option value="reading">በሂደት ላይ</option><option value="recent">የቅርብ ጊዜ ታሪክ</option></select>
+<select id="libSort" aria-label="ቅደም ተከተል"><option value="default">መደበኛ ቅደም ተከተል</option><option value="az">በስም ቅደም ተከተል</option><option value="recent">በቅርብ ጊዜ</option><option value="rating">በደረጃ</option></select>
+<button type="button" id="libResume">▶ ከቀጠልኩበት</button><button type="button" id="libExport">የግል ዝርዝሬን አውርድ</button><button type="button" id="libStorage">የማከማቻ አስተዳደር</button>
+</div><p class="library-tool-note">ምርጫዎች፣ የተወደዱ መጻሕፍት፣ ማስታወሻዎችና ታሪክ በዚህ መሣሪያ ላይ ይቀመጣሉ። ለሌላ መሣሪያ ለማዛወር የግል ዝርዝር ማውረድን ይጠቀሙ።</p>
+</section><section id="libPersonal" class="library-personal" hidden><h3 id="libPersonalTitle">የግል ዝርዝር</h3><div id="libPersonalGrid" class="library-personal-grid"></div></section>
+
 <section class="note">افتح قارئ الكتب لإضافة ملفاتك وقراءتها وحفظ موضعك. <span lang="am">የራስዎን መጻሕፍት ለማንበብና ለማስቀመጥ የኪታብ አንባቢውን ይክፈቱ።</span> <a href="reader.html" style="color:#174638;font-weight:bold">قارئ الكتب | የኪታብ አንባቢ ←</a></section>
 <h2>أقسام المكتبة | የቤተ-መጻሕፍቱ ክፍሎች</h2>
 <section class="grid" id="categories">
@@ -217,4 +230,5 @@ const requestedBook=new URLSearchParams(window.location.search).get('q');
 if(requestedBook){input.value=requestedBook;input.dispatchEvent(new Event('input'));document.getElementById('groupedBooks').scrollIntoView({behavior:'smooth',block:'start'});}
 })();
 </script>
+<script src="library-enhancements.js?v=1"></script>
 </body></html>
