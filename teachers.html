@@ -352,8 +352,7 @@ function render(){
   const selectedCategory=requestedSubject?categories.find(cat=>normalizeText(cat.name)===normalizeText(requestedSubject)):null;
   const visibleBuckets=[...buckets.entries()].filter(([name,entries])=>entries.length&&(!selectedCategory||name===selectedCategory.name));
   list.innerHTML=visibleBuckets.map(([name,entries])=>{
-   const selected=!!selectedCategory;
-   return '<section class="teacher subject-category"><button type="button" class="subject-toggle" aria-expanded="'+selected+'"><span>'+name+'</span><span class="count">'+entries.length+' ደርሶች　'+(selected?'':'▼')+'</span></button><ul data-default-hidden="'+(!selected)+'" '+(selected?'':'hidden')+'>'+
+   return '<section class="teacher subject-category"><button type="button" class="subject-toggle" aria-expanded="true"><span>'+name+'</span><span class="count">'+entries.length+' ደርሶች　▼</span></button><ul data-default-hidden="false">'+
     entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul></section>';
   }).join('');
   if(!visibleBuckets.length)list.innerHTML='<p>በዚህ ዘርፍ የተመዘገበ ደርስ አልተገኘም።</p>';
