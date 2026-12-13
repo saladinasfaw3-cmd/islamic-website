@@ -211,6 +211,9 @@ const q=this.value.trim().toLowerCase();let n=0;
 groups.forEach(g=>{let visible=0;g.querySelectorAll('.card').forEach(card=>{const ok=!q||card.innerText.toLowerCase().includes(q);card.hidden=!ok;if(ok){visible++;n++;}});g.hidden=!!q&&!visible;if(q&&visible)g.open=true;});
 status.textContent=q?(n?'الكتب المطابقة | የተገኙ መጻሕፍት: '+n:'لا توجد نتائج | ምንም ውጤት አልተገኘም'):'';
 });
+
+const requestedBook=new URLSearchParams(window.location.search).get('q');
+if(requestedBook){input.value=requestedBook;input.dispatchEvent(new Event('input'));document.getElementById('groupedBooks').scrollIntoView({behavior:'smooth',block:'start'});}
 })();
 </script>
 </body></html>
