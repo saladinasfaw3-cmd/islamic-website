@@ -89,7 +89,8 @@ const T=[
 ["አቡ ጁነይድ ሳላህ አሕመድ",[["كشف الشبهات",7904,1]]],
 ["ሸይኽ ሙሐመድ አማን አልጃሚ",[["شرح كتاب التوحيد",13409],["الواجبات المتحتمات على كل مسلم",13460],["شرح كتاب القواعد المثلى",13467],["شرح العقيدة الواسطية",13485],["شرح كتاب قرة عيون الموحدين",13521],["شرح العقيدة التدمرية",13553],["شرح الأصول الثلاثة والقواعد الأربعة وشروط الصلاة",13588],["شرح العقيدة الحموية",13600],["شرح العقيدة التدمرية",13631]]]
 ];
-let currentView='teacher';
+const requestedSubject=new URLSearchParams(window.location.search).get('subject');
+let currentView=requestedSubject?'subject':'teacher';
 function lessonMarkup(x){return '<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">🔊 ድምፁን በቴሌግራም ስማ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
 function render(){
  const list=document.getElementById('list');
@@ -141,6 +142,7 @@ function render(){
  document.getElementById('bookView').classList.toggle('view-active',currentView==='book');
  document.getElementById('seriesView').classList.toggle('view-active',currentView==='series');
  document.getElementById('subjectView').classList.toggle('view-active',currentView==='subject');
+ if(currentView==='subject'&&requestedSubject){[...list.querySelectorAll('.teacher')].forEach(card=>{if(card.querySelector('summary')?.textContent.includes(requestedSubject))card.open=true;});}
  searchLessons();
 }
 document.getElementById('teacherView').addEventListener('click',()=>{currentView='teacher';render();});
