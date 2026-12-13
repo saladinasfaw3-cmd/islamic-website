@@ -142,6 +142,7 @@ const groups=[...document.querySelectorAll('#groupedBooks .group')];
 const books=[...document.querySelectorAll('#books .book-card')];
 function classify(card){
 const t=card.innerText.toLowerCase();
+if(/الأدب المفرد|حلية طالب العلم|جامع بيان العلم/.test(t))return 'adab';
 if(/حديث|البخاري|مسلم|أبي داود|الترمذي|النسائي|ابن ماجه|موطأ|مسند|بلوغ المرام|رياض الصالحين/.test(t))return 'hadith';
 if(/تفسير|الطبري|ابن كثير|القرطبي|البغوي|السعدي|الجلالين/.test(t))return 'tafsir';
 if(/عقيدة|التوحيد|الواسطية|الطحاوية|الأصول الثلاثة|كشف الشبهات/.test(t))return 'aqidah';
