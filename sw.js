@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v42";
+const CACHE_NAME="zulfikar-media-v43";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -27,7 +27,9 @@ const APP_SHELL = [
   "./zulfikar-logo-128.jpg",
   "./app-icon.svg",
   "./islamic-architecture.svg"
-,\n  './women-niqab.svg'];
+,
+  "./women-niqab.svg"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(
