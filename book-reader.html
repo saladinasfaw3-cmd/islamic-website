@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="am" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2922">
+<title>የኪታብ አንባቢ | ZULFIKAR MEDIA</title>
+<link rel="stylesheet" href="site.css?v=5">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#243a32;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0c2922;color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}header .brand{color:#d9bd7c;font-size:19px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:18px 12px 50px}
+.panel{background:#fff;border:1px solid #e2e7df;border-radius:14px;padding:16px;box-shadow:0 4px 15px #102e2708}
+h1{font-size:24px;color:#174638;margin:0 0 6px}.muted{color:#66776e;font-size:14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:bold}
+.primary{background:#174638;color:#fff}.download{background:#fff5df;color:#73551d;border:1px solid #e5d4a5}
+.viewer{width:100%;height:min(78vh,900px);min-height:520px;border:1px solid #dce5dc;border-radius:10px;background:#f0f2ed}
+.notice{background:#fff8e8;border-right:4px solid #d9bd7c;border-radius:8px;padding:10px 13px;margin-top:12px;font-size:13px}
+@media(max-width:600px){header{justify-content:center}main{padding:12px 8px}.panel{padding:11px}.viewer{height:72vh;min-height:430px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="library.html">ኢስላማዊ ቤተ-መፅሐፍ</a></nav></header>
+<main><section class="panel">
+<h1 id="bookTitle">የኪታብ አንባቢ</h1>
+<p class="muted">ኪታቡን በዚህ ገጽ ላይ ማንበብ ይችላሉ። ለማውረድ የPDF ምንጭ አገናኙን ይጠቀሙ።</p>
+<div class="actions"><a class="primary" href="library.html">← ወደ ቤተ-መጻሕፍት ተመለስ</a><a id="downloadLink" class="download" href="#" target="_blank" rel="noopener">⬇ PDF አውርድ</a><a id="sourceLink" class="primary" href="#" target="_blank" rel="noopener">የመጽሐፉ ምንጭ</a></div>
+<iframe id="bookFrame" class="viewer" title="የኪታብ ንባብ" allow="fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="notice">የመጽሐፉ ምስልና የPDF ፋይል ከInternet Archive ምንጭ ይታያሉ። ስለዚህ ለንባብና ለማውረድ ኢንተርኔት ያስፈልጋል። የውጭ ምንጩ ሲቀየር ወይም ሲዘጋ አገልግሎቱ ሊቋረጥ ይችላል።</div>
+</section></main>
+<script>
+(function(){
+const catalog={
+ bukhari:{title:"صحيح البخاري",id:"FP1636",source:"https://waqfeya.net/books/صحيح-البخاري-ط-دار-الشعب-209bfe2f1a9c45fb9b27cfe97f084eab"},
+ muslim:{title:"صحيح مسلم",id:"fp98564_202502",source:"https://waqfeya.com/books/صحيح-مسلم-ط-المكنز-892bc3e636ec449a80f2164caf562609"},
+ abudawud:{title:"سنن أبي داود",id:"FP98580",source:"https://waqfeya.net/books/سنن-أبي-داود-ط-المكنز-eac3e72e29044871a416a8f2238599fd"},
+ tirmidhi:{title:"جامع الترمذي",id:"fp144449_202507",source:"https://waqfeya.net/books/جامع-الترمذي-سنن-الترمذي-ط-الأوقاف-السعودية/173c04b04f654787b3c8d7aedc38f7ab"},
+ nasai:{title:"سنن النسائي",id:"FP98571",source:"https://waqfeya.net/books/سنن-النسائي-ط-المكنز/51dd02b7af984187a083e752cc9f5c4f"},
+ muwatta:{title:"موطأ مالك",id:"waq5776_906",source:"https://waqfeya.net/books/موطأ-مالك-ت-عبد-الباقي/226ec7f550e84bc092b6c4a06a3f5bc6"},
+ ahmad:{title:"مسند الإمام أحمد",id:"fp155502_202501",source:"https://www.waqfeya.net/books/مسند-الإمام-أحمد-بن-حنبل-ط-دار-السلام-22553ff4acf240f7a93e31be07ebce65"},
+ riyad:{title:"رياض الصالحين",id:"fp154723_202506",source:"https://waqfeya.net/books/-رياض-الصالحين-ت-الأرناؤوط-ط-1405-e1cb6e6d4ca54750a7952e828f9179a6"}
+};
+const key=new URLSearchParams(location.search).get("book"),book=catalog[key];
+if(!book){document.getElementById("bookTitle").textContent="لم يتم تحديد كتاب";document.getElementById("bookFrame").remove();return;}
+document.title=book.title+" | ZULFIKAR MEDIA";
+document.getElementById("bookTitle").textContent=book.title;
+document.getElementById("bookFrame").src="https://archive.org/embed/"+encodeURIComponent(book.id);
+document.getElementById("downloadLink").href="https://archive.org/download/"+encodeURIComponent(book.id)+"/";
+document.getElementById("sourceLink").href=book.source;
+})();
+</script>
+</body></html>
