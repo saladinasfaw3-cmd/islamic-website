@@ -13,6 +13,43 @@ ul{padding-right:24px}li{margin:5px 0}li a{color:#17634a;text-decoration:none}li
 .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}.stat-card{background:#fff;border:1px solid #e3e8e1;border-radius:10px;padding:14px 10px;text-align:center}.stat-card strong{display:block;color:#174638;font-size:25px;line-height:1.4}.stat-card span{display:block;color:#68766e;font-size:13px}@media(max-width:520px){.stats-grid{gap:7px}.stat-card{padding:11px 5px}.stat-card strong{font-size:21px}.stat-card span{font-size:11px}}
 .view-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.view-switch button{border:1px solid #cbd8ce;border-radius:8px;padding:10px 16px;background:#fff;color:#174638;font:inherit;cursor:pointer}.view-switch button.view-active{background:#174638;color:#fff;border-color:#174638}.book-teacher{margin:8px 0;padding:10px 12px;background:#f7f8f5;border-radius:8px}.book-teacher strong{display:block;color:#174638;margin-bottom:4px}.count{color:#78847c;font-size:13px}.note{background:#e9eee8;padding:18px;border-radius:8px;margin-top:30px}
 footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
+
+/* Mobile layout refinements */
+@media(max-width:600px){
+  header{padding:14px 4%;align-items:center}
+  .wrap{padding:22px 4%}
+  .intro{padding:14px 0}
+  .intro h1{font-size:24px;margin:8px 0}
+  .intro p{font-size:14px}
+  .voice-box{padding:15px 12px}
+  .voice-box strong{font-size:17px}
+  .voice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .voice-actions select{grid-column:1/-1;width:100%;min-height:44px}
+  .voice-actions button{min-height:44px;width:100%}
+  .search{min-height:48px;padding:12px;font-size:16px}
+  .view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .view-switch button{min-width:0;min-height:46px;padding:8px 5px;font-size:14px;line-height:1.4}
+  .teacher{padding:13px 12px;margin:10px 0}
+  .teacher-summary{gap:10px}
+  .teacher-avatar{width:44px;height:44px;min-width:44px;font-size:18px}
+  .teacher-name{font-size:15px;line-height:1.5}
+  .teacher-meta{font-size:11px}
+  .lesson-actions{gap:7px}
+  .lesson-actions a,.lesson-actions button{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px}
+  .telegram-preview{margin-left:-4px;margin-right:-4px;padding:7px}
+  .telegram-preview iframe{width:100%!important;max-width:100%!important}
+  .book-teacher{padding:9px}
+  .note{padding:14px;font-size:14px}
+}
+@media(max-width:360px){
+  .stats-grid{grid-template-columns:1fr}
+  .stat-card{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
+  .stat-card strong{font-size:19px}
+  .teacher-summary{gap:8px}
+  .teacher-avatar{width:40px;height:40px;min-width:40px}
+  .view-switch button{font-size:13px}
+}
+
 </style></head><body>
 <header><strong>ZULFIKAR MEDIA</strong><a href="index.html">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
