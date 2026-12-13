@@ -183,5 +183,7 @@ function searchLessons(){
 }
 render();
 document.getElementById('q').addEventListener('input',searchLessons);
+const initialQuery=new URLSearchParams(window.location.search).get('q');
+if(initialQuery){document.getElementById('q').value=initialQuery;}
 searchLessons();
 </script></body></html>
