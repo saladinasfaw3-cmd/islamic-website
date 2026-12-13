@@ -36,6 +36,24 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 
 /* Library personal tools */
 .library-tools{background:#fff;border:1px solid #e0e7df;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 4px 14px #102e2708}.library-tools h2{margin:0 0 10px;font-size:19px}.library-tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.library-tool-row select,.library-tool-row button{border:1px solid #d5dfd6;background:#f7faf6;color:#174638;border-radius:9px;padding:9px 11px;font:inherit;font-size:13px}.library-tool-row button{cursor:pointer;font-weight:bold}.library-tool-row button.active{background:#174638;color:white}.library-tool-note{font-size:12px;color:#6d7a72;margin:8px 0 0}.library-personal{background:#f1f5ef;border:1px solid #dce6dc;border-radius:12px;padding:12px;margin:12px 0}.library-personal h3{margin:0 0 8px;color:#174638}.library-personal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.library-personal-item{background:#fff;border:1px solid #e0e7df;border-radius:9px;padding:10px}.library-personal-item button{margin:5px 4px 0 0;border:0;border-radius:7px;padding:6px 9px;background:#edf2ec;color:#174638}.library-card-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #edf0eb}.library-card-tools button{border:1px solid #dce4dc;background:#f7faf6;color:#315448;border-radius:7px;padding:6px 8px;font-size:12px;cursor:pointer}.library-card-tools button.is-on{background:#fff4d9;border-color:#e6d5a6;color:#76591e}.library-cover{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;margin:-2px -2px 10px;padding:10px;border-radius:8px;background:linear-gradient(135deg,#0c2922,#285c49);color:#e8d39b;font-weight:bold;font-size:18px;border:3px double #d9bd7c}.library-cover small{display:block;font-size:10px;color:#f5ecd5;font-weight:normal}.library-card-meta{font-size:11px;color:#718078;margin-top:4px}.library-empty{padding:12px;color:#65766d;text-align:center}
+/* Premium reading layout */
+body{font-family:"Noto Naskh Arabic","Amiri",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9}
+main{max-width:1180px;padding:22px 16px 64px}.hero{padding:30px 18px;border-radius:18px}
+.hero h1{font-size:clamp(27px,4vw,36px);line-height:1.5}.hero p{font-size:16px;line-height:2}
+.search{position:sticky;top:8px;z-index:5;max-width:850px;padding:15px 16px;border:2px solid #d8e1d8;box-shadow:0 5px 18px #102e2712;background:#fff}
+.library-tools{padding:18px;margin:16px 0}.library-tool-row select,.library-tool-row button{min-height:44px;font-size:14px}
+#groupedBooks{display:grid;gap:12px}.group{border-radius:15px;box-shadow:0 4px 15px #102e2708}
+.group summary{font-size:18px;padding:16px 18px;min-height:62px}
+.group .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:13px;padding:4px 14px 16px}
+.book-card{display:flex;flex-direction:column;min-width:0;padding:15px;border-radius:13px;box-shadow:0 3px 12px #102e270b}
+.book-card h3{font-size:19px;line-height:1.65}.book-card>p{font-size:14px;line-height:1.8;flex:1}
+.book-reader-actions a{flex:1;min-height:43px;text-align:center}.links a{font-size:12px}
+.library-card-tools button{min-height:36px;font-size:12px}.library-cover{min-height:88px;font-size:19px}
+.category-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:16px 0 22px}
+.category-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:9px 12px;border:1px solid #dce5db;border-radius:11px;background:#fff;color:#174638;text-decoration:none;font-weight:bold;box-shadow:0 2px 8px #102e2708}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.resource-grid .source{margin:0}
+.reading-hint{padding:12px 15px;background:#eef4ee;border:1px solid #dbe7dc;border-radius:10px;margin:12px 0;color:#315448}
+@media(max-width:600px){main{padding:12px 9px 45px}.hero{padding:22px 12px}.hero p{font-size:14px}.group summary{font-size:16px}.group .grid{padding:0 9px 12px;grid-template-columns:1fr}.book-card{padding:13px}.book-reader-actions{display:grid;grid-template-columns:1fr 1fr}.library-tools{padding:12px}.library-tool-row>*{flex:1 1 145px}}
 </style>
 </head>
 <body>
@@ -45,22 +63,22 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <h1>المكتبة الإسلامية</h1>
 <p>مكتبة للكتب الشرعية وعلوم الآلة، مرتبة حسب الفنون، مع روابط للقراءة والبحث.</p>
 <p>مكتبة تجمع كتب الشريعة الإسلامية واللغة العربية، مرتبة بحسب العلوم، مع روابط لمصادر القراءة والبحث.</p>
-<p lang="am">          </p>
+
 </section>
 <input id="bookSearch" class="search" type="search" placeholder="ابحث عن كتاب أو علم..." aria-label="البحث في المكتبة | Search library">
 <p id="status" aria-live="polite" style="text-align:center;color:#63736a"></p>
-<section class="library-tools" aria-label="- التصفية القائمة الشخصية">
-<h2>مركز القراءة والمكتبة الشخصية</h2>
+<section class="library-tools" aria-label="أدوات القراءة والمكتبة الشخصية">
+<h2>أدوات القراءة والمكتبة الشخصية</h2>
 <div class="library-tool-row">
 <select id="libCategory" aria-label="التصنيف"><option value="">جميع العلوم</option></select>
 <select id="libFilter" aria-label="التصفية"><option value="all">جميع الكتب</option><option value="saved">المفضلة والمحفوظة</option><option value="completed">الكتب المكتملة</option><option value="reading">قيد القراءة</option><option value="recent">سجل القراءة الأخير</option></select>
-<select id="libSort" aria-label="الترتيب"><option value="default"> الترتيب</option><option value="az"> الترتيب</option><option value="recent">الأحدث</option><option value="rating">حسب التقييم</option></select>
+<select id="libSort" aria-label="الترتيب"><option value="default">الترتيب الافتراضي</option><option value="az">أبجديًا</option><option value="recent">الأحدث</option><option value="rating">حسب التقييم</option></select>
 <button type="button" id="libResume">▶ متابعة القراءة</button><button type="button" id="libExport">تنزيل النسخة الاحتياطية</button><button type="button" id="libImport">استعادة النسخة الاحتياطية</button><input id="libImportFile" type="file" accept="application/json,.json" hidden><button type="button" id="libStorage">إدارة التخزين</button>
-</div><p class="library-tool-note">            القائمة الشخصية  </p>
+</div><p class="library-tool-note">تُحفظ المفضلة والملاحظات وسجل القراءة على هذا الجهاز. يمكنك تنزيل نسخة احتياطية لاستعادتها لاحقًا.</p>
 </section><section id="libPersonal" class="library-personal" hidden><h3 id="libPersonalTitle">القائمة الشخصية</h3><div id="libPersonalGrid" class="library-personal-grid"></div></section>
 
-<section class="note">افتح قارئ الكتب لإضافة ملفاتك وقراءتها وحفظ موضعك.  <a href="reader.html" style="color:#174638;font-weight:bold">قارئ الكتب |   ←</a></section>
-<h2>أقسام المكتبة | أقسام المكتبة</h2>
+<section class="reading-hint">لقراءة ملفات PDF أو TXT التي تملكها، افتح <a href="reader.html" style="color:#174638;font-weight:bold">قارئ الكتب</a>. الكتب الثمانية المحددة من كتب الحديث يمكن فتحها داخل قارئ ZULFIKAR MEDIA مباشرة.</section>
+<h2>تصفح المكتبة حسب المجال</h2>
 <section class="grid" id="categories">
 <article class="card"><h3>العقيدة والتوحيد</h3><p>متون العقيدة وشروحها وكتب التوحيد.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">الكتب المصورة</a></div></article>
 <article class="card"><h3>التفسير وعلوم القرآن</h3><p>كتب التفسير وعلوم القرآن والقراءات.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">المكتبة الوقفية</a></div></article>
@@ -73,23 +91,24 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <article class="card"><h3>المتون والشروح والحواشي</h3><p>المتون العلمية المختصرة وشروحها وحواشيها المعتمدة.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">الكتب المصورة</a></div></article>
 <article class="card"><h3>المعاجم وكتب اللغة</h3><p>معاجم اللغة وغريب الحديث ومفردات القرآن وكتب فقه اللغة.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">الكتب المصورة</a></div></article>
 </section>
-<h2>تصفح حسب العلم | تصفح حسب العلم</h2>
-<p class="subhead">اضغط على القسم لعرض الكتب التابعة له. | اختر القسم لعرض الكتب التابعة له.</p>
+<h2>الكتب المصنفة حسب العلوم</h2>
+<p class="subhead">اختر مجالًا للانتقال مباشرة إلى كتبه، ثم افتح الكتاب أو مصدر تنزيله.</p>
+<nav class="category-shortcuts" aria-label="أقسام المكتبة"><a href="#group-quran">القرآن والتفسير</a><a href="#group-hadith">الحديث</a><a href="#group-fiqh">الفقه</a><a href="#group-aqidah">العقيدة والتوحيد</a><a href="#group-sirah">السيرة والتاريخ</a><a href="#group-arabic">اللغة العربية</a><a href="#extra-library-resources">الأذكار والدعاء</a><a href="#extra-library-resources">الدروس الصوتية</a><a href="#extra-library-resources">المقالات والفتاوى</a><a href="#libPersonal">المحفوظات والمفضلة</a></nav>
 <div id="groupedBooks">
-<details class="group" open data-group="hadith"><summary><span>الحديث وعلومه<small>   </small></span></summary>
+<details class="group" open id="group-hadith" data-group="hadith"><summary><span>الحديث وعلومه<small>   </small></span></summary>
 <div class="hadith-shelves">
-<section class="hadith-shelf" data-hsub="core"><h3>أمهات كتب السنة | أمهات كتب السنة</h3><p>الكتب الستة والموطأ وما في معناها | الكتب الستة والموطأ وما في معناها</p><div class="grid"></div></section>
-<section class="hadith-shelf" data-hsub="musnad"><h3>المسانيد والمصنفات والمعاجم | المسانيد والمصنفات والمعاجم</h3><p>كتب الرواية والآثار المرتبة على المسانيد والأبواب |      </p><div class="grid"></div></section>
-<section class="hadith-shelf" data-hsub="ahkam"><h3>أحاديث الأحكام والشمائل | أحاديث الأحكام والشمائل</h3><p>مختارات الحديث في الفقه والفضائل والشمائل |      </p><div class="grid"></div></section>
-<section class="hadith-shelf" data-hsub="shuruh"><h3>شروح كتب الحديث | شروح كتب الحديث</h3><p>الشروح المطولة والمختصرة لأمهات كتب السنة |      </p><div class="grid"></div></section>
-<section class="hadith-shelf" data-hsub="mustalah"><h3>مصطلح الحديث وأصوله | مصطلح الحديث وأصوله</h3><p>مصطلحات الرواية وقواعد قبول الحديث وردّه |       </p><div class="grid"></div></section>
+<section class="hadith-shelf" data-hsub="core"><h3>أمهات كتب السنة</h3><p>الكتب الستة والموطأ وما في معناها</p><div class="grid"></div></section>
+<section class="hadith-shelf" data-hsub="musnad"><h3>المسانيد والمصنفات والمعاجم</h3><p>كتب الرواية والآثار المرتبة على المسانيد والأبواب |      </p><div class="grid"></div></section>
+<section class="hadith-shelf" data-hsub="ahkam"><h3>أحاديث الأحكام والشمائل</h3><p>مختارات الحديث في الفقه والفضائل والشمائل |      </p><div class="grid"></div></section>
+<section class="hadith-shelf" data-hsub="shuruh"><h3>شروح كتب الحديث</h3><p>الشروح المطولة والمختصرة لأمهات كتب السنة |      </p><div class="grid"></div></section>
+<section class="hadith-shelf" data-hsub="mustalah"><h3>مصطلح الحديث وأصوله</h3><p>مصطلحات الرواية وقواعد قبول الحديث وردّه |       </p><div class="grid"></div></section>
 <section class="hadith-shelf" data-hsub="rijal"><h3>الرجال والجرح والتعديل والعلل | الرجال والجرح والتعديل والعلل</h3><p>تراجم الرواة ونقد الأسانيد ومعرفة العلل |       </p><div class="grid"></div></section>
 </div></details>
-<details class="group" data-group="tafsir"><summary><span>التفسير وعلوم القرآن<small>  </small></span></summary><div class="grid"></div></details>
-<details class="group" data-group="aqidah"><summary><span>العقيدة والتوحيد<small> </small></span></summary><div class="grid"></div></details>
-<details class="group" data-group="fiqh"><summary><span>الفقه وأصوله<small>  </small></span></summary><div class="grid"></div></details>
-<details class="group" data-group="nahw"><summary><span>النحو والصرف واللغة<small>   </small></span></summary><div class="grid"></div></details>
-<details class="group" data-group="sirah"><summary><span>السيرة والتاريخ والتراجم<small>   </small></span></summary><div class="grid"></div></details>
+<details class="group" id="group-quran" data-group="tafsir"><summary><span>القرآن والتفسير<small>  </small></span></summary><div class="grid"></div></details>
+<details class="group" id="group-aqidah" data-group="aqidah"><summary><span>العقيدة والتوحيد<small> </small></span></summary><div class="grid"></div></details>
+<details class="group" id="group-fiqh" data-group="fiqh"><summary><span>الفقه وأصوله<small>  </small></span></summary><div class="grid"></div></details>
+<details class="group" id="group-arabic" data-group="nahw"><summary><span>اللغة العربية: النحو والصرف والبلاغة<small>   </small></span></summary><div class="grid"></div></details>
+<details class="group" id="group-sirah" data-group="sirah"><summary><span>السيرة والتاريخ والتراجم<small>   </small></span></summary><div class="grid"></div></details>
 <details class="group" data-group="adab"><summary><span>الآداب والتزكية والتربية<small>   </small></span></summary><div class="grid"></div></details>
 <details class="group" data-group="usul"><summary><span>أصول الفقه والقواعد<small>   </small></span></summary><div class="grid"></div></details>
 <details class="group" data-group="dawah"><summary><span>الدعوة والفرق والردود<small>  </small></span></summary><div class="grid"></div></details>
@@ -184,6 +203,7 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <article class="card book-card"><h3>العلل لابن أبي حاتم</h3><p>ابن أبي حاتم — علل الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%A7%D9%84%D8%B9%D9%84%D9%84%20%D9%84%D8%A7%D8%A8%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%AD%D8%A7%D8%AA%D9%85" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%A7%D9%84%D8%B9%D9%84%D9%84%20%D9%84%D8%A7%D8%A8%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%AD%D8%A7%D8%AA%D9%85" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>العلل الكبير للترمذي</h3><p>الإمام الترمذي — علل الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%A7%D9%84%D8%B9%D9%84%D9%84%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D9%84%D9%84%D8%AA%D8%B1%D9%85%D8%B0%D9%8A" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%A7%D9%84%D8%B9%D9%84%D9%84%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D9%84%D9%84%D8%AA%D8%B1%D9%85%D8%B0%D9%8A" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 </section>
+<section id="extra-library-resources"><h2>مواد ومصادر إضافية</h2><div class="resource-grid"><article class="source"><h3>الأذكار والأدعية</h3><p>مصادر للبحث عن كتب الأذكار والأدعية وقراءتها.</p><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في المكتبة الشاملة ↗</a></article><article class="source"><h3>الدروس الصوتية</h3><p>فهرس الدروس العلمية المسجلة والمصنفة حسب الشيوخ والكتب.</p><a href="teachers.html">فهرس الدروس والمحاضرات ↗</a></article><article class="source"><h3>المقالات والفتاوى</h3><p>مصادر للبحث في المقالات العلمية والفتاوى المنشورة.</p><a href="https://islamqa.info/ar" target="_blank" rel="noopener">فتاوى الإسلام سؤال وجواب ↗</a> <a href="https://binbaz.org.sa/" target="_blank" rel="noopener">موقع الشيخ ابن باز ↗</a></article></div></section>
 <h2>مكتبات النصوص الكاملة والقراءة المباشرة</h2>
 <section class="source"><h3>خِزانة — مكتبة النصوص التراثية</h3><p>مكتبة عربية مجانية تذكر أنها تضم أكثر من ٢٦ ألف كتاب بنصوص كاملة، مع البحث داخل الصفحات والإحالة إلى الجزء والصفحة. تُفتح الكتب من موقع المصدر، ولا تُنسخ تلقائيًا إلى خوادم ZULFIKAR MEDIA.</p><a href="https://www.khizanat.com/books" target="_blank" rel="noopener">تصفح الكتب كاملة ↗</a> <a href="https://www.khizanat.com/" target="_blank" rel="noopener">البحث في النصوص ↗</a></section>
 <section class="source"><h3>Kutub — المكتبة العربية</h3><p>مجموعة قراءة وبحث تضم كتبًا عربية تراثية في التفسير والحديث والفقه والعقيدة والنحو وغيرها، مع بيان ترخيص النصوص ومصادرها.</p><a href="https://www.ihyaussunnah.co.uk/kutub" target="_blank" rel="noopener">فتح مكتبة Kutub ↗</a></section>
