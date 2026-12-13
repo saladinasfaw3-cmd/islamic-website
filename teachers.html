@@ -1,5 +1,12 @@
 <!DOCTYPE html>
-<html lang="am"><head><meta charset="UTF-8"><meta name="theme-color" content="#0c2922"><meta name="description" content="የZULFIKAR MEDIA የእስላማዊ ደርሶች መዝገብ፤ በመምህር፣ በኪታብና በትምህርት ዘርፍ ይፈልጉ።">
+<html lang="am"><head><meta charset="UTF-8"><meta name="theme-color" content="#0c2922">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZULFIKAR MEDIA">
+<meta name="description" content="የZULFIKAR MEDIA የእስላማዊ ደርሶች መዝገብ፤ በመምህር፣ በኪታብና በትምህርት ዘርፍ ይፈልጉ።">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://saladinasfaw3-cmd.github.io/islamic-website/teachers.html">
 <meta property="og:type" content="website">
@@ -571,4 +578,13 @@ document.getElementById('q').addEventListener('input',()=>{
 const initialQuery=new URLSearchParams(window.location.search).get('q');
 if(initialQuery){document.getElementById('q').value=initialQuery;}
 searchLessons();
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.error("ZULFIKAR MEDIA app setup:", error);
+    });
+  });
+}
+</script>
+</body></html>
