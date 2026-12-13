@@ -27,9 +27,9 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./zulfikar-logo-128.jpg",
   "./app-icon.svg",
-  "./zulfikar-logo-original-512.svg,
-  './zulfikar-icon-192.png',
-  './zulfikar-icon-512.png'",
+  "./zulfikar-logo-original-512.svg",
+  "./zulfikar-icon-192.png",
+  "./zulfikar-icon-512.png",
   "./islamic-architecture.svg"
 ,
   "./women-niqab.svg"
