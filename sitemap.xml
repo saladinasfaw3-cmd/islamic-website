@@ -12,5 +12,6 @@
   <url><loc>https://saladinasfaw3-cmd.github.io/islamic-website/tasbih.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://saladinasfaw3-cmd.github.io/islamic-website/reader.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://saladinasfaw3-cmd.github.io/islamic-website/hadith.html</loc></url>
+  <url><loc>https://saladinasfaw3-cmd.github.io/islamic-website/learning-path.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://saladinasfaw3-cmd.github.io/islamic-website/ar/</loc></url>
 </urlset>
