@@ -16,7 +16,7 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
 <section class="voice-box"><strong>🎙️ ZULFIKAR MEDIA የድምፅ ረዳት</strong><p>የመምህሩን ስም፣ የኪታቡን ስም ወይም የትምህርቱን ዘርፍ በአማርኛ ወይም በዓረብኛ ይናገሩ።</p><div class="voice-actions"><select id="assistantLang"><option value="am-ET">አማርኛ</option><option value="ar-SA">العربية</option></select><button type="button" id="assistantMic">🎤 ተናገር</button><button type="button" id="assistantStop">አቁም</button></div><p id="assistantVoiceStatus" aria-live="polite">ማይክሮፎኑን ተጭነው ይናገሩ።</p><p id="assistantReply" aria-live="polite"></p><div id="assistantResults" aria-live="polite"></div></section><input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
 <p id="searchStatus" aria-live="polite" style="color:#64756c;font-size:14px;margin:-14px 0 18px"></p>
-<div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button></div><div id="list"></div>
+<div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button><button type="button" id="seriesView">ተከታታይ ደርሶች</button></div><div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer>ZULFIKAR MEDIA • العلم والدعوة</footer>
 <script>
@@ -101,20 +101,28 @@ function render(){
    return '<details class="teacher"><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች • '+entries.length+' ኪታቦች)</span></summary><ul>'+
     entries.map(g=>'<li><strong>'+g.title+'</strong>'+(g.lessons.length>1?' <span class="count">('+g.lessons.length+' ልጥፎች)</span>':'')+g.lessons.map(lessonMarkup).join('')+'</li>').join('')+'</ul></details>';
   }).join('');
- }else{
+ }else if(currentView==='book'){
   const books=new Map();
   T.forEach(t=>t[1].forEach(x=>{const key=normalizeText(x[0]);if(!books.has(key))books.set(key,{title:x[0],entries:[]});books.get(key).entries.push({teacher:t[0],lesson:x});}));
   list.innerHTML=[...books.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar')).map(g=>
    '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
    g.entries.map(e=>'<div class="book-teacher"><strong>'+e.teacher+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
   ).join('');
+ }else{
+  const series=[];
+  T.forEach(t=>t[1].forEach(x=>{
+   if(/\\b\\d+\\s*-\\s*\\d+\\b|\\d+\\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
+  }));
+  list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
  }
  document.getElementById('teacherView').classList.toggle('view-active',currentView==='teacher');
  document.getElementById('bookView').classList.toggle('view-active',currentView==='book');
+ document.getElementById('seriesView').classList.toggle('view-active',currentView==='series');
  searchLessons();
 }
 document.getElementById('teacherView').addEventListener('click',()=>{currentView='teacher';render();});
 document.getElementById('bookView').addEventListener('click',()=>{currentView='book';render();});
+document.getElementById('seriesView').addEventListener('click',()=>{currentView='series';render();});
 document.getElementById('list').addEventListener('click',e=>{const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
