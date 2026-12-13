@@ -272,7 +272,10 @@ function searchLessons(announceVoice=false){
       ||'ደርስ';
     const teacher=row?.classList.contains('book-teacher')
       ?row.querySelector('strong')?.textContent?.trim()
-      :card.querySelector('.count')?.textContent?.trim()||'ZULFIKAR MEDIA';
+      :currentView==='subject'
+       ?row?.querySelector('.count')?.textContent?.trim()||'ZULFIKAR MEDIA'
+       :card.querySelector('summary')?.childNodes[0]?.textContent?.trim()
+        ||card.querySelector('.count')?.textContent?.trim()||'ZULFIKAR MEDIA';
     resultItems.push({teacher,title,url:a.href});
    });
   });
