@@ -66,5 +66,29 @@
       "focus-existing",
       "navigate-existing"
     ]
-  }
+  },
+  "file_handlers": [
+    {
+      "action": "./reader.html",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ],
+        "text/plain": [
+          ".txt"
+        ],
+        "text/html": [
+          ".html",
+          ".htm"
+        ]
+      },
+      "icons": [
+        {
+          "src": "zulfikar-logo-original-512.svg",
+          "sizes": "512x512",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
 }
