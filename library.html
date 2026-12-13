@@ -12,7 +12,7 @@
 :root{--g:#0c2922;--g2:#174638;--gold:#d9bd7c}
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#243a32;font-family:Arial,sans-serif;line-height:1.8}
 header{background:var(--g);color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header a{color:white;text-decoration:none}header .brand{color:var(--gold);font-weight:bold;font-size:20px}
+header a{color:white;text-decoration:none}header .brand{color:var(--gold);font-weight:bold;font-size:20px}.et-flag{display:inline-block;vertical-align:middle;width:22px;height:14px;margin-inline-start:6px;border-radius:2px;border:1px solid #ffffff66;background:linear-gradient(to bottom,#078930 0 33.33%,#fcd116 33.33% 66.66%,#da121a 66.66%);opacity:.78;position:relative;box-shadow:0 1px 3px #0002}.et-flag:after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#0f66b3;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.85}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 main{max-width:1050px;margin:auto;padding:20px 14px 55px}
 .hero{text-align:center;background:linear-gradient(135deg,#0c2922,#205541);color:white;border-radius:14px;padding:25px 15px;margin-bottom:16px}
@@ -22,7 +22,7 @@ main{max-width:1050px;margin:auto;padding:20px 14px 55px}
 h2{color:var(--g2);margin:28px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .card{background:white;border:1px solid #e2e7df;border-radius:11px;padding:13px;box-shadow:0 3px 10px #102e2708}
-.card h3{margin:0 0 5px;color:var(--g2);font-size:20px}.amharic-meta{margin:7px 0 12px!important;padding-top:7px;border-top:1px dashed #dce4dc;color:#52675d!important;font-size:13px!important;line-height:1.7;direction:rtl;text-align:right}.card p{margin:4px 0 12px;color:#63736a;font-size:14px}
+.card h3{margin:0 0 5px;color:var(--g2);font-size:20px}.book-title-am{font-weight:bold;color:#174638!important;border-top:0!important;padding-top:0!important;margin:0 0 4px!important;font-size:14px!important}.amharic-meta{margin:7px 0 12px!important;padding-top:7px;border-top:1px dashed #dce4dc;color:#52675d!important;font-size:13px!important;line-height:1.7;direction:rtl;text-align:right}.card p{margin:4px 0 12px;color:#63736a;font-size:14px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a,.source a{display:inline-block;background:#edf2ec;color:#174638;text-decoration:none;border-radius:8px;padding:8px 11px;font-weight:bold}
 .links a:hover,.source a:hover{background:#e5d7b3}
@@ -35,7 +35,7 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="./">الرئيسية | Home</a><a href="teachers.html">الدروس | Lessons</a><a href="reader.html">قارئ الكتب | Reader</a><a href="ibadah.html">العبادة | Worship</a></nav></header>
+<header><a class="brand" href="./">ZULFIKAR MEDIA <span class="et-flag" role="img" aria-label="የኢትዮጵያ ባንዲራ"></span></a><nav><a href="./">الرئيسية | Home</a><a href="teachers.html">الدروس | Lessons</a><a href="reader.html">قارئ الكتب | Reader</a><a href="ibadah.html">العبادة | Worship</a></nav></header>
 <main>
 <section class="hero">
 <h1>المكتبة الإسلامية</h1>
@@ -155,8 +155,10 @@ if(/آداب|الأدب|التزكية|مدارج السالكين|حلية طا
 if(/الدعوة|الفرق|الردود|الملل/.test(t))return 'dawah';
 return 'other';
 }
+
+const bookTitlesAm={"صحيح البخاري":"ሰሒሕ አል-ቡኻሪ","صحيح مسلم":"ሰሒሕ ሙስሊም","سنن أبي داود":"ሱነን አቢ ዳውድ","جامع الترمذي":"ጃሚዕ አት-ቲርሚዚ","سنن النسائي":"ሱነን አን-ነሳኢ","سنن ابن ماجه":"ሱነን ኢብኑ ማጃ","موطأ مالك":"ሙወጣእ ማሊክ","مسند الإمام أحمد":"ሙስነድ ኢማም አሕመድ","رياض الصالحين":"ሪያዱ ሷሊሒን (የመልካሞች ገነቶች)","بلوغ المرام":"ቡሉጉል መራም (የሸሪዓ ድንጋጌ ሐዲሶች)","جامع البيان عن تأويل آي القرآن":"ጃሚዑል በያን (የቁርአን ተፍሲር)","تفسير القرآن العظيم":"ተፍሲሩል ቁርአኒል ዓዚም","الجامع لأحكام القرآن":"አል-ጃሚዕ ሊአሕካሚል ቁርአን","معالم التنزيل":"መዓሊሙት ተንዚል","تيسير الكريم الرحمن":"ተይሲሩል ከሪሚር ረሕማን","تفسير الجلالين":"ተፍሲሩል ጀላለይን","كتاب التوحيد":"ኪታቡት ተውሒድ (የአላህ አንድነት መጽሐፍ)","الأصول الثلاثة":"አል-ኡሱሉ አስ-ሰላሰ (ሦስቱ መሠረቶች)","كشف الشبهات":"ከሽፉሽ ሹቡሃት (ጥርጣሬዎችን ማጋለጥ)","العقيدة الواسطية":"አል-ዐቂደቱል ዋሲጢያ","العقيدة الطحاوية":"አል-ዐቂደቱጥ ጠሓዊያ","لمعة الاعتقاد":"ሉምዓቱል ኢዕቲቃድ","شرح السنة":"ሸርሑስ ሱንና (የሱንና ማብራሪያ)","شرح أصول اعتقاد أهل السنة والجماعة":"የአህሉ ሱንና ወልጀማዓ ዓቂዳ መሠረቶች ማብራሪያ","الأم":"አል-ኡም (የኢማም ሻፊዒ የፊቅህ መጽሐፍ)","المجموع شرح المهذب":"አል-መጅሙዕ ሸርሑል ሙሀዘዛብ","المغني":"አል-ሙግኒ","بداية المجتهد ونهاية المقتصد":"ቢዳየቱል ሙጅተሂድ ወ ኒሃየቱል ሙቅተሲድ","المدونة الكبرى":"አል-ሙደወነቱል ኩብራ","الهداية شرح بداية المبتدي":"አል-ሂዳያ (የቢዳየቱል ሙብተዲ ማብራሪያ)","زاد المستقنع":"ዛዱል ሙስቅኒዕ","عمدة الفقه":"ዑምደቱል ፊቅህ","الورقات":"አል-ወረቃት (የኡሱሉል ፊቅህ መግቢያ)","روضة الناظر":"ረውደቱን ናዚር","إعلام الموقعين":"ኢዕላሙል ሙወቂዒን","السيرة النبوية":"አስ-ሲረቱን ነበዊያ (የነቢዩ ﷺ ታሪክ)","زاد المعاد":"ዛዱል መዓድ","الرحيق المختوم":"አር-ረሒቁል መኽቱም","سير أعلام النبلاء":"ሲየሩ አዕላሚን ኑበላእ","البداية والنهاية":"አል-ቢዳያ ወን ኒሃያ (መጀመሪያና መጨረሻ)","المقدمة الآجرومية":"አል-ሙቀዲመቱል አጅሩሚያ","قطر الندى وبل الصدى":"ቀጥሩን ነዳ ወ በሉስ ሰዳ","ألفية ابن مالك":"አልፊየቱ ኢብኒ ማሊክ (የኢብኑ ማሊክ ሺህ ቤት ግጥም)","مغني اللبيب عن كتب الأعاريب":"ሙግኒል ለቢብ","شذور الذهب":"ሹዙሩዝ ዘሀብ","شذا العرف في فن الصرف":"ሸዛል ዑርፍ (የሶርፍ ጥበብ)","مراح الأرواح":"መራሁል አርዋሕ","البناء في الصرف":"አል-ቢናእ ፊስ ሶርፍ","الأدب المفرد":"አል-አደቡል ሙፍረድ (የነቢያዊ ሥነ-ምግባር)","مدارج السالكين":"መዳሪጁስ ሳሊኪን","حلية طالب العلم":"ሒልየቱ ጣሊቢል ዒልም (የዕውቀት ተማሪ ጌጥ)","جامع بيان العلم وفضله":"ጃሚዑ በያኒል ዒልም ወ ፈድሊሂ (የዕውቀት ትሩፋትና ማብራሪያ)"};
 const amharicLabels={hadith:'የሐዲስ መጻሕፍት፤ የነቢዩ ﷺ ንግግሮች፣ ተግባሮችና ፈቃዶች ስብስብ።',tafsir:'የቁርአን ትርጓሜ፤ የአንቀጾችን ትርጉምና ማብራሪያ የሚያቀርብ።',aqidah:'ዓቂዳና ተውሒድ፤ የእስልምና እምነትንና የአላህን አንድነት የሚያብራራ።',fiqh:'ፊቅህ፤ የአምልኮና የዕለት ተዕለት ሕይወት ሸሪዓዊ ድንጋጌዎች።',nahw:'ነሕውና ሶርፍ፤ የዓረብኛ ቃላትን አወቃቀርና የኢዕራብ ሕጎችን የሚያስተምር።',sirah:'ሲራና ታሪክ፤ የነቢዩ ﷺ ሕይወትና የእስልምና ታሪክ።',adab:'አዳብና ተዝኪያ፤ የተማሪ ሥነ-ምግባርንና የልብ ማጥራትን የሚመለከት።',usul:'የፊቅህ መርሆች፤ ከሸሪዓ ማስረጃዎች ድንጋጌ የሚወጣበትን ዘዴ ያብራራል።',dawah:'ዳዕዋና ረዶች፤ ወደ እስልምና ጥሪና የእምነት ርዕሶችን ማብራራት።',other:'የተለያዩ የእስልምና ዕውቀት መጻሕፍት፤ ሙቱን፣ ሸርሖችና ተጨማሪ ምንጮች።'};
-books.forEach(card=>{const key=classify(card);const group=groups.find(g=>g.dataset.group===key);const meta=document.createElement('p');meta.className='amharic-meta';meta.lang='am';meta.textContent=amharicLabels[key]||amharicLabels.other;card.appendChild(meta);(group||groups[groups.length-1]).querySelector('.grid').appendChild(card);});
+books.forEach(card=>{const key=classify(card);const group=groups.find(g=>g.dataset.group===key);const title=card.querySelector('h3')?.textContent.trim();const titleAm=document.createElement('p');titleAm.className='amharic-meta book-title-am';titleAm.lang='am';titleAm.textContent='በአማርኛ፦ '+(bookTitlesAm[title]||title);card.appendChild(titleAm);const meta=document.createElement('p');meta.className='amharic-meta';meta.lang='am';meta.textContent=amharicLabels[key]||amharicLabels.other;card.appendChild(meta);(group||groups[groups.length-1]).querySelector('.grid').appendChild(card);});
 groups.forEach(g=>{if(!g.querySelector('.card')){const p=document.createElement('p');p.className='empty';p.textContent='سيتم إضافة الكتب إلى هذا القسم قريبًا. | መጻሕፍት በቅርቡ ይጨመራሉ።';g.appendChild(p);}});
 input.addEventListener('input',function(){
 const q=this.value.trim().toLowerCase();let n=0;
