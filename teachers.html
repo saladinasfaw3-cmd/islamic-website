@@ -93,9 +93,11 @@ function updateStats(){
  const values=[T.length,totalLessons,uniqueTitles.size];
  stats.querySelectorAll('.stat-card strong').forEach((node,index)=>node.textContent=values[index].toLocaleString('am-ET'));
 }
-const requestedSubject=new URLSearchParams(window.location.search).get('subject');
+const pageParams=new URLSearchParams(window.location.search);
+const requestedSubject=pageParams.get('subject');
+const requestedView=pageParams.get('view');
 const subjectExpanded=new Set();
-let currentView=requestedSubject?'subject':'teacher';
+let currentView=requestedView==='women'?'women':requestedSubject?'subject':'teacher';
 function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}
  function isLessonSaved(post){return getSavedPosts().includes(String(post))}
  function getLessonNote(post){try{return localStorage.getItem('zmLessonNote_'+post)||''}catch(e){return ''}}
