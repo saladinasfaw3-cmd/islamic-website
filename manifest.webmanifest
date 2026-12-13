@@ -21,13 +21,13 @@
   ],
   "icons": [
     {
-      "src": "app-icon.svg?v=1",
+      "src": "zulfikar-logo-original-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "zulfikar-logo-128.jpg?v=4",
+      "src": "zulfikar-logo-128.jpg",
       "sizes": "128x128",
       "type": "image/jpeg",
       "purpose": "any"
