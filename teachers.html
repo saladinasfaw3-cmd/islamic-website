@@ -127,9 +127,9 @@ function expandIntent(query){
   if(group.some(word=>normalizeText(word)===query))expanded.push(...group.map(normalizeText));
  }
  for(const [arabic,amharic] of titleAliases){
-  const amharicWords=normalizeText(amharic).split(/\\s+/);
+  const amharicWords=normalizeText(amharic).split(/\s+/);
   if(amharicWords.includes(query)||normalizeText(arabic)===query){
-   expanded.push(normalizeText(arabic),...normalizeText(arabic).split(/\\s+/),...amharicWords);
+   expanded.push(normalizeText(arabic),...normalizeText(arabic).split(/\s+/),...amharicWords);
   }
  }
  return [...new Set(expanded.filter(Boolean))];
@@ -150,7 +150,7 @@ function fuzzyContains(text,term){
  if(text.includes(term))return true;
  const limit=term.length>=7?2:term.length>=4?1:0;
  if(!limit)return false;
- return text.split(/\\s+/).some(word=>word.length>=term.length-2&&editDistance(word,term)<=limit);
+ return text.split(/\s+/).some(word=>word.length>=term.length-2&&editDistance(word,term)<=limit);
 }
 function matchesQuery(text,groups){
  const haystack=searchableText(text);
