@@ -2,7 +2,7 @@
 'use strict';
 const KEY='zmLibraryPersonalV1';
 const $=id=>document.getElementById(id);
-const cards=[...document.querySelectorAll('#books .book-card')];
+const cards=[...document.querySelectorAll('#groupedBooks .book-card')];
 const groups=[...document.querySelectorAll('#groupedBooks .group')];
 const groupNames={hadith:'ሐዲስ',tafsir:'ተፍሲር',aqidah:'ዓቂዳና ተውሒድ',fiqh:'ፊቅህ',nahw:'ነሕውና ሶርፍ',sirah:'ሲራና ታሪክ',adab:'አዳብና ተዝኪያ',usul:'ኡሱሉል ፊቅህ',dawah:'ዳዕዋ',other:'ሌሎች'};
 let data={items:{},collections:[]};
