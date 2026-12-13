@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="am"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2922"><meta name="description" content="ZULFIKAR MEDIA ዲጂታል ተስቢሕ ቆጣሪ።">
+<link rel="canonical" href="https://saladinasfaw3-cmd.github.io/islamic-website/tasbih.html"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="zulfikar-logo-128.jpg?v=4" type="image/jpeg">
+<link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
+<title>ዲጂታል ተስቢሕ | ZULFIKAR MEDIA</title>
+<style>
+.tasbih{max-width:650px;margin:35px auto;padding:24px 18px;text-align:center}.tasbih-panel{background:#fff;border:1px solid #e0e7df;border-radius:20px;padding:26px 18px;box-shadow:0 8px 28px #102e2710}.tasbih h1{color:#174638}.dhikr{width:100%;padding:13px;border:1px solid #ccd8ce;border-radius:10px;font-size:19px;text-align:center;direction:rtl}.count{font-size:clamp(58px,16vw,90px);font-weight:700;color:#174638;line-height:1.25;font-variant-numeric:tabular-nums;margin:15px 0}.target-row,.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}.target-row button,.actions button{border:1px solid #cbd8ce;border-radius:10px;padding:10px 16px;min-height:44px;background:#f4f6f1;color:#174638;font:inherit;cursor:pointer}.actions .count-btn{width:min(100%,260px);min-height:78px;background:#174638;color:#fff;font-size:23px;font-weight:bold;border:0}.actions .reset{background:#fff1ed;color:#8b3326;border-color:#e7c8bf}.status{color:#68766e}.target-input{width:105px;padding:10px;border:1px solid #cbd8ce;border-radius:9px;font-size:16px;text-align:center}
+html[data-zm-theme="dark"] .tasbih-panel{background:#1b2b25;color:#e6eee8;border-color:#385247}html[data-zm-theme="dark"] .tasbih h1,html[data-zm-theme="dark"] .count{color:#e6eee8}html[data-zm-theme="dark"] .dhikr,html[data-zm-theme="dark"] .target-input{background:#14231d;color:#e6eee8;border-color:#527060}html[data-zm-theme="dark"] .target-row button,html[data-zm-theme="dark"] .actions button{background:#20372d;color:#e6eee8;border-color:#527060}
+</style></head><body>
+<header><a href="./" style="color:#d9bd7c;text-decoration:none;font-weight:bold">ZULFIKAR MEDIA</a><a href="teachers.html">← ወደ ደርሶች</a></header>
+<main class="tasbih"><h1>ዲጂታል ተስቢሕ</h1><p>ዚክሩንና የቆጠራ ግብዎን ይምረጡ። ቆጠራው በዚህ መሣሪያ ላይ ይቀመጣል።</p>
+<section class="tasbih-panel">
+<label for="dhikr">ዚክር</label><input id="dhikr" class="dhikr" value="سُبْحَانَ اللَّهِ" maxlength="100">
+<div class="target-row"><button type="button" data-target="33">33</button><button type="button" data-target="100">100</button><button type="button" data-target="0">ያለ ግብ</button><label>ሌላ ግብ <input class="target-input" id="target" type="number" min="1" max="100000" value="33"></label></div>
+<div class="status" id="targetStatus" aria-live="polite">ግብ፦ 33</div>
+<div class="count" id="count" aria-live="polite">0</div>
+<div class="actions"><button type="button" class="count-btn" id="countBtn">+ ቆጥር</button></div>
+<div class="actions"><button type="button" id="undo">↶ አንድ ቀንስ</button><button type="button" class="reset" id="reset">ዳግም ጀምር</button></div>
+<p class="status" id="progress" aria-live="polite">0 / 33</p>
+</section>
+</main>
+<footer><strong>ZULFIKAR MEDIA</strong><nav class="footer-links"><a href="teachers.html">የደርሶች ዝርዝር</a><a href="help.html">እገዛ / FAQ</a><a href="privacy.html">ግላዊነት</a></nav></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id),key="zmTasbihState";
+let state={count:0,target:33,dhikr:"سُبْحَانَ اللَّهِ"};
+try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(state));}
+function draw(){ $("count").textContent=state.count.toLocaleString("am-ET");$("dhikr").value=state.dhikr;$("target").value=state.target||"";$("targetStatus").textContent=state.target?"ግብ፦ "+state.target:"ግብ አልተወሰነም";$("progress").textContent=state.target?state.count+" / "+state.target+(state.count>=state.target?" — ግቡ ተሟልቷል።":""):"ጠቅላላ ቆጠራ፦ "+state.count;}
+$("countBtn").addEventListener("click",()=>{state.count++;save();draw();if(navigator.vibrate)navigator.vibrate(18);});
+$("undo").addEventListener("click",()=>{state.count=Math.max(0,state.count-1);save();draw();});
+$("reset").addEventListener("click",()=>{if(confirm("ቆጠራውን ዳግም መጀመር ይፈልጋሉ?")){state.count=0;save();draw();}});
+$("dhikr").addEventListener("input",e=>{state.dhikr=e.target.value;save();});
+$("target").addEventListener("change",e=>{state.target=Math.max(0,Math.min(100000,Number(e.target.value)||0));save();draw();});
+document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>{state.target=Number(b.dataset.target);save();draw();}));
+draw();
+})();
+</script><script src="app-enhancements.js?v=1"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body></html>
