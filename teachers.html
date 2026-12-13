@@ -188,7 +188,7 @@ function render(){
  }else if(currentView==='series'){
   const series=[];
   T.forEach(t=>t[1].forEach(x=>{
-   if(/[0-9]+\\s*-\\s*[0-9]+|[0-9]+\\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
+   if(/[0-9]+\s*-\s*[0-9]+|[0-9]+\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
   }));
   list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
  }else{
