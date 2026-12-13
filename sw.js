@@ -27,7 +27,7 @@ const APP_SHELL = [
   "./zulfikar-logo-128.jpg",
   "./app-icon.svg",
   "./islamic-architecture.svg"
-];
+,\n  './women-niqab.svg'];
 
 self.addEventListener("install", event => {
   event.waitUntil(
