@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2922"><meta name="description" content="ZULFIKAR MEDIA — የቁርአን አንባቢ፣ የሶላት ሰዓት፣ ቂብላ፣ ሂጅሪ ቀንና የዘካ ግምት መሣሪያዎች።">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="zulfikar-logo-128.jpg">
+<title>የኢባዳ መሣሪያዎች | ZULFIKAR MEDIA</title>
+<style>
+:root{--g:#0c2922;--g2:#174638;--gold:#e4c47b;--paper:#f7f6f0;--ink:#1b3028;--muted:#64746c;--line:#dce4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Ethiopic",sans-serif;line-height:1.65}header{background:var(--g);color:white;padding:18px 16px;text-align:center}header a{color:var(--gold);text-decoration:none}main{max-width:980px;margin:auto;padding:20px 14px 60px}.intro{text-align:center;margin:12px 0 22px}.intro h1{color:var(--g)}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px}.tabs button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--g);color:white;font-weight:700;white-space:nowrap}.tabs button[aria-selected=true]{background:#c49b48;color:#172b23}.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px #102a1c0a}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-weight:700;font-size:14px}.field input,.field select{min-height:44px;border:1px solid #bfcfc3;border-radius:9px;padding:9px;font-size:16px;background:white;color:#172b23}.muted{color:var(--muted);font-size:13px}.prayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:14px}.prayers div{background:#eef4ee;border-radius:12px;padding:12px;text-align:center}.prayers b{display:block;font-size:19px;color:var(--g)}.qibla{text-align:center;padding:18px}.compass{width:170px;height:170px;margin:14px auto;border:5px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff,#eaf0e8);position:relative}.needle{font-size:65px;display:block;transform:rotate(0deg);color:#b38b38;transition:transform .3s}.arabic{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:28px;line-height:2.1;text-align:right;direction:rtl}.ayah{padding:12px 0;border-bottom:1px solid var(--line)}.ayah small{color:var(--muted)}.result{background:#eff5ef;padding:13px;border-radius:10px;margin-top:12px;font-weight:700}.warn{background:#fff6df;padding:12px;border-radius:10px}.hidden{display:none!important}a{color:#176044}@media(max-width:480px){main{padding:12px 10px}.panel{padding:13px}.tabs button{padding:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><a href="./">← ZULFIKAR MEDIA</a><h2>የኢባዳ መሣሪያዎች</h2></header>
+<main>
+<div class="intro"><h1>የእስልምና መሣሪያዎች</h1><p>ቁርአን • ሶላት • ቂብላ • የሂጅሪ ቀን • ዘካ</p></div>
+<div class="tabs" role="tablist">
+<button data-tab="prayer" aria-selected="true">🕌 ሶላት</button><button data-tab="qibla" aria-selected="false">🧭 ቂብላ</button><button data-tab="quran" aria-selected="false">📖 ቁርአን</button><button data-tab="zakat" aria-selected="false">💰 ዘካ</button>
+</div>
+<section class="panel active" id="prayer">
+<h2>የሶላት ሰዓትና የሂጅሪ ቀን</h2>
+<div class="grid">
+<div class="field"><label for="city">ከተማ</label><input id="city" value="Addis Ababa"></div>
+<div class="field"><label for="country">አገር</label><input id="country" value="Ethiopia"></div>
+<div class="field"><label for="method">የስሌት ዘዴ</label><select id="method"><option value="3">Muslim World League</option><option value="4">Umm Al-Qura</option><option value="2">ISNA</option><option value="5">Egyptian</option><option value="1">Karachi</option></select></div>
+<div class="field"><label for="school">የዐስር ስሌት</label><select id="school"><option value="0">Standard (Shafi'i, Maliki, Hanbali)</option><option value="1">Hanafi</option></select></div>
+</div>
+<p style="margin-top:12px"><button class="btn" id="loadPrayer">ሰዓቱን አሳይ</button></p><p id="hijri" class="result">የሂጅሪ ቀን ለማየት ሰዓቱን ያስመጡ።</p><div id="prayerTimes" class="prayers"></div><p id="prayerStatus" class="muted" aria-live="polite"></p>
+<p class="warn">ማስታወሻ፦ ይህ የስሌት ውጤት ነው። ከአካባቢዎ መስጂድ ወይም ከታመነ የአካባቢ የሶላት ቀን መቁጠሪያ ጋር ያረጋግጡ። አሁን የአዛን ኖትፊኬሽን በጀርባ አይልክም።</p>
+</section>
+<section class="panel" id="qibla"><h2>የቂብላ አቅጣጫ</h2><p>በላይ ያለውን ከተማ አስገብተው የሶላት ሰዓትን ካስመጡ በኋላ የቂብላ አቅጣጫውን ያሳያል።</p><div class="qibla"><div class="compass"><span class="needle" id="needle">↑</span></div><h2 id="qiblaDegree">—</h2><p id="qiblaText" class="muted">የከተማ መረጃ እየተጠበቀ ነው።</p></div><p class="warn">ይህ የአቅጣጫ ማመልከቻ ነው፤ ኮምፓስ ሴንሰርና የማያ ካሊብሬሽን አሁን አልተገናኙም።</p></section>
+<section class="panel" id="quran"><h2>የቁርአን አንባቢ</h2><div class="grid"><div class="field"><label for="surah">ሱራ ይምረጡ</label><select id="surah"><option>እየጫነ ነው…</option></select></div><div class="field"><label for="translation">ትርጉም (ካለ)</label><select id="translation"><option value="">ዓረብኛ ብቻ</option></select></div></div><p style="margin:12px 0"><button class="btn" id="loadSurah">ሱራውን አሳይ</button></p><div id="quranStatus" class="muted" aria-live="polite">የቁርአን ጽሑፍ ከአገልጋዩ ይጫናል፤ ኢንተርኔት ያስፈልጋል።</div><div id="quranText"></div><p class="muted">የዓረብኛ ጽሑፍ ምንጭ፦ <a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil Project</a> / AlQuran Cloud API. የTanzil የጽሑፍ ፈቃድ ጽሑፉን መቀየር አይፈቅድም። የትርጉም ወይም የተፍሲር ጽሑፍ እንደ ቁርአን አይቆጠርም።</p></section>
+<section class="panel" id="zakat"><h2>የዘካ ግምት ማስያ</h2><p class="muted">የንብረት ዋጋዎችን በብር ያስገቡ። የወርቅ/ብር ግራም ዋጋን ዛሬ ካለው የገበያ ዋጋ ይሙሉ።</p>
+<div class="grid">
+<div class="field"><label for="cash">ጥሬ ገንዘብ / ባንክ (ብር)</label><input id="cash" type="number" min="0" value="0"></div>
+<div class="field"><label for="goldValue">የወርቅ ዋጋ (ብር)</label><input id="goldValue" type="number" min="0" value="0"></div>
+<div class="field"><label for="silverValue">የብር ዋጋ (ብር)</label><input id="silverValue" type="number" min="0" value="0"></div>
+<div class="field"><label for="trade">የንግድ እቃ ዋጋ (ብር)</label><input id="trade" type="number" min="0" value="0"></div>
+<div class="field"><label for="debts">በቅርቡ የሚከፈል ዕዳ (ብር)</label><input id="debts" type="number" min="0" value="0"></div>
+<div class="field"><label for="nisabType">የኒሳብ መለኪያ</label><select id="nisabType"><option value="gold">ወርቅ — 85 ግራም</option><option value="silver">ብር — 595 ግራም</option></select></div>
+<div class="field"><label for="goldGram">የ1 ግራም ወርቅ ዋጋ</label><input id="goldGram" type="number" min="0" value="0"></div>
+<div class="field"><label for="silverGram">የ1 ግራም ብር ዋጋ</label><input id="silverGram" type="number" min="0" value="0"></div>
+</div><p style="margin:12px 0"><button class="btn" id="calcZakat">ዘካውን አስላ</button></p><div id="zakatResult" class="result" aria-live="polite">የዘካ ግምትዎ እዚህ ይታያል።</div><p class="warn">ይህ ቀላል ግምት ብቻ ነው። የዘካ ግዴታ፣ የንግድ እቃ፣ ዕዳና የኒሳብ ዝርዝሮች በፊቅህ ልዩነት ሊኖራቸው ይችላል፤ ለግል ውሳኔ ብቁ ዑለማን ያማክሩ።</p></section>
+<p class="muted">የአገልግሎት መቋረጥ ካለ ውጫዊ API ሊዘገይ ይችላል። ይህ ገጽ አሁን የኢንተርኔት ግንኙነት ይፈልጋል።</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+let lastCoords=null;
+const dateStr=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()};
+$('loadPrayer').addEventListener('click',async()=>{const city=$('city').value.trim(),country=$('country').value.trim();if(!city||!country){$('prayerStatus').textContent='ከተማና አገር ያስገቡ።';return;}$('prayerStatus').textContent='በመጫን ላይ…';$('prayerTimes').innerHTML='';try{const url='https://api.aladhan.com/v1/timingsByCity/'+dateStr()+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+$('method').value+'&school='+$('school').value;const r=await fetch(url);if(!r.ok)throw Error('API');const j=await r.json();if(j.code!==200)throw Error('API');const d=j.data;const keys=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];$('prayerTimes').innerHTML=keys.map(k=>'<div>'+({Fajr:'ፈጅር',Sunrise:'ፀሐይ መውጫ',Dhuhr:'ዙህር',Asr:'ዐስር',Maghrib:'መግሪብ',Isha:'ዒሻ'}[k])+'<b>'+d.timings[k].split(' ')[0]+'</b></div>').join('');$('hijri').textContent='የሂጅሪ ቀን፦ '+d.date.hijri.day+' '+d.date.hijri.month.ar+' '+d.date.hijri.year+' ሂጅሪ';lastCoords={lat:d.meta.latitude,lon:d.meta.longitude};$('prayerStatus').textContent='የስሌት ዘዴ፦ '+d.meta.method.name+' • ቀን፦ '+d.date.readable;loadQibla();}catch(e){$('prayerStatus').textContent='የሶላት ሰዓት መጫን አልተቻለም። ከተማውን ወይም ኢንተርኔትን ያረጋግጡ።';}});
+async function loadQibla(){if(!lastCoords)return;try{const r=await fetch('https://api.aladhan.com/v1/qibla/'+lastCoords.lat+'/'+lastCoords.lon);const j=await r.json();const deg=j.data.direction;$('qiblaDegree').textContent=deg.toFixed(1)+'° ከሰሜን';$('needle').style.transform='rotate('+deg+'deg)';$('qiblaText').textContent='ከ '+$('city').value+' ወደ ካዕባ ያለው አቅጣጫ።';}catch(e){$('qiblaText').textContent='የቂብላ መረጃ አልተገኘም።';}}
+$('calcZakat').addEventListener('click',()=>{const n=id=>Math.max(0,Number($(id).value)||0);const total=Math.max(0,n('cash')+n('goldValue')+n('silverValue')+n('trade')-n('debts'));const nisab=$('nisabType').value==='gold'?85*n('goldGram'):595*n('silverGram');if(!nisab){$('zakatResult').textContent='የተመረጠውን የወርቅ/ብር የ1 ግራም ዋጋ ያስገቡ።';return;}const due=total>=nisab?total*.025:0;$('zakatResult').textContent='የዘካ ሀብት ግምት፦ '+total.toLocaleString('en-US')+' ብር • ኒሳብ፦ '+nisab.toLocaleString('en-US')+' ብር • '+(due?'የ2.5% ግምት ዘካ፦ '+due.toLocaleString('en-US',{maximumFractionDigits:2})+' ብር':'ከተሞላው መረጃ ኒሳብ አልደረሰም።');});
+async function initQuran(){try{const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();$('surah').innerHTML=j.data.map(s=>'<option value="'+s.number+'">'+s.number+'. '+s.name+' — '+s.englishName+'</option>').join('');const e=await fetch('https://api.alquran.cloud/v1/edition?format=text&language=am');const ej=await e.json();$('translation').innerHTML='<option value="">ዓረብኛ ብቻ</option>'+(ej.data||[]).filter(x=>x.type==='translation').map(x=>'<option value="'+x.identifier+'">'+x.name+'</option>').join('');$('quranStatus').textContent='ሱራ ይምረጡ።';}catch(e){$('quranStatus').textContent='የሱራ ዝርዝር አልተጫነም። ኢንተርኔትን ያረጋግጡ።';}}
+$('loadSurah').addEventListener('click',async()=>{const id=$('surah').value;if(!id)return;$('quranStatus').textContent='ሱራውን በመጫን ላይ…';$('quranText').innerHTML='';try{const editions=['quran-uthmani'];if($('translation').value)editions.push($('translation').value);const r=await fetch('https://api.alquran.cloud/v1/surah/'+id+'/editions/'+editions.join(','));const j=await r.json();if(j.code!==200)throw Error('API');const ar=j.data.find(x=>x.edition.identifier==='quran-uthmani');const tr=j.data.find(x=>x.edition.identifier!== 'quran-uthmani');$('quranText').innerHTML=ar.ayahs.map((a,i)=>'<div class="ayah"><small>﴿'+a.numberInSurah+'﴾</small><div class="arabic" lang="ar" dir="rtl" translate="no">'+a.text+'</div>'+(tr?'<p>'+tr.ayahs[i].text+'</p>':'')+'</div>').join('');$('quranStatus').textContent=ar.name+' • '+ar.ayahs.length+' አያዎች'+(tr?' • '+tr.name:'');}catch(e){$('quranStatus').textContent='የሱራውን ጽሑፍ መጫን አልተቻለም።';}});
+initQuran();
+</script>
+</body></html>
