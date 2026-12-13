@@ -14,7 +14,8 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 </style></head><body>
 <header><strong>ZULFIKAR MEDIA</strong><a href="index.html">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
-<input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ...">
+<input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
+<p id="searchStatus" aria-live="polite" style="color:#64756c;font-size:14px;margin:-14px 0 18px"></p>
 <div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer>ZULFIKAR MEDIA • العلم والدعوة</footer>
@@ -89,6 +90,45 @@ const T=[
 ["ሸይኽ ሙሐመድ አማን አልጃሚ",[["شرح كتاب التوحيد",13409],["الواجبات المتحتمات على كل مسلم",13460],["شرح كتاب القواعد المثلى",13467],["شرح العقيدة الواسطية",13485],["شرح كتاب قرة عيون الموحدين",13521],["شرح العقيدة التدمرية",13553],["شرح الأصول الثلاثة والقواعد الأربعة وشروط الصلاة",13588],["شرح العقيدة الحموية",13600],["شرح العقيدة التدمرية",13631]]]
 ];
 function render(){document.getElementById('list').innerHTML=T.map((t,i)=>'<details class="teacher"><summary>'+t[0]+' <span class="count">('+t[1].length+' ደርሶች)</span></summary><ul>'+t[1].map(x=>'<li>'+x[0]+' — <a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">ደርሱን ክፈት ↗</a></li>').join('')+'</ul></details>').join('')}
-function searchLessons(){const q=document.getElementById('q').value.toLowerCase().trim();document.querySelectorAll('.teacher').forEach(card=>{const items=[...card.querySelectorAll('li')];let matched=0;items.forEach(item=>{const yes=!q||item.textContent.toLowerCase().includes(q);item.style.display=yes?'':'none';if(yes)matched++});const teacherMatch=card.querySelector('summary').textContent.toLowerCase().includes(q);const show=!q||teacherMatch||matched>0;card.style.display=show?'':'none';if(q&&show)card.open=true;else if(!q)card.open=false})}
-render();document.getElementById('q').addEventListener('input',searchLessons);
+function normalizeText(value){
+ return value.toLowerCase().normalize('NFKC')
+ .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ي')
+ .replace(/ى/g,'ي').replace(/ة/g,'ه')
+ .replace(/[\u200e\u200f\u202a-\u202e]/g,'')
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function searchLessons(){
+ const raw=document.getElementById('q').value;
+ const q=normalizeText(raw);
+ const terms=q.split(/\s+/).filter(Boolean);
+ const cards=[...document.querySelectorAll('.teacher')];
+ let teacherCount=0, lessonCount=0;
+ cards.forEach(card=>{
+  const summary=card.querySelector('summary');
+  const teacherMatch=terms.length>0&&terms.every(term=>normalizeText(summary.textContent).includes(term));
+  const items=[...card.querySelectorAll('li')];
+  let matched=0;
+  items.forEach(item=>{
+   const text=normalizeText(item.textContent);
+   const yes=!q||teacherMatch||terms.every(term=>text.includes(term));
+   item.style.display=yes?'':'none';
+   if(yes)matched++;
+  });
+  const show=!q||teacherMatch||matched>0;
+  card.style.display=show?'':'none';
+  if(q&&show)card.open=true;
+  else if(!q)card.open=false;
+  if(show&&q)teacherCount++;
+  if(q&&show)lessonCount+=teacherMatch?items.length:matched;
+ });
+ document.getElementById('searchStatus').textContent=!q
+  ? 'በድምሩ '+cards.length+' መምህራን ተዘርዝረዋል።'
+  : teacherCount
+   ? 'የተገኙ መምህራን፦ '+teacherCount+' • የተዛመዱ ደርሶች፦ '+lessonCount
+   : 'ይህን ፍለጋ የሚዛመድ ደርስ አልተገኘም። ሌላ ቃል ይሞክሩ።';
+}
+render();
+document.getElementById('q').addEventListener('input',searchLessons);
+searchLessons();
 </script></body></html>
