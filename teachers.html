@@ -157,7 +157,9 @@ function updateStats(){
 }
 const requestedSubject=new URLSearchParams(window.location.search).get('subject');
 let currentView=requestedSubject?'subject':'teacher';
-function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}\n function isLessonSaved(post){return getSavedPosts().includes(String(post))}\n function lessonMarkup(x){const saved=isLessonSaved(x[1]);return '<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">🔊 ድምፁን በቴሌግራም ስማ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
+function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}
+ function isLessonSaved(post){return getSavedPosts().includes(String(post))}
+ function lessonMarkup(x){const saved=isLessonSaved(x[1]);return '<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">🔊 ድምፁን በቴሌግራም ስማ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
 function render(){
  const list=document.getElementById('list');
  if(currentView==='teacher'){
@@ -176,6 +178,10 @@ function render(){
    '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
    g.entries.map(e=>'<div class="book-teacher"><strong>'+e.teacher+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
   ).join('');
+ }else if(currentView==='saved'){
+  const saved=new Set(getSavedPosts());
+  const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(String(x[1])))})).filter(g=>g.lessons.length);
+  list.innerHTML=groups.length?groups.map(g=>'<details class="teacher"><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' የተቀመጡ ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+x[0]+'</strong>'+lessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p>ገና ያስቀመጡት ደርስ የለም። ከማንኛውም ደርስ አጠገብ “☆ አስቀምጥ” ይጫኑ።</p>';
  }else if(currentView==='series'){
   const series=[];
   T.forEach(t=>t[1].forEach(x=>{
