@@ -68,7 +68,9 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
   .view-switch button{font-size:13px}
 }
 
-\n.lesson-status{display:inline-flex;align-items:center;gap:5px;margin:7px 0 2px;padding:3px 10px;border:1px solid #c8ddcb;border-radius:20px;background:#edf6ee;color:#23623d;font-size:12px;font-weight:700}\n</style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
+\n.lesson-status{display:inline-flex;align-items:center;gap:5px;margin:7px 0 2px;padding:3px 10px;border:1px solid #c8ddcb;border-radius:20px;background:#edf6ee;color:#23623d;font-size:12px;font-weight:700}\n
+.subject-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;border:0;background:transparent;color:#174638;font:700 18px Arial,sans-serif;text-align:right;cursor:pointer}.subject-toggle .count{font-size:13px;font-weight:600}.subject-category ul[hidden]{display:none}.subject-tools{margin:8px 0 4px;padding:8px 10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px}.subject-tools>summary{cursor:pointer;color:#52685c;font-size:13px;font-weight:600}.subject-category li{padding:12px 0}
+</style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
 </head><body>
 <header><a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="color:#d9bd7c;text-decoration:none;font-weight:bold">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
@@ -293,6 +295,13 @@ function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLess
  function getLessonNote(post){try{return localStorage.getItem('zmLessonNote_'+post)||''}catch(e){return ''}}
  function escapeNote(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
  function lessonMarkup(x){if(x[3])return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div><div class="lesson-actions"><a target="_blank" rel="noopener" href="'+x[4]+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div><div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
+
+function subjectLessonMarkup(x){
+ const status='<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>';
+ if(x[3])return status+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+x[4]+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';
+ const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);
+ return status+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ ደርሱን ክፈት ↗</a></div><details class="subject-tools"><summary>ተጨማሪ አማራጮች</summary><div class="lesson-actions"><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div></details>';
+}
 function render(){
  const list=document.getElementById('list');
  if(currentView==='teacher'){
@@ -333,16 +342,22 @@ function render(){
    {name:'ኡሱሉል ፊቅህ',keys:['أصول الفقه','الورقات','نظم الورقات','الكوكب الساطع','التحفة المرضية','قواعد الفقهية','أصول من علم الأصول','ኡሱሉል ፊቅህ']},
    {name:'ተርቢያ፣ አዳብና ስነ-ምግባር',keys:['الأدب','الآداب','الأخلاق','حلية طالب العلم','آداب الطلب','بهجة الطلب','تعظيم العلم','قسوة القلب','السعادة','الوصايا','وصية','نصيحة','الزواج','الأسرة','الفضيلة','النساء','المرأة','الأداب','ተርቢያ','አዳብ','ስነምግባር','ስነ ምግባር','ምክር']}
   ];
-  const buckets=new Map(categories.map(cat=>[cat.name,[]]));buckets.set('ሌሎች / ያልተመደቡ',[]);
+  const buckets=new Map(categories.map(cat=>[cat.name,[]]));
+  buckets.set('ሌሎች / ያልተመደቡ',[]);
   T.forEach(t=>t[1].forEach(x=>{
    const title=normalizeText(x[0]);
    const found=categories.find(cat=>cat.keys.some(k=>title.includes(normalizeText(k))));
    buckets.get(found?found.name:'ሌሎች / ያልተመደቡ').push({teacher:t[0],lesson:x});
   }));
-  list.innerHTML=[...buckets.entries()].filter(([name,entries])=>entries.length).map(([name,entries])=>
-   '<section class="teacher subject-category"><h2>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+
-   entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+lessonMarkup(e.lesson)+'</li>').join('')+'</ul></section>'
-  ).join('');
+  const selectedCategory=requestedSubject?categories.find(cat=>normalizeText(cat.name)===normalizeText(requestedSubject)):null;
+  const visibleBuckets=[...buckets.entries()].filter(([name,entries])=>entries.length&&(!selectedCategory||name===selectedCategory.name));
+  list.innerHTML=visibleBuckets.map(([name,entries])=>{
+   const selected=!!selectedCategory;
+   return '<section class="teacher subject-category"><button type="button" class="subject-toggle" aria-expanded="'+selected+'"><span>'+name+'</span><span class="count">'+entries.length+' ደርሶች　'+(selected?'':'▼')+'</span></button><ul data-default-hidden="'+(!selected)+'" '+(selected?'':'hidden')+'>'+
+    entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul></section>';
+  }).join('');
+  if(!visibleBuckets.length)list.innerHTML='<p>በዚህ ዘርፍ የተመዘገበ ደርስ አልተገኘም።</p>';
+ }
  }
  document.getElementById('teacherView').classList.toggle('view-active',currentView==='teacher');
  document.getElementById('bookView').classList.toggle('view-active',currentView==='book');
@@ -358,7 +373,7 @@ document.getElementById('bookView').addEventListener('click',()=>switchLessonVie
 document.getElementById('seriesView').addEventListener('click',()=>switchLessonView('series'));
 document.getElementById('subjectView').addEventListener('click',()=>switchLessonView('subject'));
 document.getElementById('savedView').addEventListener('click',()=>switchLessonView('saved'));
-document.getElementById('list').addEventListener('click',e=>{const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
+document.getElementById('list').addEventListener('click',e=>{const subjectToggle=e.target.closest('.subject-toggle');if(subjectToggle){const list=subjectToggle.parentElement.querySelector(':scope > ul');if(list){list.hidden=!list.hidden;subjectToggle.setAttribute('aria-expanded',String(!list.hidden));}return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
@@ -541,6 +556,9 @@ function searchLessons(announceVoice=false){
   const summary=card.querySelector('summary');
   const cardMatch=terms.length>0&&matchesQuery(summary?.textContent||'',queryGroups);
   const items=[...card.querySelectorAll(':scope > ul > li')];
+  const subjectList=currentView==='subject'?card.querySelector(':scope > ul'):null;
+  const subjectToggle=card.querySelector('.subject-toggle');
+  if(subjectList){const expand=!!q||subjectList.dataset.defaultHidden==='false';subjectList.hidden=!expand;if(subjectToggle)subjectToggle.setAttribute('aria-expanded',String(expand));}
   const bookRows=[...card.querySelectorAll(':scope > .book-teacher')];
   let matched=0;
   if(items.length){
