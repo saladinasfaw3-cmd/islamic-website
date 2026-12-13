@@ -22,7 +22,7 @@ main{max-width:1050px;margin:auto;padding:20px 14px 55px}
 h2{color:var(--g2);margin:28px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .card{background:white;border:1px solid #e2e7df;border-radius:11px;padding:13px;box-shadow:0 3px 10px #102e2708}
-.card h3{margin:0 0 5px;color:var(--g2);font-size:20px}.card p{margin:4px 0 12px;color:#63736a;font-size:14px}
+.card h3{margin:0 0 5px;color:var(--g2);font-size:20px}.amharic-meta{margin:7px 0 12px!important;padding-top:7px;border-top:1px dashed #dce4dc;color:#52675d!important;font-size:13px!important;line-height:1.7;direction:rtl;text-align:right}.card p{margin:4px 0 12px;color:#63736a;font-size:14px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a,.source a{display:inline-block;background:#edf2ec;color:#174638;text-decoration:none;border-radius:8px;padding:8px 11px;font-weight:bold}
 .links a:hover,.source a:hover{background:#e5d7b3}
@@ -39,13 +39,14 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <main>
 <section class="hero">
 <h1>المكتبة الإسلامية</h1>
-<p>مكتبة عربية للكتب الشرعية وعلوم الآلة، مرتبة حسب الفنون، مع روابط للقراءة والبحث وتحميل الكتب من مصادرها.</p>
-<p>جميع عناوين هذه الصفحة وروابطها باللغة العربية.</p>
+<p>مكتبة للكتب الشرعية وعلوم الآلة، مرتبة حسب الفنون، مع روابط للقراءة والبحث.</p>
+<p lang="am">የእስልምና ሸሪዓ እና የዓረብኛ ቋንቋ መጻሕፍት በዘርፍ የተደራጁበት ቤተ-መጻሕፍት ነው። ለማንበብና ለመፈለግ የውጭ ምንጮች አገናኞችንም ያካትታል።</p>
+<p lang="am">የኪታቦቹ ስሞች በዓረብኛ እንደተጠበቁ ሆነው፣ የዘርፍ ማብራሪያዎችና የአጠቃቀም መመሪያዎች በአማርኛም ተካተዋል።</p>
 </section>
 <input id="bookSearch" class="search" type="search" placeholder="ابحث عن كتاب أو علم... | መጽሐፍ ወይም የዕውቀት ዘርፍ ፈልግ..." aria-label="البحث في المكتبة | Search library">
 <p id="status" aria-live="polite" style="text-align:center;color:#63736a"></p>
 <section class="note">افتح قارئ الكتب لإضافة ملفاتك وقراءتها وحفظ موضعك. <span lang="am">የራስዎን መጻሕፍት ለማንበብና ለማስቀመጥ የኪታብ አንባቢውን ይክፈቱ።</span> <a href="reader.html" style="color:#174638;font-weight:bold">قارئ الكتب | የኪታብ አንባቢ ←</a></section>
-<h2>أقسام المكتبة</h2>
+<h2>أقسام المكتبة | የቤተ-መጻሕፍቱ ክፍሎች</h2>
 <section class="grid" id="categories">
 <article class="card"><h3>العقيدة والتوحيد</h3><p>متون العقيدة وشروحها وكتب التوحيد.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">الكتب المصورة</a></div></article>
 <article class="card"><h3>التفسير وعلوم القرآن</h3><p>كتب التفسير وعلوم القرآن والقراءات.</p><div class="links"><a href="https://shamela.ws/" target="_blank" rel="noopener">ابحث في الشاملة</a><a href="https://waqfeya.com/" target="_blank" rel="noopener">المكتبة الوقفية</a></div></article>
@@ -124,17 +125,17 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <article class="card book-card"><h3>مدارج السالكين</h3><p>ابن القيم — السلوك والتزكية</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D9%85%D8%AF%D8%A7%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B3%D8%A7%D9%84%D9%83%D9%8A%D9%86" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D9%85%D8%AF%D8%A7%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B3%D8%A7%D9%84%D9%83%D9%8A%D9%86" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>حلية طالب العلم</h3><p>بكر أبو زيد — آداب طلب العلم</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%AD%D9%84%D9%8A%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B9%D9%84%D9%85" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%AD%D9%84%D9%8A%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B9%D9%84%D9%85" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>جامع بيان العلم وفضله</h3><p>ابن عبد البر — العلم وآدابه</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%A8%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%20%D9%88%D9%81%D8%B6%D9%84%D9%87" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%A8%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%20%D9%88%D9%81%D8%B6%D9%84%D9%87" target="_blank" rel="noopener">البحث في الوقفية</a></div></article></section>
-<h2>مكتبات النصوص الكاملة والقراءة المباشرة</h2>
+<h2>مكتبات النصوص الكاملة والقراءة المباشرة | ሙሉ ጽሑፍ ያላቸው የንባብ ምንጮች</h2>
 <section class="source"><h3>خِزانة — مكتبة النصوص التراثية</h3><p>مكتبة عربية مجانية تذكر أنها تضم أكثر من ٢٦ ألف كتاب بنصوص كاملة، مع البحث داخل الصفحات والإحالة إلى الجزء والصفحة. تُفتح الكتب من موقع المصدر، ولا تُنسخ تلقائيًا إلى خوادم ZULFIKAR MEDIA.</p><a href="https://www.khizanat.com/books" target="_blank" rel="noopener">تصفح الكتب كاملة ↗</a> <a href="https://www.khizanat.com/" target="_blank" rel="noopener">البحث في النصوص ↗</a></section>
 <section class="source"><h3>Kutub — المكتبة العربية</h3><p>مجموعة قراءة وبحث تضم كتبًا عربية تراثية في التفسير والحديث والفقه والعقيدة والنحو وغيرها، مع بيان ترخيص النصوص ومصادرها.</p><a href="https://www.ihyaussunnah.co.uk/kutub" target="_blank" rel="noopener">فتح مكتبة Kutub ↗</a></section>
 <section class="source"><h3>قاعدة بيانات كتب الحديث</h3><p>بيانات نصية عربية منظمة لكتب الحديث الستة ومجموعات أخرى، مع فصل المتن عن الحواشي الحديثة وبيان مصادر النصوص وترخيص البيانات.</p><a href="https://github.com/samt-qa/open-hadith-data" target="_blank" rel="noopener">المصدر والتوثيق والتنزيل ↗</a></section>
-<h2>مكتبات ومصادر عربية</h2>
+<h2>مكتبات ومصادر عربية | የዓረብኛ ቤተ-መጻሕፍትና ምንጮች</h2>
 <section class="source"><h3>المكتبة الشاملة</h3><p>مكتبة رقمية للكتب الشرعية والعربية، تتيح التصفح والبحث في النصوص، مع تطبيقات للهواتف.</p><a href="https://shamela.ws/" target="_blank" rel="noopener">فتح المكتبة الشاملة ↗</a></section>
 <section class="source"><h3>المكتبة الوقفية</h3><p>مصدر للكتب المصورة والملفات في علوم شرعية وفنون متعددة؛ تختلف خيارات القراءة والتنزيل حسب الكتاب.</p><a href="https://waqfeya.com/" target="_blank" rel="noopener">فتح المكتبة الوقفية ↗</a></section>
 <section class="source"><h3>تراث</h3><p>منصة للبحث وقراءة الكتب التراثية، مرتبطة بمحتوى المكتبة الشاملة.</p><a href="https://app.turath.io/" target="_blank" rel="noopener">فتح تراث ↗</a></section>
 <div class="note"><strong>تنبيه:</strong> هذه النسخة تجمع أقسام المكتبة وروابط المصادر الخارجية، ولا تستضيف حتى الآن جميع ملفات الكتب داخل ZULFIKAR MEDIA. قد يتطلب فتح الكتب أو تنزيلها اتصالاً بالإنترنت، وتُراعى حقوق النشر وشروط كل مصدر.</div>
 </main>
-<footer><strong>ZULFIKAR MEDIA</strong><br>العلم • الهداية • الدعوة</footer>
+<footer><strong>ZULFIKAR MEDIA</strong><br>العلم • الهداية • الدعوة<br><span lang="am">ዕውቀት • መመሪያ • ዳዕዋ</span></footer>
 <script>
 (function(){
 const input=document.getElementById('bookSearch'),status=document.getElementById('status');
@@ -154,7 +155,8 @@ if(/آداب|الأدب|التزكية|مدارج السالكين|حلية طا
 if(/الدعوة|الفرق|الردود|الملل/.test(t))return 'dawah';
 return 'other';
 }
-books.forEach(card=>{const group=groups.find(g=>g.dataset.group===classify(card));(group||groups[groups.length-1]).querySelector('.grid').appendChild(card);});
+const amharicLabels={hadith:'የሐዲስ መጻሕፍት፤ የነቢዩ ﷺ ንግግሮች፣ ተግባሮችና ፈቃዶች ስብስብ።',tafsir:'የቁርአን ትርጓሜ፤ የአንቀጾችን ትርጉምና ማብራሪያ የሚያቀርብ።',aqidah:'ዓቂዳና ተውሒድ፤ የእስልምና እምነትንና የአላህን አንድነት የሚያብራራ።',fiqh:'ፊቅህ፤ የአምልኮና የዕለት ተዕለት ሕይወት ሸሪዓዊ ድንጋጌዎች።',nahw:'ነሕውና ሶርፍ፤ የዓረብኛ ቃላትን አወቃቀርና የኢዕራብ ሕጎችን የሚያስተምር።',sirah:'ሲራና ታሪክ፤ የነቢዩ ﷺ ሕይወትና የእስልምና ታሪክ።',adab:'አዳብና ተዝኪያ፤ የተማሪ ሥነ-ምግባርንና የልብ ማጥራትን የሚመለከት።',usul:'የፊቅህ መርሆች፤ ከሸሪዓ ማስረጃዎች ድንጋጌ የሚወጣበትን ዘዴ ያብራራል።',dawah:'ዳዕዋና ረዶች፤ ወደ እስልምና ጥሪና የእምነት ርዕሶችን ማብራራት።',other:'የተለያዩ የእስልምና ዕውቀት መጻሕፍት፤ ሙቱን፣ ሸርሖችና ተጨማሪ ምንጮች።'};
+books.forEach(card=>{const key=classify(card);const group=groups.find(g=>g.dataset.group===key);const meta=document.createElement('p');meta.className='amharic-meta';meta.lang='am';meta.textContent=amharicLabels[key]||amharicLabels.other;card.appendChild(meta);(group||groups[groups.length-1]).querySelector('.grid').appendChild(card);});
 groups.forEach(g=>{if(!g.querySelector('.card')){const p=document.createElement('p');p.className='empty';p.textContent='سيتم إضافة الكتب إلى هذا القسم قريبًا. | መጻሕፍት በቅርቡ ይጨመራሉ።';g.appendChild(p);}});
 input.addEventListener('input',function(){
 const q=this.value.trim().toLowerCase();let n=0;
