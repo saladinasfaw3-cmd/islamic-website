@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v64";
+const CACHE_NAME="zulfikar-media-v65";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -27,6 +27,7 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./zulfikar-logo-128.jpg",
   "./app-icon.svg",
+  "./zulfikar-logo-original-512.svg",
   "./islamic-architecture.svg"
 ,
   "./women-niqab.svg"
