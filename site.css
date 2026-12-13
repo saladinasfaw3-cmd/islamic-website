@@ -112,3 +112,10 @@ button:disabled{opacity:.58;cursor:not-allowed}
 .social-note{margin:25px 0 0;color:#d4ded7;font-family:serif}
 @media(max-width:700px){.social-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-link{padding:13px 11px;gap:9px}.social-icon{width:37px;height:37px;flex-basis:37px;font-size:20px}.social-link strong{font-size:14px}.social-link small{font-size:11px}}
 @media(max-width:360px){.social-links{grid-template-columns:1fr}}
+
+/* Shared legal/footer navigation */
+footer{padding:28px 18px;text-align:center}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:14px auto}
+.footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.footer-links a:hover{color:var(--zm-gold)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
