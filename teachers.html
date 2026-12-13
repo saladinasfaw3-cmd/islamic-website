@@ -71,6 +71,19 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 \n.lesson-status{display:inline-flex;align-items:center;gap:5px;margin:7px 0 2px;padding:3px 10px;border:1px solid #c8ddcb;border-radius:20px;background:#edf6ee;color:#23623d;font-size:12px;font-weight:700}\n
 .subject-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px;border:0;background:transparent;color:#174638;font:700 18px Arial,sans-serif;text-align:right;cursor:pointer}.subject-toggle .count{font-size:13px;font-weight:600}.subject-category>ul{display:block!important;visibility:visible!important}.subject-tools{margin:8px 0 4px;padding:8px 10px;background:#f7f8f5;border:1px solid #e2e8e0;border-radius:9px}.subject-tools>summary{cursor:pointer;color:#52685c;font-size:13px;font-weight:600}.subject-category li{padding:12px 0}.subject-show-all{display:block;width:100%;margin:12px 0 4px;padding:11px;border:1px solid #cbd8ce;border-radius:8px;background:#f3f6f1;color:#174638;font:inherit;font-weight:700;cursor:pointer}
 .lesson-book-link{margin:6px 0 8px}.lesson-book-link a{display:inline-flex;align-items:center;background:#fff8e8;border:1px solid #e5d4a5;border-radius:7px;padding:5px 9px;color:#72551c;font-size:13px;font-weight:700;text-decoration:none}.lesson-book-link a:hover{background:#f4ebd5;text-decoration:underline}
+
+/* Focus mode: show only the women's lesson catalogue when opened directly */
+body.women-only{background:#fbf5f7}
+body.women-only>header,body.women-only .intro,body.women-only .stats-grid,body.women-only .voice-box,body.women-only #q,body.women-only #searchStatus,body.women-only .view-switch,body.women-only .note,body.women-only>footer{display:none!important}
+body.women-only .wrap{max-width:900px;padding:16px 5% 30px}
+body.women-only #list .teacher{border-color:#ead6df;background:#fffdfd;box-shadow:0 7px 22px rgba(92,48,67,.06);padding:18px 20px}
+body.women-only #list .teacher summary{color:#70465a;font-size:17px}
+body.women-only #list .teacher ul{margin-top:12px}
+body.women-only #list .teacher li{padding:8px 0;border-bottom:1px solid #f2e8ec}
+body.women-only #list .teacher li:last-child{border-bottom:0}
+body.women-only #list .teacher li strong{color:#654154}
+body.women-only .women-empty{text-align:center;padding:30px 15px;color:#76586a;background:white;border:1px solid #ead6df;border-radius:14px}
+@media(max-width:600px){body.women-only .wrap{padding:10px 3% 24px}body.women-only #list .teacher{padding:14px 12px}}
 </style><link rel="stylesheet" href="site.css?v=5"><link rel="stylesheet" href="app-enhancements.css?v=1">
 </head><body>
 <header><a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="color:#d9bd7c;text-decoration:none;font-weight:bold">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header>
@@ -128,6 +141,9 @@ function subjectLessonMarkup(x){
  return status+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ ደርሱን ክፈት ↗</a></div><details class="subject-tools"><summary>ተጨማሪ አማራጮች</summary><div class="lesson-actions"><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div></details>';
 }
 function render(){
+ document.body.classList.toggle('women-only',currentView==='women');
+ if(currentView==='women')document.title='ለሴቶችና ለቤተሰብ ደርሶች | ZULFIKAR MEDIA';
+ else document.title='የመምህራን ደርሶች | ZULFIKAR MEDIA';
  const list=document.getElementById('list');
  if(currentView==='teacher'){
   list.innerHTML=T.map(t=>{
@@ -152,7 +168,7 @@ function render(){
    return womenTopics.some(topic=>title.includes(normalizeText(topic)));
   })})).filter(g=>g.lessons.length);
   const total=matches.reduce((n,g)=>n+g.lessons.length,0);
-  list.innerHTML=matches.length?'<section class="teacher" style="border-color:#d9c69a;background:linear-gradient(135deg,#fffdf7,#f8f4e8)"><h2>🌸 ለሴቶችና ለቤተሰብ የተዘጋጁ ደርሶች</h2><p>በደርሱ ርዕስ መሠረት የተለዩ ትምህርቶች፤ የሴቶች ሕግጋት፣ ሒጃብ፣ ትዳርና የቤተሰብ ሕይወት።</p><div class="count">በመዝገቡ ውስጥ '+total+' ተዛማጅ ደርስ ልጥፎች ተገኝተዋል።</div></section>'+matches.map(g=>'<details class="teacher" open><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+x[0]+'</strong>'+subjectLessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<section class="teacher"><h2>🌸 ለሴቶችና ለቤተሰብ</h2><p>በአሁኑ የደርስ መዝገብ ውስጥ በርዕሳቸው ብቻ ተለይተው የሚታወቁ ደርሶች አልተገኙም።</p></section>';
+  list.innerHTML=matches.length?matches.map(g=>'<details class="teacher" open><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+x[0]+'</strong>'+subjectLessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p class="women-empty">በአሁኑ የደርስ መዝገብ ውስጥ በርዕሳቸው መሠረት የተለዩ ደርሶች አልተገኙም።</p>';
  }else if(currentView==='saved'){
   const saved=new Set(getSavedPosts());
   const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(String(x[1])))})).filter(g=>g.lessons.length);
