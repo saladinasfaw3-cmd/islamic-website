@@ -4,7 +4,7 @@
 .zm-tools button:focus-visible{outline:3px solid #d5a83f;outline-offset:2px}
 .zm-tools .zm-tools-label{font-size:12px;color:#51665b}
 html[data-zm-theme="dark"] body{background:#101b18!important;color:#e6eee8!important}
-html[data-zm-theme="dark"] body main,html[data-zm-theme="dark"] body .wrap,html[data-zm-theme="dark"] body .voice-assistant,html[data-zm-theme="dark"] body .voice-box,html[data-zm-theme="dark"] body .card,html[data-zm-theme="dark"] body .lesson-card,html[data-zm-theme="dark"] body .teacher-card{background:#1b2b25!important;color:#e6eee8!important;border-color:#385247!important}
+html[data-zm-theme="dark"] body main,html[data-zm-theme="dark"] body .wrap,html[data-zm-theme="dark"] body .voice-assistant,html[data-zm-theme="dark"] body .voice-box,html[data-zm-theme="dark"] body .card,html[data-zm-theme="dark"] body .teacher-card{background:#1b2b25!important;color:#e6eee8!important;border-color:#385247!important}
 html[data-zm-theme="dark"] body h1,html[data-zm-theme="dark"] body h2,html[data-zm-theme="dark"] body h3,html[data-zm-theme="dark"] body p,html[data-zm-theme="dark"] body li{color:inherit}
 html[data-zm-theme="dark"] .zm-tools{background:#14231d;border-color:#385247}
 html[data-zm-theme="dark"] .zm-tools button{background:#20372d;color:#f0f4ef;border-color:#527060}
