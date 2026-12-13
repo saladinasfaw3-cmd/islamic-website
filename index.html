@@ -164,6 +164,20 @@ nav{justify-content:center;gap:15px}
 .section{padding:48px 6%}
 .section-title{font-size:25px}
 }
+
+.voice-assistant{max-width:760px;margin:0 auto 30px;background:#fff;border:1px solid #e2e8e1;border-radius:16px;padding:24px;box-shadow:0 8px 24px #102e2710;text-align:center}
+.voice-assistant h3{color:#174638;font-size:22px;margin-bottom:6px}
+.voice-assistant p{color:#68766e;font-size:14px}
+.voice-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.voice-controls button,.voice-assistant select{border:0;border-radius:8px;padding:12px 16px;font-size:15px;cursor:pointer}
+.voice-start{background:#174638;color:#fff}.voice-stop{background:#e9eee8;color:#174638}
+.voice-assistant select,.voice-query{border:1px solid #d7ded8;background:#fff;color:#243a32}
+.voice-query{width:min(100%,480px);padding:13px;border-radius:8px;font-size:16px}
+.voice-status{min-height:28px;margin:12px 0;color:#174638!important}
+.voice-answer{background:#f4f6f1;border-radius:9px;padding:14px;margin-top:12px;text-align:left;white-space:pre-wrap}
+.voice-answer a{color:#17634a;font-weight:bold}
+@media(max-width:600px){.voice-assistant{padding:18px 14px}.voice-controls button{flex:1}}
+
 </style>
 </head>
 
@@ -260,6 +274,28 @@ oninput="filterLessons()">
 </div>
 </section>
 
+
+<section class="section" id="voice">
+<h2 class="section-title">የድምፅ ረዳት</h2>
+<p class="subtitle">በድምፅ ወይም በጽሑፍ የሚፈልጉትን ደርስ ይፈልጉ</p>
+<div class="voice-assistant">
+<h3>🎙️ ZULFIKAR MEDIA Assistant</h3>
+<p>ቋንቋውን ይምረጡ፤ ማይክሮፎኑን ተጭነው የመምህሩን ወይም የኪታቡን ስም ይናገሩ።</p>
+<div class="voice-controls">
+<select id="voiceLanguage" aria-label="የድምፅ ቋንቋ">
+<option value="am-ET">አማርኛ</option>
+<option value="ar-SA">العربية</option>
+</select>
+<button class="voice-start" id="voiceStart" type="button">🎤 ተናገር</button>
+<button class="voice-stop" id="voiceStop" type="button">ድምፅ አቁም</button>
+</div>
+<input class="voice-query" id="voiceQuery" type="search" placeholder="የመምህር ወይም የኪታብ ስም ይጻፉ...">
+<div class="voice-controls"><button class="voice-start" id="voiceSearch" type="button">ደርስ ፈልግ</button></div>
+<p class="voice-status" id="voiceStatus" aria-live="polite">ለመጀመር ማይክሮፎኑን ይጫኑ።</p>
+<div class="voice-answer" id="voiceAnswer" hidden></div>
+</div>
+</section>
+
 <section class="section about" id="about">
 <h2 class="section-title">About ZULFIKAR MEDIA</h2>
 <p>
@@ -284,14 +320,61 @@ and authentic Islamic teachings.
 <p>© 2026 ZULFIKAR MEDIA. All Rights Reserved.</p>
 </footer>
 
+
 <script>
 function filterLessons(){
 const value=document.getElementById("search").value.toLowerCase();
 document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)
-?"block":"none";
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
 });
 }
+(function(){
+const start=document.getElementById('voiceStart');
+const stop=document.getElementById('voiceStop');
+const query=document.getElementById('voiceQuery');
+const status=document.getElementById('voiceStatus');
+const answer=document.getElementById('voiceAnswer');
+const language=document.getElementById('voiceLanguage');
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null;
+function speak(message){
+ if(!('speechSynthesis' in window)){status.textContent='ይህ አሳሽ የድምፅ ማንበብን አይደግፍም።';return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(message);
+ utterance.lang=language.value;
+ const voices=window.speechSynthesis.getVoices();
+ const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(language.value.slice(0,2)));
+ const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));
+ if(male)utterance.voice=male; else if(matching.length)utterance.voice=matching[0];
+ utterance.rate=0.92;
+ window.speechSynthesis.speak(utterance);
+}
+function search(){
+ const term=query.value.trim();
+ if(!term){status.textContent='እባክዎ የመምህሩን ወይም የኪታቡን ስም ይናገሩ ወይም ይጻፉ።';return;}
+ const msg=language.value==='ar-SA'?'سأبحث عن الدرس في قائمة الدروس.':'የጠየቁትን በደርሶች ዝርዝር ውስጥ እፈልጋለሁ።';
+ answer.hidden=false;
+ answer.textContent=msg+'\n'+term;
+ status.textContent='የደርሶች ዝርዝር እየተከፈተ ነው...';
+ speak(msg);
+ setTimeout(()=>{window.location.href='teachers.html?q='+encodeURIComponent(term);},700);
+}
+document.getElementById('voiceSearch').addEventListener('click',search);
+query.addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+start.addEventListener('click',()=>{
+ if(!SpeechRecognition){status.textContent='ይህ አሳሽ የድምፅ መለየትን አይደግፍም። Chrome ውስጥ ይክፈቱ ወይም በጽሑፍ ይፈልጉ።';return;}
+ recognition=new SpeechRecognition();
+ recognition.lang=language.value;
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ status.textContent='እየሰማሁ ነው... አሁን ይናገሩ።';
+ recognition.onresult=e=>{query.value=e.results[0][0].transcript;status.textContent='የተሰማው፦ '+query.value;search();};
+ recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'ማይክሮፎን ፈቃድ አልተሰጠም። ከአሳሹ ቅንብር ፈቃድ ይስጡ።':'ድምፁን መለየት አልተቻለም። እንደገና ይሞክሩ ወይም በጽሑፍ ይፈልጉ።';};
+ recognition.onend=()=>{if(status.textContent.includes('እየሰማሁ'))status.textContent='ማዳመጥ ተጠናቋል።';};
+ recognition.start();
+});
+stop.addEventListener('click',()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();status.textContent='ድምፅ ቆሟል።';});
+})();
 </script>
 
 </body>
