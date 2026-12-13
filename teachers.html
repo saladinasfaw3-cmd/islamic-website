@@ -396,7 +396,7 @@ assistantMic.addEventListener('click',()=>{
    .map(item=>item.transcript.trim()).filter(Boolean);
   if(!alternatives.length){assistantVoiceStatus.textContent='ድምፁ በትክክል አልተለየም። እንደገና ይሞክሩ።';return;}
   function candidateScore(candidate){
-   const terms=normalizeText(candidate).split(/\\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
+   const terms=normalizeText(candidate).split(/\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
    if(!terms.length)return 0;
    const groups=terms.map(expandIntent);
    let score=0;
