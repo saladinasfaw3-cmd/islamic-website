@@ -16,7 +16,7 @@ footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
 <section class="voice-box"><strong>🎙️ ZULFIKAR MEDIA የድምፅ ረዳት</strong><p>የመምህሩን ስም፣ የኪታቡን ስም ወይም የትምህርቱን ዘርፍ በአማርኛ ወይም በዓረብኛ ይናገሩ።</p><div class="voice-actions"><select id="assistantLang"><option value="am-ET">አማርኛ</option><option value="ar-SA">العربية</option></select><button type="button" id="assistantMic">🎤 ተናገር</button><button type="button" id="assistantStop">አቁም</button></div><p id="assistantVoiceStatus" aria-live="polite">ማይክሮፎኑን ተጭነው ይናገሩ።</p><p id="assistantReply" aria-live="polite"></p><div id="assistantResults" aria-live="polite"></div></section><input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
 <p id="searchStatus" aria-live="polite" style="color:#64756c;font-size:14px;margin:-14px 0 18px"></p>
-<div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button><button type="button" id="seriesView">ተከታታይ ደርሶች</button></div><div id="list"></div>
+<div class="view-switch" role="group" aria-label="የደርሶች አቀራረብ"><button type="button" id="teacherView" class="view-active">በመምህር ደረጃ</button><button type="button" id="bookView">በኪታብ ደረጃ</button><button type="button" id="seriesView">ተከታታይ ደርሶች</button><button type="button" id="subjectView">በትምህርት ዘርፍ</button></div><div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
 </main><footer>ZULFIKAR MEDIA • العلم والدعوة</footer>
 <script>
@@ -108,21 +108,45 @@ function render(){
    '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
    g.entries.map(e=>'<div class="book-teacher"><strong>'+e.teacher+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
   ).join('');
- }else{
+ }else if(currentView==='series'){
   const series=[];
   T.forEach(t=>t[1].forEach(x=>{
    if(/[0-9]+\\s*-\\s*[0-9]+|[0-9]+\\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
   }));
   list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
+ }else{
+  const categories=[
+   {name:'ዐቂዳና ተውሒድ',keys:['توحيد','العقيدة','عقيدة','الإيمان','الشرك','البدع','البدعة','الفرق','الافتراق','الأصول الثلاثة','ثلاثة الأصول','القواعد الأربع','نواقض الإسلام','كشف الشبهات','ዐቂዳ','ተውሂድ','እምነት','ሽርክ','ቢድዓ']},
+   {name:'ፊቅህና የዒባዳ ሕግጋት',keys:['فقه','الطهارة','الصلاة','صلاة','الصيام','الصوم','الزكاة','الحج','العمرة','الاعتكاف','النكاح','الزواج','الوقف','العبادة','أحكام','سفينة النجاة','متن أبي شجاع','المقدمة الحضرمية','منهج السالكين','الفقه الميسر','የጾም','ፆም','ሶላት','ዘካ','ጋብቻ','ዒባዳ','ፊቅህ']},
+   {name:'ሐዲስና ሙስጠለሑል ሐዲስ',keys:['حديث','الحديث','أحاديث','البخاري','مسلم','أبي داود','النسائي','الترمذي','بلوغ المرام','عمدة الأحكام','الأربعون','البيقونية','مصطلح الحديث','نزهة النظر','ألفية السيوطي','علل الترمذي','اللؤلؤ والمرجان','جوامع الأخبار','مائة حديث','ሐዲስ','ሙስጠለሕ']},
+   {name:'ነሕውና ሶርፍ',keys:['النحو','نحو','الصرف','صرف','الآجرومية','ألفية ابن مالك','متن البناء','لامية الأفعال','التصريف','شذور الذهب','التحفة السنية','ነህው','ነሕው','ሶርፍ','ሰዋሰው']},
+   {name:'ሲራና የነብያት ታሪክ',keys:['السيرة','سيرة','النبوية','الرحيق المختوم','نور اليقين','هذا الحبيب','الأرجوزة المائية','المنيرة','ሲራ','የነብዩ ታሪክ','የረሱል ታሪክ']},
+   {name:'ቁርአንና ተፍሲር',keys:['التفسير','تفسير','القرآن','أصول في التفسير','مقدمة التفسير','جزء عم','ተፍሲር','ቁርአን']},
+   {name:'ተጅዊድና የቁርአን ንባብ',keys:['التجويد','تجويد','الجزرية','تحفة الأطفال','تيسير أحكام التجويد','ተጅዊድ']},
+   {name:'ኡሱሉል ፊቅህ',keys:['أصول الفقه','الورقات','نظم الورقات','الكوكب الساطع','التحفة المرضية','قواعد الفقهية','أصول من علم الأصول','ኡሱሉል ፊቅህ']},
+   {name:'ተርቢያ፣ አዳብና ስነ-ምግባር',keys:['الأدب','الآداب','الأخلاق','حلية طالب العلم','آداب الطلب','بهجة الطلب','تعظيم العلم','قسوة القلب','السعادة','الوصايا','وصية','نصيحة','الزواج','الأسرة','الفضيلة','النساء','المرأة','الأداب','ተርቢያ','አዳብ','ስነምግባር','ስነ ምግባር','ምክር']}
+  ];
+  const buckets=new Map(categories.map(cat=>[cat.name,[]]));buckets.set('ሌሎች / ያልተመደቡ',[]);
+  T.forEach(t=>t[1].forEach(x=>{
+   const title=normalizeText(x[0]);
+   const found=categories.find(cat=>cat.keys.some(k=>title.includes(normalizeText(k))));
+   buckets.get(found?found.name:'ሌሎች / ያልተመደቡ').push({teacher:t[0],lesson:x});
+  }));
+  list.innerHTML=[...buckets.entries()].filter(([name,entries])=>entries.length).map(([name,entries])=>
+   '<details class="teacher"><summary>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></summary><ul>'+
+   entries.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+lessonMarkup(e.lesson)+'</li>').join('')+'</ul></details>'
+  ).join('');
  }
  document.getElementById('teacherView').classList.toggle('view-active',currentView==='teacher');
  document.getElementById('bookView').classList.toggle('view-active',currentView==='book');
  document.getElementById('seriesView').classList.toggle('view-active',currentView==='series');
+ document.getElementById('subjectView').classList.toggle('view-active',currentView==='subject');
  searchLessons();
 }
 document.getElementById('teacherView').addEventListener('click',()=>{currentView='teacher';render();});
 document.getElementById('bookView').addEventListener('click',()=>{currentView='book';render();});
 document.getElementById('seriesView').addEventListener('click',()=>{currentView='series';render();});
+document.getElementById('subjectView').addEventListener('click',()=>{currentView='subject';render();});
 document.getElementById('list').addEventListener('click',e=>{const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
