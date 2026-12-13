@@ -250,8 +250,26 @@ const arabicTeacherAliases=[
  ["አቡ ጁነይድ ሳላህ አሕመድ","أبو جنيد صلاح أحمد"],
  ["ሸይኽ ሙሐመድ አማን አልጃሚ","الشيخ محمد أمان الجامي"]
 ];
+const bookTitleVariants=[
+ ["كتاب التوحيد","كتاب التوحيد لمحمد بن عبد الوهاب"],
+ ["العقيدة الواسطية","الواسطية"],
+ ["الأصول الثلاثة","ثلاثة الأصول"],
+ ["القواعد الأربع","القواعد الأربعة"],
+ ["الآجرومية","متن الآجرومية","المقدمة الآجرومية"],
+ ["الأربعون النووية","الأربعين النووية","الأربعون حديثا النووية"],
+ ["صحيح البخاري","الجامع الصحيح للبخاري"],
+ ["صحيح مسلم","الجامع الصحيح لمسلم"],
+ ["عمدة الأحكام","عمدة الأحكام من كلام خير الأنام"],
+ ["منظومة البيقونية","البيقونية","المنظومة البيقونية"],
+ ["مصطلح الحديث","علم مصطلح الحديث"],
+ ["السيرة النبوية","سيرة النبي"]
+];
 function searchableText(value){
  let result=normalizeText(value);
+ for(const group of bookTitleVariants){
+  const forms=group.map(normalizeText);
+  if(forms.some(form=>form&&result.includes(form)))result+=' '+forms.join(' ');
+ }
  for(const [arabic,amharic] of titleAliases){if(result.includes(normalizeText(arabic)))result+=' '+normalizeText(amharic);}
  for(const [teacher,spoken] of teacherAliases){if(result.includes(normalizeText(teacher)))result+=' '+normalizeText(spoken);}
  for(const [teacher,arabic] of arabicTeacherAliases){if(result.includes(normalizeText(teacher)))result+=' '+normalizeText(arabic);}
@@ -277,6 +295,12 @@ function expandIntent(query){
  const expanded=[query];
  for(const group of intentGroups){
   if(group.some(word=>normalizeText(word)===query))expanded.push(...group.map(normalizeText));
+ }
+ for(const group of bookTitleVariants){
+  const forms=group.map(normalizeText);
+  if(forms.some(form=>form.split(/\s+/).includes(query)||form===query)){
+   expanded.push(...forms,...forms.flatMap(form=>form.split(/\s+/)));
+  }
  }
  for(const [arabic,amharic] of titleAliases){
   const amharicWords=normalizeText(amharic).split(/\s+/);
