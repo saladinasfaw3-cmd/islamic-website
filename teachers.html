@@ -321,7 +321,7 @@ function expandIntent(query){
  }
  return [...new Set(expanded.filter(Boolean))];
 }
-function editDistancefunction editDistance(a,b){
+function editDistance(a,b){
  if(Math.abs(a.length-b.length)>2)return 99;
  let prev=Array.from({length:b.length+1},(_,i)=>i);
  for(let i=1;i<=a.length;i++){
@@ -341,7 +341,7 @@ function fuzzyContains(text,term){
  const limit=term.length>=8?2:1;
  return words.some(word=>word.length>=term.length-2&&Math.abs(word.length-term.length)<=limit&&editDistance(word,term)<=limit);
 }
-function matchesQueryfunction matchesQuery(text,groups){
+function matchesQuery(text,groups){
  const haystack=searchableText(text);
  return groups.every(group=>group.some(term=>fuzzyContains(haystack,term)));
 }
