@@ -440,6 +440,61 @@ html.zm-splash-seen #zmSplash{display:none}
    <p class="qari-note">ድምፆቹ ከEveryAyah ይለቀቃሉ፤ ለማዳመጥ ኢንተርኔት ያስፈልጋል። እያንዳንዱ አያ በተከታታይ ይጫወታል።</p>
   </div>
  </div>
+<script>
+(function(){
+ const audio=document.getElementById('qariAudio');
+ const reciter=document.getElementById('qariSelect');
+ const surah=document.getElementById('qariSurah');
+ const start=document.getElementById('qariStart');
+ const current=document.getElementById('qariCurrent');
+ const ayahLabel=document.getElementById('qariAyah');
+ const status=document.getElementById('qariStatus');
+ const download=document.getElementById('qariDownload');
+ if(!audio||!reciter||!surah||!start||!status)return;
+ const names='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+ const counts=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+ let s=1,a=1,playing=false;
+ function pad(n){return String(n).padStart(3,'0');}
+ function url(){return 'https://everyayah.com/data/'+reciter.value+'/'+pad(s)+pad(a)+'.mp3';}
+ function update(){
+  current.textContent='سورة '+names[s-1];
+  ayahLabel.textContent='አያ '+a+' / '+counts[s-1];
+  download.href=url();
+  download.setAttribute('download',pad(s)+pad(a)+'.mp3');
+ }
+ function loadAyah(autoplay){
+  update();
+  audio.src=url();
+  audio.load();
+  if(autoplay){
+   const p=audio.play();
+   if(p&&p.catch)p.catch(()=>{status.textContent='ድምፁ መክፈት አልቻለም። ኢንተርኔትን ያረጋግጡና እንደገና ይጫኑ።';playing=false;});
+  }
+ }
+ for(let i=0;i<114;i++){const o=document.createElement('option');o.value=String(i+1);o.textContent=String(i+1).padStart(3,'0')+' — '+names[i];surah.appendChild(o);}
+ surah.value='1';
+ surah.addEventListener('change',()=>{s=Number(surah.value);a=1;playing=false;audio.pause();loadAyah(false);status.textContent='ሱራው ተመርጧል። ለማዳመጥ ይጫኑ።';});
+ reciter.addEventListener('change',()=>{playing=false;audio.pause();loadAyah(false);status.textContent='ቃሪው ተቀይሯል። ለማዳመጥ ይጫኑ።';});
+ start.addEventListener('click',()=>{
+  if(!audio.src)loadAyah(false);
+  playing=true;status.textContent='ድምፅ እየተጫወተ ነው…';
+  const p=audio.play();
+  if(p&&p.catch)p.catch(()=>{playing=false;status.textContent='ድምፁ አልተጫወተም። ኢንተርኔትን ወይም የድምፅ ምንጩን ያረጋግጡ።';});
+ });
+ audio.addEventListener('play',()=>{playing=true;start.textContent='Ⅱ ለጊዜው አቁም';status.textContent='ድምፅ እየተጫወተ ነው…';});
+ audio.addEventListener('pause',()=>{if(!audio.ended){playing=false;start.textContent='▶ ማዳመጥ ቀጥል';}});
+ start.addEventListener('click',()=>{if(!audio.paused){audio.pause();start.textContent='▶ ማዳመጥ ቀጥል';}});
+ audio.addEventListener('ended',()=>{
+  if(!playing)return;
+  if(a<counts[s-1])a++;
+  else if(s<114){s++;a=1;surah.value=String(s);}
+  else{playing=false;status.textContent='ቁርአን አጠናቋል።';start.textContent='▶ እንደገና ጀምር';return;}
+  loadAyah(true);
+ });
+ audio.addEventListener('error',()=>{playing=false;start.textContent='▶ እንደገና ሞክር';status.textContent='ይህ የድምፅ ፋይል አልተገኘም ወይም አልተጫነም። ሌላ ቃሪ ይምረጡ ወይም ኢንተርኔትን ያረጋግጡ።';});
+ loadAyah(false);
+})();
+</script>
 </section>
 <section class="section ibadah-tools" id="beginner-path">
  <div class="tools-wrap">
