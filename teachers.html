@@ -8,13 +8,13 @@ header a{color:white;text-decoration:none}.wrap{max-width:1050px;margin:auto;pad
 h1,h2{color:#174638}.intro{text-align:center;padding:25px 0}.search{width:100%;padding:14px;border:1px solid #ccd6ce;border-radius:8px;font-size:16px;margin:12px 0 25px}
 .teacher{background:white;border:1px solid #e3e8e1;border-radius:10px;margin:12px 0;padding:16px 20px}
 .teacher h2{font-size:19px;margin:0}.teacher summary{cursor:pointer;font-weight:bold;color:#174638}
-ul{padding-right:24px}li{margin:5px 0}li a{color:#17634a;text-decoration:none}li a:hover{text-decoration:underline}
+ul{padding-right:24px}li{margin:5px 0}li a{color:#17634a;text-decoration:none}li a:hover{text-decoration:underline}.voice-box{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:20px;margin:0 0 22px;text-align:center;box-shadow:0 5px 18px #102e270d}.voice-box strong{color:#174638;font-size:19px}.voice-box p{color:#68766e;margin:6px 0}.voice-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:13px 0}.voice-actions button,.voice-actions select{border:0;border-radius:7px;padding:11px 15px;font-size:15px}.voice-actions button{background:#174638;color:white}.voice-actions button:last-child{background:#e9eee8;color:#174638}.voice-actions select{border:1px solid #d7ded8;background:#fff;color:#243a32}#assistantReply{font-weight:bold;color:#174638}
 .count{color:#78847c;font-size:13px}.note{background:#e9eee8;padding:18px;border-radius:8px;margin-top:30px}
 footer{text-align:center;background:#081c17;color:#d9bd7c;padding:20px}
 </style></head><body>
 <header><strong>ZULFIKAR MEDIA</strong><a href="index.html">← ወደ መነሻ ገጽ</a></header>
 <main class="wrap"><div class="intro"><h1>የመምህራን ደርሶች</h1><p>መምህሩን ወይም የኪታቡን ስም በመፈለግ ደርሶችን ያግኙ።</p></div>
-<input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
+<section class="voice-box"><strong>🎙️ ZULFIKAR MEDIA የድምፅ ረዳት</strong><p>የመምህሩን ስም፣ የኪታቡን ስም ወይም የትምህርቱን ዘርፍ በአማርኛ ወይም በዓረብኛ ይናገሩ።</p><div class="voice-actions"><select id="assistantLang"><option value="am-ET">አማርኛ</option><option value="ar-SA">العربية</option></select><button type="button" id="assistantMic">🎤 ተናገር</button><button type="button" id="assistantStop">አቁም</button></div><p id="assistantVoiceStatus" aria-live="polite">ማይክሮፎኑን ተጭነው ይናገሩ።</p><p id="assistantReply" aria-live="polite"></p></section><input class="search" id="q" type="search" placeholder="🔎 የመምህር ወይም የኪታብ ስም ይፈልጉ..." aria-label="የመምህር ወይም የደርስ ስም ፍለጋ" autocomplete="off">
 <p id="searchStatus" aria-live="polite" style="color:#64756c;font-size:14px;margin:-14px 0 18px"></p>
 <div id="list"></div>
 <div class="note">የሚፈልጉትን ደርስ እዚህ ላይ ካላገኙት እባክዎ በቴሌግራም የግል መልዕክት ይላኩልን።</div>
@@ -120,14 +120,10 @@ const intentGroups = [
  ["አዳብ","ስነምግባር","ስነ ምግባር","أدب","الأخلاق","الأداب"],
  ["ኡሱል","መርሆች","የፊቅህ መርሆች","أصول","أصول الفقه"]
 ];
+const searchStopWords=new Set(["ስለ","የ","እና","አለ","አሉ","ደርስ","ደርሶች","ትምህርት","ትምህርቶች","ما","عن","في","هل","اريد","أريد","درس","دروس"]);
 function expandIntent(query){
- const expanded=[query];
- for(const group of intentGroups){
-  if(group.some(word=>normalizeText(word)===query)){
-   expanded.push(...group.map(normalizeText));
-  }
- }
- return [...new Set(expanded.filter(Boolean))];
+ for(const group of intentGroups)if(group.some(word=>normalizeText(word)===query))return [...new Set(group.map(normalizeText))];
+ return [query];
 }
 function editDistance(a,b){
  if(Math.abs(a.length-b.length)>2)return 99;
@@ -147,24 +143,24 @@ function fuzzyContains(text,term){
  if(!limit)return false;
  return text.split(/\\s+/).some(word=>word.length>=term.length-2&&editDistance(word,term)<=limit);
 }
-function matchesQuery(text,terms){
+function matchesQuery(text,groups){
  const haystack=searchableText(text);
- return terms.every(term=>fuzzyContains(haystack,term));
+ return groups.every(group=>group.some(term=>fuzzyContains(haystack,term)));
 }
-function searchLessons(){
+function searchLessons(announceVoice=false){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
- const terms=q.split(/\\s+/).filter(Boolean);
- const expandedTerms=terms.flatMap(expandIntent);
+ const terms=q.split(/\s+/).filter(Boolean).filter(term=>!searchStopWords.has(term));
+ const queryGroups=terms.map(expandIntent);
  const cards=[...document.querySelectorAll('.teacher')];
  let teacherCount=0, lessonCount=0;
  cards.forEach(card=>{
   const summary=card.querySelector('summary');
-  const teacherMatch=terms.length>0&&matchesQuery(summary.textContent,expandedTerms);
+  const teacherMatch=terms.length>0&&matchesQuery(summary.textContent,queryGroups);
   const items=[...card.querySelectorAll('li')];
   let matched=0;
   items.forEach(item=>{
-   const yes=!q||teacherMatch||matchesQuery(item.textContent,expandedTerms);
+   const yes=!q||teacherMatch||matchesQuery(item.textContent,queryGroups);
    item.style.display=yes?'':'none';
    if(yes)matched++;
   });
@@ -180,7 +176,33 @@ function searchLessons(){
   : teacherCount
    ? 'የተገኙ መምህራን፦ '+teacherCount+' • የተዛመዱ ደርሶች፦ '+lessonCount
    : 'ትክክለኛ ውጤት አልተገኘም። የተለየ አጻጻፍ ወይም የትምህርቱን ዓይነት ይሞክሩ።';
+ if(announceVoice){
+  const visible=[...document.querySelectorAll('.teacher')].filter(card=>card.style.display!=='none');
+  const lessons=visible.flatMap(card=>[...card.querySelectorAll('li')].filter(li=>li.style.display!=='none').map(li=>li.textContent.trim())).slice(0,4);
+  const lang=document.getElementById('assistantLang').value;let reply;
+  if(!q)reply=lang==='ar-SA'?'من فضلك اذكر اسم المعلم أو عنوان الدرس.':'እባክዎ የመምህሩን ወይም የደርሱን ስም ይናገሩ።';
+  else if(!teacherCount)reply=lang==='ar-SA'?'لم أجد نتيجة مطابقة في فهرس الدروس.':'በደርሶች ዝርዝራችን ውስጥ የሚዛመድ ውጤት አላገኘሁም።';
+  else if(lang==='ar-SA')reply='وجدت '+lessonCount+' درساً لدى '+teacherCount+' من المعلمين. '+lessons.join('. ');
+  else reply='የተገኙት '+teacherCount+' መምህራን እና '+lessonCount+' ደርሶች ናቸው። '+lessons.join('። ');
+  document.getElementById('assistantReply').textContent=reply;assistantSpeak(reply);
+ }
 }
+function assistantSpeak(message){
+ if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(message),lang=document.getElementById('assistantLang').value;u.lang=lang;u.rate=.92;
+ const matching=window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+ const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));if(male)u.voice=male;else if(matching.length)u.voice=matching[0];window.speechSynthesis.speak(u);
+}
+let assistantRecognition=null;
+document.getElementById('assistantMic').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){document.getElementById('assistantVoiceStatus').textContent='ይህ አሳሽ የድምፅ መለየትን አይደግፍም። በጽሑፍ ይፈልጉ።';return;}
+ assistantRecognition=new SR();assistantRecognition.lang=document.getElementById('assistantLang').value;assistantRecognition.continuous=false;assistantRecognition.interimResults=false;
+ document.getElementById('assistantVoiceStatus').textContent='እየሰማሁ ነው... ይናገሩ።';
+ assistantRecognition.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;document.getElementById('assistantVoiceStatus').textContent='የተሰማው፦ '+e.results[0][0].transcript;searchLessons(true);};
+ assistantRecognition.onerror=e=>{document.getElementById('assistantVoiceStatus').textContent=e.error==='not-allowed'?'ማይክሮፎን ፈቃድ አልተሰጠም።':'ድምፁን መለየት አልተቻለም።';};assistantRecognition.start();
+});
+document.getElementById('assistantStop').addEventListener('click',()=>{if(assistantRecognition)assistantRecognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();document.getElementById('assistantVoiceStatus').textContent='ድምፅ ቆሟል።';});
 render();
 document.getElementById('q').addEventListener('input',searchLessons);
 const initialQuery=new URLSearchParams(window.location.search).get('q');
