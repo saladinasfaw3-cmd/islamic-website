@@ -72,7 +72,7 @@ footer{text-align:center;background:#081c17;color:#bdc9c1;padding:24px}
 <details class="group" data-group="dawah"><summary><span>الدعوة والفرق والردود<small>ዳዕዋ፣ ፊርቃዎችና ረዶች</small></span></summary><div class="grid"></div></details>
 <details class="group" data-group="other"><summary><span>كتب متنوعة ومتون وشروح<small>ሌሎች መጻሕፍት፣ ሙቱንና ሸርሖች</small></span></summary><div class="grid"></div></details>
 </div>
-<h2>فهرس الكتب الإسلامية</h2><p style="color:#63736a;margin-bottom:14px">فهرس تأسيسي يضم كتبًا معروفة في الحديث والتفسير والعقيدة والفقه وأصوله والسيرة واللغة والآداب. ابحث عن عنوان الكتاب في المصادر العربية المتاحة.</p><section class="grid" id="books"><article class="card book-card"><h3>صحيح البخاري</h3><p>الإمام محمد بن إسماعيل البخاري — الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
+<section class="grid" id="books"><article class="card book-card"><h3>صحيح البخاري</h3><p>الإمام محمد بن إسماعيل البخاري — الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>صحيح مسلم</h3><p>الإمام مسلم بن الحجاج — الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D9%85%D8%B3%D9%84%D9%85" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%B5%D8%AD%D9%8A%D8%AD%20%D9%85%D8%B3%D9%84%D9%85" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>سنن أبي داود</h3><p>الإمام أبو داود السجستاني — الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%B3%D9%86%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%AF%D8%A7%D9%88%D8%AF" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%B3%D9%86%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%AF%D8%A7%D9%88%D8%AF" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
 <article class="card book-card"><h3>جامع الترمذي</h3><p>الإمام محمد بن عيسى الترمذي — الحديث</p><div class="links"><a href="https://www.google.com/search?q=site%3Ashamela.ws%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D8%B0%D9%8A" target="_blank" rel="noopener">البحث في الشاملة</a><a href="https://www.google.com/search?q=site%3Awaqfeya.com%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D8%B0%D9%8A" target="_blank" rel="noopener">البحث في الوقفية</a></div></article>
@@ -145,11 +145,11 @@ const t=card.innerText.toLowerCase();
 if(/حديث|البخاري|مسلم|أبي داود|الترمذي|النسائي|ابن ماجه|موطأ|مسند|بلوغ المرام|رياض الصالحين/.test(t))return 'hadith';
 if(/تفسير|الطبري|ابن كثير|القرطبي|البغوي|السعدي|الجلالين/.test(t))return 'tafsir';
 if(/عقيدة|التوحيد|الواسطية|الطحاوية|الأصول الثلاثة|كشف الشبهات/.test(t))return 'aqidah';
+if(/أصول الفقه|الورقات|روضة الناظر|إعلام الموقعين/.test(t))return 'usul';
 if(/فقه|المغني|الأم|المدونة|الهداية|زاد المستقنع|عمدة الفقه/.test(t))return 'fiqh';
 if(/نحو|صرف|الآجرومية|ابن مالك|قطر الندى|مغني اللبيب|شذور الذهب|مراح الأرواح|البناء في الصرف|شذا العرف/.test(t))return 'nahw';
 if(/السيرة|تاريخ|التراجم|زاد المعاد|الرحيق المختوم|ابن هشام|سير أعلام|البداية والنهاية/.test(t))return 'sirah';
 if(/آداب|الأدب|التزكية|مدارج السالكين|حلية طالب العلم|بيان العلم|التربية/.test(t))return 'adab';
-if(/أصول الفقه|الورقات|روضة الناظر|إعلام الموقعين/.test(t))return 'usul';
 if(/الدعوة|الفرق|الردود|الملل/.test(t))return 'dawah';
 return 'other';
 }
