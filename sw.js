@@ -1,10 +1,12 @@
-const CACHE_NAME = "zulfikar-media-v8";
+const CACHE_NAME = "zulfikar-media-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./teachers.html",
   "./help.html",
   "./tasbih.html",
+  "./privacy.html",
+  "./terms.html",
   "./site.css",
   "./app-enhancements.css",
   "./app-enhancements.js",
