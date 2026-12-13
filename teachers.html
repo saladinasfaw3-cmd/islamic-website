@@ -332,6 +332,17 @@ function matchesQuery(text,groups){
  const haystack=searchableText(text);
  return groups.every(group=>group.some(term=>fuzzyContains(haystack,term)));
 }
+function relevanceScore(value,q,terms,groups){
+ const text=searchableText(value),plain=normalizeText(value);
+ let score=0;
+ if(q&&plain===q)score+=1000;
+ if(q&&plain.includes(q))score+=250;
+ groups.forEach((group,index)=>{
+  if(group.some(term=>fuzzyContains(text,term)))score+=40;
+  if(terms[index]&&plain.includes(terms[index]))score+=15;
+ });
+ return score;
+}
 function searchLessons(announceVoice=false){
  const raw=document.getElementById('q').value;
  const q=normalizeText(raw);
@@ -367,6 +378,30 @@ function searchLessons(announceVoice=false){
   if(q&&show)teacherCount++;
   if(q&&show)lessonCount+=cardMatch?(items.length||bookRows.length||1):matched;
  });
+ if(q){
+  cards.forEach((card,cardIndex)=>{
+   if(card.dataset.searchOrder===undefined)card.dataset.searchOrder=String(cardIndex);
+   const rows=[...card.querySelectorAll(':scope > ul > li,:scope > .book-teacher')];
+   rows.forEach((row,rowIndex)=>{if(row.dataset.searchOrder===undefined)row.dataset.searchOrder=String(rowIndex);});
+   rows.sort((a,b)=>{
+    const d=relevanceScore(b.textContent,q,terms,queryGroups)-relevanceScore(a.textContent,q,terms,queryGroups);
+    return d||Number(a.dataset.searchOrder)-Number(b.dataset.searchOrder);
+   }).forEach(row=>row.parentNode.appendChild(row));
+  });
+  cards.sort((a,b)=>{
+   const score=card=>{
+    const rows=[...card.querySelectorAll(':scope > ul > li,:scope > .book-teacher')];
+    return relevanceScore(card.querySelector('summary')?.textContent||'',q,terms,queryGroups)+Math.max(0,...rows.map(row=>relevanceScore(row.textContent,q,terms,queryGroups)));
+   };
+   return score(b)-score(a)||Number(a.dataset.searchOrder)-Number(b.dataset.searchOrder);
+  }).forEach(card=>card.parentNode.appendChild(card));
+ }else{
+  cards.forEach(card=>{
+   const rows=[...card.querySelectorAll(':scope > ul > li,:scope > .book-teacher')];
+   rows.sort((a,b)=>Number(a.dataset.searchOrder||0)-Number(b.dataset.searchOrder||0)).forEach(row=>row.parentNode.appendChild(row));
+  });
+  cards.sort((a,b)=>Number(a.dataset.searchOrder||0)-Number(b.dataset.searchOrder||0)).forEach(card=>card.parentNode.appendChild(card));
+ }
  document.getElementById('searchStatus').textContent=!q
   ? 'በድምሩ '+cards.length+' የዝርዝር ክፍሎች ተዘርዝረዋል።'
   : teacherCount
