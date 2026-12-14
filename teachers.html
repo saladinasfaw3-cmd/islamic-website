@@ -236,7 +236,7 @@ function render(){
    const found=x[3]==='Durus_Nehw'?categories.find(cat=>cat.name==='ነሕውና ሶርፍ'):categories.find(cat=>cat.keys.some(k=>title.includes(normalizeText(k))));
    buckets.get(found?found.name:'አጠቃላይ የእስልምና ትምህርቶች').push({teacher:t[0],lesson:x});
   }));
-  const selectedCategory=requestedSubject?categories.find(cat=>normalizeText(cat.name)===normalizeText(requestedSubject)):null;
+  const selectedCategory=requestedSubject?categories.find(cat=>normalizeText(cat.name)===normalizeText(requestedSubject))||({name:'አጠቃላይ የእስልምና ትምህርቶች'}):null;
   const visibleBuckets=[...buckets.entries()].filter(([name,entries])=>entries.length&&(!selectedCategory||name===selectedCategory.name));
   list.innerHTML=visibleBuckets.map(([name,entries])=>{
    const query=document.getElementById('q').value.trim();
