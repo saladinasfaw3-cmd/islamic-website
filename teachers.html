@@ -196,7 +196,7 @@ function render(){
   const books=new Map();
   T.forEach(t=>t[1].forEach(x=>{const key=normalizeText(x[0]);if(!books.has(key))books.set(key,{title:x[0],entries:[]});books.get(key).entries.push({teacher:t[0],lesson:x});}));
   list.innerHTML=[...books.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar')).map(g=>
-   '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
+   '<details class="teacher"><summary>'+escapeHtml(g.title)+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
    g.entries.map(e=>'<div class="book-teacher"><strong>'+escapeHtml(e.teacher)+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
   ).join('');
  }else if(currentView==='women'){
