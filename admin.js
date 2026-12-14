@@ -1,0 +1,69 @@
+/* ZULFIKAR MEDIA admin dashboard — Firebase Auth + Cloud Firestore */
+(function(){
+"use strict";
+const firebaseConfig={
+ apiKey:"AIzaSyANF3TF_GKq9oKvJNR8QfykMu2u5KN9yPo",
+ authDomain:"zulfikar-media.firebaseapp.com",
+ projectId:"zulfikar-media",
+ storageBucket:"zulfikar-media.firebasestorage.app",
+ messagingSenderId:"320163255690",
+ appId:"1:320163255690:web:0c42c38f0a50076aa52473",
+ measurementId:"G-C5TB8YJYF7"
+};
+const ADMIN_UID="vWmEUfQQXvaITG07Xp7XCIkcdia2";
+const $=id=>document.getElementById(id);
+const loginPanel=$("loginPanel"),dashboard=$("dashboard");
+const loginStatus=$("loginStatus"),newsStatus=$("newsStatus");
+if(!window.firebase){loginStatus.textContent="Firebase መጫን አልተቻለም። ኢንተርኔትዎን ያረጋግጡና ገጹን ያድሱ።";return;}
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+let unsubscribeNews=null;
+function showLogin(message){loginPanel.classList.remove("hidden");dashboard.classList.add("hidden");if(message)loginStatus.textContent=message;}
+function showDashboard(){loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");loginStatus.textContent="";loadNews();}
+function isAdmin(user){return !!user&&user.uid===ADMIN_UID;}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("loginButton");button.disabled=true;loginStatus.textContent="በመግባት ላይ...";
+ try{const result=await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);if(!isAdmin(result.user)){await auth.signOut();showLogin("ይህ መለያ የአስተዳዳሪ ፈቃድ የለውም።");}else{showDashboard();}}
+ catch(err){loginStatus.textContent=err.code==="auth/invalid-credential"?"ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።":"መግባት አልተሳካም። "+(err.message||"");}
+ finally{button.disabled=false;}
+});
+$("logoutButton").addEventListener("click",()=>auth.signOut());
+auth.onAuthStateChanged(user=>{if(isAdmin(user))showDashboard();else{if(user)auth.signOut();showLogin();}});
+function clearForm(){ $("newsForm").reset();$("editId").value="";$("formHeading").textContent="ዜና ጨምር";$("saveButton").textContent="ዜናውን አስቀምጥ";$("cancelEdit").classList.add("hidden");}
+$("cancelEdit").addEventListener("click",clearForm);
+$("newsForm").addEventListener("submit",async e=>{
+ e.preventDefault();const user=auth.currentUser;if(!isAdmin(user)){showLogin("እንደገና ይግቡ።");return;}
+ const title=$("newsTitle").value.trim(),body=$("newsBody").value.trim(),imageUrl=$("newsImage").value.trim(),id=$("editId").value;
+ if(!title||!body)return;
+ const button=$("saveButton");button.disabled=true;newsStatus.textContent="በማስቀመጥ ላይ...";
+ try{
+  const data={title,body,imageUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid};
+  if(id){await db.collection("news001").doc(id).update(data);newsStatus.textContent="ለውጡ ተቀምጧል።";}
+  else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();data.createdBy=user.uid;await db.collection("news001").add(data);newsStatus.textContent="ዜናው ተጨምሯል።";}
+  clearForm();
+ }catch(err){newsStatus.textContent="ማስቀመጥ አልተቻለም። "+(err.message||"");}
+ finally{button.disabled=false;}
+});
+function safeText(tag,value){const node=document.createElement(tag);node.textContent=value||"";return node;}
+function loadNews(){
+ if(unsubscribeNews)unsubscribeNews();
+ const list=$("newsList");list.textContent="ዜናዎች እየተጫኑ ነው...";
+ unsubscribeNews=db.collection("news001").onSnapshot(snapshot=>{
+  list.replaceChildren();
+  if(snapshot.empty){list.textContent="ገና ዜና አልተጨመረም።";return;}
+  const docs=snapshot.docs.slice().sort((a,b)=>{const av=a.data().createdAt?.toMillis?.()||0,bv=b.data().createdAt?.toMillis?.()||0;return bv-av;});
+  docs.forEach(doc=>{
+   const data=doc.data(),card=document.createElement("article");card.className="news-item";
+   card.appendChild(safeText("h3",data.title||"ርዕስ የለውም"));
+   if(data.body)card.appendChild(safeText("p",data.body));
+   if(data.imageUrl)card.appendChild(safeText("p","የምስል ሊንክ፦ "+data.imageUrl));
+   const meta=safeText("div","መለያ፦ "+doc.id);meta.className="news-meta";card.appendChild(meta);
+   const actions=document.createElement("div");actions.className="actions";
+   const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="አስተካክል";edit.addEventListener("click",()=>{$("editId").value=doc.id;$("newsTitle").value=data.title||"";$("newsBody").value=data.body||"";$("newsImage").value=data.imageUrl||"";$("formHeading").textContent="ዜና አስተካክል";$("saveButton").textContent="ለውጡን አስቀምጥ";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+   const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="አጥፋ";del.addEventListener("click",async()=>{if(!isAdmin(auth.currentUser))return;if(!confirm("ይህን ዜና ማጥፋት ይፈልጋሉ?"))return;try{await db.collection("news001").doc(doc.id).delete();newsStatus.textContent="ዜናው ተሰርዟል።";}catch(err){newsStatus.textContent="ማጥፋት አልተቻለም። "+(err.message||"");}});
+   actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
+  });
+ },err=>{list.textContent="ዜናዎችን ማንበብ አልተቻለም። "+(err.message||"");});
+}
+})();
