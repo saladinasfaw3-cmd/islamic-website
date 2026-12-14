@@ -730,7 +730,7 @@ function speak(message){
  utterance.lang=language.value;
  const voices=window.speechSynthesis.getVoices();
  const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(language.value.slice(0,2)));
- const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));
+ const male=matching.find(v=>/\b(?:male|david|mark|guy|daniel|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|jorge|mehdi|hamed|majed|omar|khalid|naif|tarik|zayd)\b/i.test(v.name));
  if(male)utterance.voice=male; else if(matching.length)utterance.voice=matching[0];
  utterance.rate=0.92;
  window.speechSynthesis.speak(utterance);
@@ -846,7 +846,7 @@ if ("serviceWorker" in navigator) {
    closeSplash();
    return;
   }
-  const maleName=/(david|mark|guy|daniel|alex|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|male)/i;
+  const maleName=/\b(?:male|david|mark|guy|daniel|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|jorge|mehdi|hamed|majed|omar|khalid|naif|tarik|zayd)\b/i;
   function chooseMaleVoice(){
    const voices=synth.getVoices();
    return voices.find(v=>/^en(-|_)/i.test(v.lang)&&maleName.test(v.name))||null;
