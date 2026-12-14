@@ -36,6 +36,12 @@ $("newsForm").addEventListener("submit",async e=>{
  e.preventDefault();const user=auth.currentUser;if(!isAdmin(user)){showLogin("እንደገና ይግቡ።");return;}
  const title=$("newsTitle").value.trim(),body=$("newsBody").value.trim(),imageUrl=$("newsImage").value.trim(),id=$("editId").value;
  if(!title||!body)return;
+ if(imageUrl){
+  try{
+   const parsedImageUrl=new URL(imageUrl);
+   if(parsedImageUrl.protocol!=="https:"){newsStatus.textContent="የምስል ሊንኩ HTTPS መሆን አለበት።";return;}
+  }catch(e){newsStatus.textContent="የምስል ሊንኩ ትክክል አይደለም።";return;}
+ }
  const button=$("saveButton");button.disabled=true;newsStatus.textContent="በማስቀመጥ ላይ...";
  try{
   const data={title,body,imageUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid};
