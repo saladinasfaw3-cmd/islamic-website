@@ -535,7 +535,7 @@ function assistantSpeak(message){
  if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(message),lang=document.getElementById('assistantLang').value;u.lang=lang;u.rate=.92;
  const matching=window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
- const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));if(male)u.voice=male;else if(matching.length)u.voice=matching[0];window.speechSynthesis.speak(u);
+ const male=matching.find(v=>/male|man|david|alex|daniel|jorge|mehdi/i.test(v.name));if(!male){if(assistantVoiceStatus)assistantVoiceStatus.textContent="በዚህ ቋንቋ የወንድ ድምፅ አልተገኘም።";return;}u.voice=male;window.speechSynthesis.speak(u);
 }
 let assistantRecognition=null;
 const assistantMic=document.getElementById('assistantMic');
