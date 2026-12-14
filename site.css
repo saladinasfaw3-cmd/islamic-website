@@ -131,3 +131,11 @@ footer{padding:28px 18px;text-align:center}
 .app-install-banner button{border:0;border-radius:9px;background:#d9bd7c;color:#0c2922;font-weight:700;padding:10px 13px;white-space:nowrap;cursor:pointer}
 .app-install-banner .app-install-close{padding:4px 8px;background:transparent;color:#fff;font-size:22px}
 @media(max-width:420px){.app-install-banner{left:8px;right:8px;gap:8px;padding:10px}.app-install-banner img{width:42px;height:42px;flex-basis:42px}.app-install-copy strong{font-size:13px}.app-install-copy span{font-size:11px}.app-install-banner button{padding:9px 10px;font-size:12px}}
+
+/* Mobile navigation and media overflow safeguards */
+img,video,iframe,svg{max-width:100%}
+@media(max-width:600px){
+ header{flex-wrap:wrap!important;justify-content:center!important}
+ header nav{display:flex;flex-wrap:wrap!important;justify-content:center!important;max-width:100%;row-gap:8px!important}
+ header nav a{white-space:normal}
+}
