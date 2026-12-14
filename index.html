@@ -329,12 +329,12 @@ html.zm-splash-seen #zmSplash{display:none}
 .zm-news-head .section-title{color:#f0d99f;font-size:clamp(23px,4vw,30px);margin-bottom:5px}
 .zm-news-head .subtitle{color:#e7eee8;margin:0;font-size:14px}
 .zm-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:19px}
-.zm-news-card{overflow:hidden;text-align:left;background:#fff;border:2px solid #b99a52;border-radius:17px;box-shadow:0 10px 28px #102e2730;transition:transform .2s,box-shadow .2s}
-.zm-news-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #102e2738}
+.zm-news-card{overflow:hidden;text-align:left;background:#fff;border:2px solid #b99a52;border-radius:17px;box-shadow:0 10px 28px #102e2730}
+@media(hover:hover){.zm-news-card:hover{box-shadow:0 15px 30px #102e2738}}
 .zm-news-card img{display:block;width:100%;max-height:250px;object-fit:cover;background:#e9eee8}
 .zm-news-copy{padding:21px 21px 23px;border-top:4px solid #b58b35;background:#fff}
-.zm-news-copy h3{color:#08291f;font-size:21px;font-weight:800;line-height:1.6;margin-bottom:10px}
-.zm-news-copy p{color:#243a31;font-size:16px;font-weight:500;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.zm-news-copy h3{color:#061d16;font-family:Arial,sans-serif;font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;text-shadow:none;-webkit-font-smoothing:antialiased}
+.zm-news-copy p{color:#101b16;font-family:Arial,sans-serif;font-size:17px;font-weight:700;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:none;-webkit-font-smoothing:antialiased}
 .zm-news-date{display:block;margin-top:14px;padding-top:10px;border-top:1px solid #d9dfd7;color:#70551f;font-size:13px;font-weight:700}
 .zm-news-empty{text-align:center;color:#42594e;padding:22px;background:#fff;border:1px dashed #c9ad6b;border-radius:13px}
 @media(max-width:600px){.zm-news{padding:43px 5%}.zm-news:before{inset:9px 2%;border-radius:17px}.zm-news-head{padding:20px 13px 17px;margin-bottom:22px}.zm-news-grid{grid-template-columns:1fr;gap:14px}.zm-news-copy{padding:18px}.zm-news-copy h3{font-size:19px}}
