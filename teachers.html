@@ -114,6 +114,14 @@ let currentView=requestedView==='women'?'women':requestedSubject?'subject':'teac
 function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}
  function isLessonSaved(post){return getSavedPosts().includes(String(post))}
  function getLessonNote(post){try{return localStorage.getItem('zmLessonNote_'+post)||''}catch(e){return ''}}
+ function escapeHtml(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function safeLessonUrl(value,postId,single){
+ try{
+  const url=new URL(String(value||''));
+  if(url.protocol==='https:'&&url.hostname==='t.me'&&/^\/Durus_(Tv1|Nehw)\/\d+\/?$/.test(url.pathname))return url.href;
+ }catch(e){}
+ return 'https://t.me/Durus_Tv1/'+encodeURIComponent(String(postId))+(single?'?single':'');
+}
  function escapeNote(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 
 const LIBRARY_BOOK_TITLES=["صحيح البخاري","صحيح مسلم","سنن أبي داود","جامع الترمذي","سنن النسائي","سنن ابن ماجه","موطأ مالك","مسند الإمام أحمد","رياض الصالحين","بلوغ المرام","جامع البيان عن تأويل آي القرآن","تفسير القرآن العظيم","الجامع لأحكام القرآن","معالم التنزيل","تيسير الكريم الرحمن","تفسير الجلالين","كتاب التوحيد","الأصول الثلاثة","كشف الشبهات","العقيدة الواسطية","العقيدة الطحاوية","لمعة الاعتقاد","شرح السنة","شرح أصول اعتقاد أهل السنة والجماعة","الأم","المجموع شرح المهذب","المغني","بداية المجتهد ونهاية المقتصد","المدونة الكبرى","الهداية شرح بداية المبتدي","زاد المستقنع","عمدة الفقه","الورقات","روضة الناظر","إعلام الموقعين","السيرة النبوية","زاد المعاد","الرحيق المختوم","سير أعلام النبلاء","البداية والنهاية","المقدمة الآجرومية","قطر الندى وبل الصدى","ألفية ابن مالك","مغني اللبيب عن كتب الأعاريب","شذور الذهب","شذا العرف في فن الصرف","مراح الأرواح","البناء في الصرف","الأدب المفرد","مدارج السالكين","حلية طالب العلم","جامع بيان العلم وفضله","صحيح ابن خزيمة","صحيح ابن حبان","المستدرك على الصحيحين","سنن الدارقطني","السنن الكبرى للبيهقي","مصنف عبد الرزاق","مصنف ابن أبي شيبة","مسند أبي يعلى","مسند البزار","المعجم الكبير للطبراني","المعجم الأوسط للطبراني","المعجم الصغير للطبراني","الشمائل المحمدية","الأربعون النووية","عمدة الأحكام","المنتقى من أخبار المصطفى","المحرر في الحديث","فتح الباري شرح صحيح البخاري","شرح صحيح مسلم","عمدة القاري شرح صحيح البخاري","إرشاد الساري لشرح صحيح البخاري","عون المعبود شرح سنن أبي داود","تحفة الأحوذي شرح جامع الترمذي","سبل السلام شرح بلوغ المرام","نيل الأوطار شرح منتقى الأخبار","البيقونية","نخبة الفكر","نزهة النظر شرح نخبة الفكر","اختصار علوم الحديث","تدريب الراوي في شرح تقريب النواوي","الموقظة في علم مصطلح الحديث","تقريب التهذيب","تهذيب الكمال","الجرح والتعديل","التاريخ الكبير","العلل لابن أبي حاتم","العلل الكبير للترمذي"];
@@ -132,7 +140,7 @@ function lessonBookLink(x){
  return '<div class="lesson-book-link"><a href="library.html?q='+encodeURIComponent(title)+'">📚 ተዛማጅ ኪታብ፦ '+title+' ↗</a></div>';
 }
 
- function lessonMarkup(x){if(x[3])return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+x[4]+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
+ function lessonMarkup(x){if(x[3])return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(safeLessonUrl(x[4],x[1],x[2]))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
 
 function subjectLessonMarkup(x){
  const status='<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>';
@@ -151,15 +159,15 @@ function render(){
    t[1].forEach(x=>{const key=normalizeText(x[0]);if(!grouped.has(key))grouped.set(key,{title:x[0],lessons:[]});grouped.get(key).lessons.push(x);});
    const entries=[...grouped.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar'));
    const initial=Array.from(t[0].replace(/^(ሸይኽ|ኡስታዝ)\s*/,'').trim())[0]||'د';
-   return '<details class="teacher"><summary class="teacher-summary"><span class="teacher-avatar" aria-hidden="true"><img src="islamic-architecture.svg" alt="" loading="lazy"></span><span class="teacher-info"><span class="teacher-name">'+t[0]+'</span><span class="teacher-meta">'+t[1].length+' ደርስ ልጥፎች • '+entries.length+' የተለያዩ ርዕሶች</span></span><span class="teacher-chevron" aria-hidden="true">⌄</span></summary><ul>'+
-    entries.map(g=>'<li><strong>'+g.title+'</strong>'+(g.lessons.length>1?' <span class="count">('+g.lessons.length+' ልጥፎች)</span>':'')+g.lessons.map(lessonMarkup).join('')+'</li>').join('')+'</ul></details>';
+   return '<details class="teacher"><summary class="teacher-summary"><span class="teacher-avatar" aria-hidden="true"><img src="islamic-architecture.svg" alt="" loading="lazy"></span><span class="teacher-info"><span class="teacher-name">'+escapeHtml(t[0])+'</span><span class="teacher-meta">'+t[1].length+' ደርስ ልጥፎች • '+entries.length+' የተለያዩ ርዕሶች</span></span><span class="teacher-chevron" aria-hidden="true">⌄</span></summary><ul>'+
+    entries.map(g=>'<li><strong>'+escapeHtml(g.title)+'</strong>'+(g.lessons.length>1?' <span class="count">('+g.lessons.length+' ልጥፎች)</span>':'')+g.lessons.map(lessonMarkup).join('')+'</li>').join('')+'</ul></details>';
   }).join('');
  }else if(currentView==='book'){
   const books=new Map();
   T.forEach(t=>t[1].forEach(x=>{const key=normalizeText(x[0]);if(!books.has(key))books.set(key,{title:x[0],entries:[]});books.get(key).entries.push({teacher:t[0],lesson:x});}));
   list.innerHTML=[...books.values()].sort((a,b)=>a.title.localeCompare(b.title,'ar')).map(g=>
    '<details class="teacher"><summary>'+g.title+' <span class="count">('+g.entries.length+' ደርሶች)</span></summary>'+
-   g.entries.map(e=>'<div class="book-teacher"><strong>'+e.teacher+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
+   g.entries.map(e=>'<div class="book-teacher"><strong>'+escapeHtml(e.teacher)+'</strong>'+lessonMarkup(e.lesson)+'</div>').join('')+'</details>'
   ).join('');
  }else if(currentView==='women'){
   const womenTopics=['حراسة الفضيلة','الأربعون النبوية في السعادة الزوجية','رسالة الحجاب','الأسرة المسلمة السعيدة','لماذا التعدد','نصائح وتجارب الزواج','موعظة النساء','أحكام النساء','فقه المرأة','حقوق المرأة','الحيض','النفاس','الاستحاضة','زينة المرأة','لباس المرأة'];
@@ -168,7 +176,7 @@ function render(){
    return womenTopics.some(topic=>title.includes(normalizeText(topic)));
   })})).filter(g=>g.lessons.length);
   const total=matches.reduce((n,g)=>n+g.lessons.length,0);
-  list.innerHTML=matches.length?matches.map(g=>'<details class="teacher" open><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+x[0]+'</strong>'+subjectLessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p class="women-empty">በአሁኑ የደርስ መዝገብ ውስጥ በርዕሳቸው መሠረት የተለዩ ደርሶች አልተገኙም።</p>';
+  list.innerHTML=matches.length?matches.map(g=>'<details class="teacher" open><summary>'+escapeHtml(g.teacher)+' <span class="count">('+g.lessons.length+' ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+escapeHtml(x[0])+'</strong>'+subjectLessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p class="women-empty">በአሁኑ የደርስ መዝገብ ውስጥ በርዕሳቸው መሠረት የተለዩ ደርሶች አልተገኙም።</p>';
  }else if(currentView==='saved'){
   const saved=new Set(getSavedPosts());
   const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(String(x[1])))})).filter(g=>g.lessons.length);
@@ -178,7 +186,7 @@ function render(){
   T.forEach(t=>t[1].forEach(x=>{
    if(/[0-9]+\s*-\s*[0-9]+|[0-9]+\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
   }));
-  list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
+  list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+escapeHtml(e.lesson[0])+'</strong><div class="count">'+escapeHtml(e.teacher)+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
  }else{
   const categories=[
    {name:'ዐቂዳና ተውሒድ',keys:['توحيد','العقيدة','عقيدة','الإيمان','الشرك','البدع','البدعة','الفرق','الافتراق','الأصول الثلاثة','ثلاثة الأصول','القواعد الأربع','نواقض الإسلام','كشف الشبهات','ዐቂዳ','ተውሂድ','እምነት','ሽርክ','ቢድዓ']},
@@ -203,7 +211,7 @@ function render(){
   list.innerHTML=visibleBuckets.map(([name,entries])=>{
    const query=document.getElementById('q').value.trim();
    const shown=query||subjectExpanded.has(name)?entries:entries.slice(0,30);
-   return '<section class="teacher subject-category"><h2>'+name+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+shown.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+e.teacher+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul>'+(shown.length<entries.length?'<button type="button" class="subject-show-all" data-subject="'+name+'">ተጨማሪ ደርሶች አሳይ ('+(entries.length-shown.length)+')</button>':'')+'</section>';
+   return '<section class="teacher subject-category"><h2>'+escapeHtml(name)+' <span class="count">('+entries.length+' ደርሶች)</span></h2><ul>'+shown.map(e=>'<li><strong>'+e.lesson[0]+'</strong><div class="count">'+escapeHtml(e.teacher)+'</div>'+subjectLessonMarkup(e.lesson)+'</li>').join('')+'</ul>'+(shown.length<entries.length?'<button type="button" class="subject-show-all" data-subject="'+name+'">ተጨማሪ ደርሶች አሳይ ('+(entries.length-shown.length)+')</button>':'')+'</section>';
   }).join('');
   if(!visibleBuckets.length)list.innerHTML='<p>በዚህ ዘርፍ የተመዘገበ ደርስ አልተገኘም።</p>';
  }
