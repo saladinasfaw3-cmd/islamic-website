@@ -379,6 +379,12 @@ html.zm-splash-seen #zmSplash{display:none}
 @media(max-width:720px){.video-heritage{padding:40px 5%}.video-heritage-panel{grid-template-columns:1fr;padding:27px 22px;gap:8px}.video-heritage-art{min-height:220px}.video-art-screen{width:230px}.video-art-orbit{width:250px;height:160px}.orbit-two{width:280px;height:185px}}
 </style>
 
+
+<style id="zm-bidi-support">/* Arabic and Amharic bidirectional text support */
+:where([lang="ar"],[dir="rtl"],.arabic){direction:rtl;text-align:right;unicode-bidi:plaintext}
+:where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
+[dir="ltr"],[lang="am"]{direction:ltr}
+</style>
 </head>
 
 <body>
