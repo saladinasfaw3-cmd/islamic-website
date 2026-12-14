@@ -139,3 +139,9 @@ img,video,iframe,svg{max-width:100%}
  header nav{display:flex;flex-wrap:wrap!important;justify-content:center!important;max-width:100%;row-gap:8px!important}
  header nav a{white-space:normal}
 }
+
+
+/* Arabic typography and right-to-left reading support */
+:lang(ar),[dir="rtl"],.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.95}
+:lang(ar),[dir="rtl"]{direction:rtl;text-align:right}
+.arabic{direction:rtl;text-align:right;font-size:1.12em;overflow-wrap:anywhere}
