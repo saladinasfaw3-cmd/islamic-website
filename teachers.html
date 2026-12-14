@@ -118,8 +118,9 @@ const requestedView=pageParams.get('view');
 const subjectExpanded=new Set();
 let currentView=requestedView==='women'?'women':requestedSubject?'subject':'teacher';
 function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLessons')||'[]').map(String)}catch(e){return []}}
- function isLessonSaved(post){return getSavedPosts().includes(String(post))}
- function getLessonNote(post){try{return localStorage.getItem('zmLessonNote_'+post)||''}catch(e){return ''}}
+function lessonKey(x){return lessonChannel(x)+':'+String(x[1]);}
+function isLessonSaved(x){const key=lessonKey(x);return getSavedPosts().includes(key)||getSavedPosts().includes(String(x[1]));}
+function getLessonNote(x){try{return localStorage.getItem('zmLessonNote_'+lessonKey(x))||localStorage.getItem('zmLessonNote_'+String(x[1]))||''}catch(e){return ''}}
  function escapeHtml(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function safeLessonUrl(value,postId,single){
  try{
@@ -158,12 +159,12 @@ function lessonUrl(x){
  return 'https://t.me/'+channel+'/'+encodeURIComponent(String(x[1]))+(x[2]?'?single':'');
 }
 function lessonMarkup(x){
- const channel=lessonChannel(x),post=String(x[1]),saved=isLessonSaved(post),note=getLessonNote(post);
+ const channel=lessonChannel(x),post=String(x[1]),key=lessonKey(x),saved=isLessonSaved(x),note=getLessonNote(x);
  return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+
  '<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(lessonUrl(x))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a>'+
  '<button type="button" class="embed-lesson" data-post="'+post+'" data-channel="'+channel+'">በድረገጹ ላይ ተመልከት</button>'+
- '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
- '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'">ማስታወሻ አስቀምጥ</button></div>'+
+ '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" data-lesson-key="'+key+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
+ '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" data-note-key="'+key+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'" data-note-key="'+key+'">ማስታወሻ አስቀምጥ</button></div>'+
  '<div class="telegram-preview" id="preview-'+channel+'-'+post+'" hidden></div>';
 }
 function subjectLessonMarkup(x){
@@ -208,7 +209,7 @@ function render(){
   list.innerHTML=matches.length?matches.map(g=>'<details class="teacher" open><summary>'+escapeHtml(g.teacher)+' <span class="count">('+g.lessons.length+' ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+escapeHtml(x[0])+'</strong>'+subjectLessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p class="women-empty">በአሁኑ የደርስ መዝገብ ውስጥ በርዕሳቸው መሠረት የተለዩ ደርሶች አልተገኙም።</p>';
  }else if(currentView==='saved'){
   const saved=new Set(getSavedPosts());
-  const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(String(x[1])))})).filter(g=>g.lessons.length);
+  const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(lessonKey(x))||saved.has(String(x[1])))})).filter(g=>g.lessons.length);
   list.innerHTML=groups.length?groups.map(g=>'<details class="teacher"><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' የተቀመጡ ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+escapeHtml(x[0])+'</strong>'+lessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p>ገና ያስቀመጡት ደርስ የለም። ከማንኛውም ደርስ አጠገብ “☆ አስቀምጥ” ይጫኑ።</p>';
  }else if(currentView==='series'){
   const grouped=new Map();
@@ -268,7 +269,7 @@ document.getElementById('seriesView').addEventListener('click',()=>switchLessonV
 document.getElementById('subjectView').addEventListener('click',()=>switchLessonView('subject'));
 document.getElementById('savedView').addEventListener('click',()=>switchLessonView('saved'));
 document.getElementById('womenView').addEventListener('click',()=>switchLessonView('women'));
-document.getElementById('list').addEventListener('click',e=>{const moreButton=e.target.closest('.subject-show-all');if(moreButton){subjectExpanded.add(moreButton.dataset.subject);render();return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post,channel=button.dataset.channel||'Durus_Tv1';const preview=document.getElementById('preview-'+channel+'-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post',channel+'/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
+document.getElementById('list').addEventListener('click',e=>{const moreButton=e.target.closest('.subject-show-all');if(moreButton){subjectExpanded.add(moreButton.dataset.subject);render();return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave),key=noteButton.dataset.lessonKey;const area=[...document.querySelectorAll('[data-note-key]')].find(node=>node.dataset.noteKey===key);if(area){localStorage.setItem('zmLessonNote_'+key,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost),key=saveButton.dataset.lessonKey;let saved=getSavedPosts();saved=saved.includes(key)?saved.filter(x=>x!==key):[...saved.filter(x=>x!==post),key];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post,channel=button.dataset.channel||'Durus_Tv1';const preview=document.getElementById('preview-'+channel+'-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post',channel+'/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
