@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const firebaseConfig={
- apiKey:"AIzaSyANF3TF_GKq9oKvJNR8QfykMu2u5KN9yPo",
+ apiKey:"AIzaSyANF3TFG_Kq9oKvJNR8QfykMu2u5KN9yPo",
  authDomain:"zulfikar-media.firebaseapp.com",
  projectId:"zulfikar-media",
  storageBucket:"zulfikar-media.firebasestorage.app",
