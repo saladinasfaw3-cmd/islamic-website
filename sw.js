@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v82";
+const CACHE_NAME="zulfikar-media-v83";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -45,7 +45,15 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(async cache => {
+        // Cache each app-shell file independently so one missing/temporary URL
+        // cannot prevent the entire service worker from installing.
+        const results = await Promise.allSettled(
+          APP_SHELL.map(path => cache.add(path))
+        );
+        const failed = results.filter(result => result.status === "rejected").length;
+        if (failed) console.warn("[ZULFIKAR MEDIA] App-shell cache misses:", failed);
+      })
       .then(() => self.skipWaiting())
   );
 });
