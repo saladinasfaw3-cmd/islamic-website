@@ -64,6 +64,12 @@ html{scroll-behavior:smooth;scroll-padding-top:18px}
 @media(max-width:600px){.scroll-dock{left:10px;bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}.scroll-dock button{width:43px;height:43px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style id="zm-bidi-support">/* Arabic and Amharic bidirectional text support */
+:where([lang="ar"],[dir="rtl"],.arabic){direction:rtl;text-align:right;unicode-bidi:plaintext}
+:where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
+[dir="ltr"],[lang="am"]{direction:ltr}
+</style>
 </head>
 <body>
 <header><a class="brand" href="./">ZULFIKAR MEDIA <span class="et-flag" role="img" aria-label=" "></span></a><nav><a href="./">الرئيسية | Home</a><a href="teachers.html">الدروس | Lessons</a><a href="reader.html">قارئ الكتب | Reader</a><a href="ibadah.html">العبادة | Worship</a></nav></header>
