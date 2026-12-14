@@ -146,14 +146,37 @@ function lessonBookLink(x){
  return '<div class="lesson-book-link"><a href="library.html?q='+encodeURIComponent(title)+'">📚 ተዛማጅ ኪታብ፦ '+title+' ↗</a></div>';
 }
 
- function lessonMarkup(x){if(x[3])return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(safeLessonUrl(x[4],x[1],x[2]))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div>'}
-
-function subjectLessonMarkup(x){
- const status='<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>';
- if(x[3])return status+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(safeLessonUrl(x[4],x[1],x[2]))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a></div>';
- const saved=isLessonSaved(x[1]),note=getLessonNote(x[1]);
- return status+lessonBookLink(x)+'<div class="lesson-actions"><a target="_blank" rel="noopener" href="https://t.me/Durus_Tv1/'+x[1]+(x[2]?'?single':'')+'">⬇️ ደርሱን ክፈት ↗</a></div><details class="subject-tools"><summary>ተጨማሪ አማራጮች</summary><div class="lesson-actions"><button type="button" class="embed-lesson" data-post="'+x[1]+'">በድረገጹ ላይ ተመልከት</button><button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+x[1]+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div><div class="lesson-note"><textarea rows="2" data-note-post="'+x[1]+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+x[1]+'">ማስታወሻ አስቀምጥ</button></div><div class="telegram-preview" id="preview-'+x[1]+'" hidden></div></details>';
+function lessonChannel(x){
+ return x[3]==='Durus_Nehw'?'Durus_Nehw':'Durus_Tv1';
 }
+function lessonUrl(x){
+ const channel=lessonChannel(x);
+ try{
+  const url=new URL(String(x[4]||''));
+  if(url.protocol==='https:'&&url.hostname==='t.me'&&/^\/(Durus_Tv1|Durus_Nehw)\/\d+\/?$/.test(url.pathname))return url.href;
+ }catch(e){}
+ return 'https://t.me/'+channel+'/'+encodeURIComponent(String(x[1]))+(x[2]?'?single':'');
+}
+function lessonMarkup(x){
+ const channel=lessonChannel(x),post=String(x[1]),saved=isLessonSaved(post),note=getLessonNote(post);
+ return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+
+ '<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(lessonUrl(x))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a>'+
+ '<button type="button" class="embed-lesson" data-post="'+post+'" data-channel="'+channel+'">በድረገጹ ላይ ተመልከት</button>'+
+ '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
+ '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'">ማስታወሻ አስቀምጥ</button></div>'+
+ '<div class="telegram-preview" id="preview-'+channel+'-'+post+'" hidden></div>';
+}
+function subjectLessonMarkup(x){
+ const channel=lessonChannel(x),post=String(x[1]),saved=isLessonSaved(post),note=getLessonNote(post);
+ return '<div class="lesson-status" aria-label="ደርሱ ተጠናቋል">✓ ደርሱ ተጠናቋል</div>'+lessonBookLink(x)+
+ '<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(lessonUrl(x))+'">⬇️ ደርሱን ክፈት ↗</a></div>'+
+ '<details class="subject-tools"><summary>ተጨማሪ አማራጮች</summary><div class="lesson-actions">'+
+ '<button type="button" class="embed-lesson" data-post="'+post+'" data-channel="'+channel+'">በድረገጹ ላይ ተመልከት</button>'+
+ '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
+ '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'">ማስታወሻ አስቀምጥ</button></div>'+
+ '<div class="telegram-preview" id="preview-'+channel+'-'+post+'" hidden></div></details>';
+}
+
 function render(){
  document.body.classList.toggle('women-only',currentView==='women');
  if(currentView==='women')document.title='ለሴቶችና ለቤተሰብ ደርሶች | ZULFIKAR MEDIA';
@@ -237,7 +260,7 @@ document.getElementById('seriesView').addEventListener('click',()=>switchLessonV
 document.getElementById('subjectView').addEventListener('click',()=>switchLessonView('subject'));
 document.getElementById('savedView').addEventListener('click',()=>switchLessonView('saved'));
 document.getElementById('womenView').addEventListener('click',()=>switchLessonView('women'));
-document.getElementById('list').addEventListener('click',e=>{const moreButton=e.target.closest('.subject-show-all');if(moreButton){subjectExpanded.add(moreButton.dataset.subject);render();return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post;const preview=document.getElementById('preview-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post','Durus_Tv1/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
+document.getElementById('list').addEventListener('click',e=>{const moreButton=e.target.closest('.subject-show-all');if(moreButton){subjectExpanded.add(moreButton.dataset.subject);render();return;}const noteButton=e.target.closest('.save-lesson-note');if(noteButton){const post=String(noteButton.dataset.noteSave);const area=document.querySelector('[data-note-post="'+post+'"]');if(area){localStorage.setItem('zmLessonNote_'+post,area.value);noteButton.textContent='✓ ተቀምጧል';}return;}const saveButton=e.target.closest('.save-lesson');if(saveButton){const post=String(saveButton.dataset.savePost);let saved=getSavedPosts();saved=saved.includes(post)?saved.filter(x=>x!==post):[...saved,post];localStorage.setItem('zmSavedLessons',JSON.stringify(saved));render();return;}const button=e.target.closest('.embed-lesson');if(!button)return;const post=button.dataset.post,channel=button.dataset.channel||'Durus_Tv1';const preview=document.getElementById('preview-'+channel+'-'+post);if(!preview)return;if(!preview.dataset.loaded){const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-post',channel+'/'+post);script.setAttribute('data-width','100%');script.setAttribute('data-userpic','true');preview.appendChild(script);preview.dataset.loaded='true';}preview.hidden=!preview.hidden;button.textContent=preview.hidden?'በድረገጹ ላይ ተመልከት':'መዝጋት';});
 function normalizeText(value){
  return value.toLowerCase().normalize('NFKC')
  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
