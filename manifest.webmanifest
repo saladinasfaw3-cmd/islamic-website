@@ -21,13 +21,13 @@
   ],
   "icons": [
     {
-      "src": "zulfikar-icon-192.png",
+      "src": "zulfikar-icon-192-upload(2).png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "zulfikar-icon-512.png",
+      "src": "zulfikar-icon-512-upload(2).png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
