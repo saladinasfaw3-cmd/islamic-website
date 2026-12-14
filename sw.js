@@ -1,10 +1,11 @@
-const CACHE_NAME="zulfikar-media-v84";
+const CACHE_NAME="zulfikar-media-v85";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./admin.html",
   "./admin.js",
   "./404.html",
+  "./offline.html",
   "./ar/",
   "./ar/index.html",
   "./teachers.html",
@@ -78,7 +79,7 @@ async function networkFirst(request) {
     }
     return response;
   } catch (error) {
-    return await cache.match(request) || await cache.match("./") ||
+    return await cache.match(request) || await cache.match("./offline.html") || await cache.match("./") ||
       new Response("ከመስመር ውጭ ነዎት። እባክዎ የተቀመጠ ገጽ ይክፈቱ።", {
         status: 503,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
@@ -95,7 +96,7 @@ async function cacheFirst(request) {
     if (response && response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
-    return await cache.match("./") || Response.error();
+    return await cache.match("./offline.html") || await cache.match("./") || Response.error();
   }
 }
 
