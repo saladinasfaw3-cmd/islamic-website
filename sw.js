@@ -24,6 +24,7 @@ const APP_SHELL = [
   "./site.css",
   "./app-enhancements.css",
   "./app-enhancements.js",
+  "./private-lock.js",
   "./manifest.webmanifest",
   "./zulfikar-logo-128.jpg",
   "./app-icon.svg",
