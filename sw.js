@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v87";
+const CACHE_NAME="zulfikar-media-v88";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -23,6 +23,8 @@ const APP_SHELL = [
   "./library-enhancements.js",
   "./book-reader.html",
   "./reader.html",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
   "./hadith.html",
   "./privacy.html",
   "./terms.html",
@@ -110,14 +112,18 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  const isAppAsset = url.origin === self.location.origin;
+  const isPdfEngine = url.origin === "https://cdnjs.cloudflare.com" &&
+    url.pathname.startsWith("/ajax/libs/pdf.js/3.11.174/") &&
+    (url.pathname.endsWith("/pdf.min.js") || url.pathname.endsWith("/pdf.worker.min.js"));
+  if (!isAppAsset && !isPdfEngine) return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
     return;
   }
 
-  if (["style", "script", "image", "font"].includes(request.destination)) {
+  if (isPdfEngine || ["style", "script", "image", "font"].includes(request.destination)) {
     event.respondWith(cacheFirst(request));
     return;
   }
