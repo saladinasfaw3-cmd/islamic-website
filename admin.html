@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2922">
+<title>የአስተዳዳሪ መቆጣጠሪያ | ZULFIKAR MEDIA</title>
+<link rel="icon" href="zulfikar-logo-128.jpg" type="image/jpeg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#243a32;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0c2922;color:#f1dfae;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#f1dfae;text-decoration:none;font-weight:bold}
+main{width:min(94%,760px);margin:32px auto 60px}
+.panel{background:#fff;border:1px solid #e2e7df;border-radius:16px;padding:24px;box-shadow:0 8px 26px #102e2710;margin-bottom:20px}
+h1,h2{color:#174638;margin:0 0 12px}h1{font-size:25px}h2{font-size:20px}
+.muted{color:#68766e;font-size:14px}
+label{display:block;font-weight:700;margin:13px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #cfd9d0;border-radius:9px;font:inherit;background:#fff;color:#243a32}
+textarea{min-height:120px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 17px;background:#174638;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#e9eee8;color:#174638}button.danger{background:#a53636}
+button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.status{min-height:26px;margin:10px 0;color:#174638;font-size:14px}
+.news-item{border:1px solid #e1e8df;border-radius:12px;padding:15px;margin-top:12px}
+.news-item h3{margin:0;color:#174638}.news-item p{white-space:pre-wrap;margin:8px 0}
+.news-meta{font-size:12px;color:#78857d}
+.hidden{display:none!important}
+@media(max-width:520px){.panel{padding:18px}main{margin-top:20px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><a href="./">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header>
+<main>
+<section class="panel" id="loginPanel">
+<h1>🔑 የአስተዳዳሪ መግቢያ</h1>
+<p class="muted">ይህ ገጽ ለተፈቀደለት አስተዳዳሪ ብቻ ነው።</p>
+<form id="loginForm">
+<label for="email">ኢሜይል</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">የይለፍ ቃል</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="actions"><button id="loginButton" type="submit">ግባ</button></div>
+</form>
+<p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="hidden" id="dashboard">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+<div><h1>የZULFIKAR MEDIA ዳሽቦርድ</h1><p class="muted">ዜናዎችን ከዚህ ያስተዳድሩ። ለውጦቹ Firebase ላይ ይቀመጣሉ።</p></div>
+<button class="secondary" id="logoutButton" type="button">ውጣ</button>
+</div>
+</div>
+<div class="panel">
+<h2 id="formHeading">ዜና ጨምር</h2>
+<form id="newsForm">
+<input id="editId" type="hidden">
+<label for="newsTitle">የዜና ርዕስ</label><input id="newsTitle" maxlength="180" required>
+<label for="newsBody">የዜና ዝርዝር</label><textarea id="newsBody" maxlength="12000" required></textarea>
+<label for="newsImage">የምስል ሊንክ (ካለ)</label><input id="newsImage" type="url" placeholder="https://...">
+<div class="actions"><button id="saveButton" type="submit">ዜናውን አስቀምጥ</button><button id="cancelEdit" class="secondary hidden" type="button">ሰርዝ / ተመለስ</button></div>
+</form>
+<p class="status" id="newsStatus" role="status" aria-live="polite"></p>
+</div>
+<div class="panel"><h2>የተመዘገቡ ዜናዎች</h2><div id="newsList" class="muted">እየተጫኑ ነው...</div></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
