@@ -34,6 +34,12 @@ body.reading-night{background:#111b17;color:#e8e4d9}body.reading-night .panel,bo
 
 #pdfToolbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#edf2ec;border:1px solid #dce5dc;border-radius:10px;margin:12px 0}#pdfToolbar button{padding:7px 12px}#pdfPageInfo{font-weight:bold;min-width:100px;text-align:center}#pdfCanvasWrap{background:#dfe5df;padding:12px;min-height:55vh;overflow:auto;display:flex;justify-content:center;align-items:flex-start}#pdfCanvas{max-width:100%;height:auto;box-shadow:0 3px 18px #0002;background:white}body.reading-night #pdfToolbar{background:#1b2b23;border-color:#405448}body.reading-night #pdfCanvasWrap{background:#101a15}
 </style>
+
+<style id="zm-bidi-support">/* Arabic and Amharic bidirectional text support */
+:where([lang="ar"],[dir="rtl"],.arabic){direction:rtl;text-align:right;unicode-bidi:plaintext}
+:where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
+[dir="ltr"],[lang="am"]{direction:ltr}
+</style>
 </head>
 <body>
 <header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="library.html">المكتبة العامة</a><a href="teachers.html">الدروس</a><a href="./">الرئيسية</a></nav></header>
