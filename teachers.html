@@ -124,7 +124,7 @@ function getSavedPosts(){try{return JSON.parse(localStorage.getItem('zmSavedLess
 function safeLessonUrl(value,postId,single){
  try{
   const url=new URL(String(value||''));
-  if(url.protocol==='https:'&&url.hostname==='t.me'&&/^\/Durus_(Tv1|Nehw)\/\d+\/?$/.test(url.pathname))return url.href;
+  if(url.protocol==='https:'&&url.hostname==='t.me'&&(/^\/Durus_(Tv1|Nehw)\/\d+\/?$/.test(url.pathname)||/^\/c\/\d+\/\d+\/?$/.test(url.pathname)))return url.href;
  }catch(e){}
  return 'https://t.me/Durus_Tv1/'+encodeURIComponent(String(postId))+(single?'?single':'');
 }
@@ -153,7 +153,7 @@ function lessonUrl(x){
  const channel=lessonChannel(x);
  try{
   const url=new URL(String(x[4]||''));
-  if(url.protocol==='https:'&&url.hostname==='t.me'&&/^\/(Durus_Tv1|Durus_Nehw)\/\d+\/?$/.test(url.pathname))return url.href;
+  if(url.protocol==='https:'&&url.hostname==='t.me'&&(/^\/(Durus_Tv1|Durus_Nehw)\/\d+\/?$/.test(url.pathname)||/^\/c\/\d+\/\d+\/?$/.test(url.pathname)))return url.href;
  }catch(e){}
  return 'https://t.me/'+channel+'/'+encodeURIComponent(String(x[1]))+(x[2]?'?single':'');
 }
