@@ -189,19 +189,22 @@ $('bookmarkBtn').classList.add('hidden');
 toolbar.classList.remove('hidden');
 title.textContent='جارٍ تحميل بيانات الكتاب...';
 const setStatus=m=>{status.textContent=m;};
-let doc=null,pageNo=1,scale=1.15,busy=false,pdfUrl='';
+let doc=null,pageNo=1,scale=1.15,busy=false,drawPending=false,pdfUrl='';
 async function draw(){
- if(!doc||busy)return;busy=true;
+ if(!doc)return;if(busy){drawPending=true;return;}busy=true;
+ do{drawPending=false;const targetPage=pageNo,activeDoc=doc;
  try{
-  const page=await doc.getPage(pageNo),vp=page.getViewport({scale});
-  const canvas=document.getElementById('pdfCanvas'),ctx=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2);
+  const page=await activeDoc.getPage(targetPage),vp=page.getViewport({scale});
+  const canvas=document.getElementById('pdfCanvas');if(!canvas)continue;
+  const ctx=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.floor(vp.width*ratio);canvas.height=Math.floor(vp.height*ratio);
   canvas.style.width=Math.floor(vp.width)+'px';canvas.style.height=Math.floor(vp.height)+'px';
   ctx.setTransform(ratio,0,0,ratio,0,0);await page.render({canvasContext:ctx,viewport:vp}).promise;
-  $('pdfPageInfo').textContent='صفحة '+pageNo+' / '+doc.numPages;
-  $('pdfPrev').disabled=pageNo<=1;$('pdfNext').disabled=pageNo>=doc.numPages;
+  if(activeDoc!==doc)continue;
+  $('pdfPageInfo').textContent='صفحة '+targetPage+' / '+activeDoc.numPages;
+  $('pdfPrev').disabled=targetPage<=1;$('pdfNext').disabled=targetPage>=activeDoc.numPages;
  }catch(e){setStatus('تعذر عرض الصفحة. يمكنك تنزيل ملف PDF من زر التنزيل.');}
- finally{busy=false;}
+ }while(drawPending&&doc);busy=false;
 }
 try{
  if(!window.pdfjsLib)throw new Error('PDF engine unavailable');
