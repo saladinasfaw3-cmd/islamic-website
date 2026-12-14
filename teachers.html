@@ -503,7 +503,7 @@ function searchLessons(announceVoice=false){
   const resultItems=[];
   const seen=new Set();
   visible.forEach(card=>{
-   card.querySelectorAll('a[href*="t.me/Durus_Tv1/"]').forEach(a=>{
+   card.querySelectorAll('a[href*="t.me/Durus_Tv1/"],a[href*="t.me/Durus_Nehw/"],a[href*="t.me/c/"]').forEach(a=>{
     const row=a.closest('li,.book-teacher');
     if(row&&row.style.display==='none')return;
     if(seen.has(a.href))return;
