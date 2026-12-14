@@ -169,5 +169,70 @@ window.addEventListener('beforeunload',closeUrl);
 window.addEventListener('storage',e=>{if(e.key==='zmReaderNight'){night=e.newValue==='1';document.body.classList.toggle('reading-night',night);}});
 })();
 </script>
+
+<script id="zm-archive-reader">
+(async function(){
+const archiveId=new URLSearchParams(location.search).get('archive');
+if(!archiveId)return;
+const $=id=>document.getElementById(id);
+const title=$('bookTitle'),area=$('readerArea'),toolbar=$('pdfToolbar'),status=$('status');
+document.querySelector('main > .panel').classList.add('hidden');
+document.querySelector('main > .panel:nth-of-type(3)').classList.add('hidden');
+document.querySelector('main > .columns').classList.add('hidden');
+document.querySelector('main > .note').classList.add('hidden');
+$('deleteBtn').hidden=true;$('favoriteBtn').hidden=true;$('downloadBtn').hidden=false;
+$('downloadBtn').textContent='تنزيل ملف PDF';
+$('insideSearch').closest('.field').classList.add('hidden');
+$('bookmarkBtn').classList.add('hidden');
+toolbar.classList.remove('hidden');
+title.textContent='جارٍ تحميل بيانات الكتاب...';
+const setStatus=m=>{status.textContent=m;};
+let doc=null,pageNo=1,scale=1.15,busy=false,pdfUrl='';
+async function draw(){
+ if(!doc||busy)return;busy=true;
+ try{
+  const page=await doc.getPage(pageNo),vp=page.getViewport({scale});
+  const canvas=document.getElementById('pdfCanvas'),ctx=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.floor(vp.width*ratio);canvas.height=Math.floor(vp.height*ratio);
+  canvas.style.width=Math.floor(vp.width)+'px';canvas.style.height=Math.floor(vp.height)+'px';
+  ctx.setTransform(ratio,0,0,ratio,0,0);await page.render({canvasContext:ctx,viewport:vp}).promise;
+  $('pdfPageInfo').textContent='صفحة '+pageNo+' / '+doc.numPages;
+  $('pdfPrev').disabled=pageNo<=1;$('pdfNext').disabled=pageNo>=doc.numPages;
+ }catch(e){setStatus('تعذر عرض الصفحة. يمكنك تنزيل ملف PDF من زر التنزيل.');}
+ finally{busy=false;}
+}
+try{
+ if(!window.pdfjsLib)throw new Error('PDF engine unavailable');
+ const response=await fetch('https://archive.org/metadata/'+encodeURIComponent(archiveId));
+ if(!response.ok)throw new Error('metadata unavailable');
+ const meta=await response.json(),files=(meta.files||[]).filter(f=>/\.pdf$/i.test(f.name||'')&&!/^(__ia_thumb|.*_text)\./i.test(f.name||''));
+ if(!files.length)throw new Error('no pdf');
+ files.sort((a,b)=>Number(b.size||0)-Number(a.size||0));
+ const file=files[0],filename=file.name;
+ pdfUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+filename.split('/').map(encodeURIComponent).join('/');
+ title.textContent=(meta.metadata&&meta.metadata.title)||archiveId;
+ $('downloadBtn').hidden=false;
+ $('downloadBtn').onclick=()=>window.open(pdfUrl,'_blank','noopener');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ area.innerHTML='<div id="pdfCanvasWrap"><canvas id="pdfCanvas" aria-label="صفحة الكتاب"></canvas></div>';
+ setStatus('جارٍ فتح ملف PDF من Internet Archive...');
+ doc=await pdfjsLib.getDocument({url:pdfUrl}).promise;
+ pageNo=1;await draw();setStatus('تم فتح الكتاب داخل قارئ ZULFIKAR MEDIA.');
+ $('pdfPrev').onclick=()=>{if(doc&&pageNo>1){pageNo--;draw();}};
+ $('pdfNext').onclick=()=>{if(doc&&pageNo<doc.numPages){pageNo++;draw();}};
+ $('pdfZoomIn').onclick=()=>{scale=Math.min(3,scale+.15);draw();};
+ $('pdfZoomOut').onclick=()=>{scale=Math.max(.55,scale-.15);draw();};
+ $('pdfFit').onclick=()=>{const wrap=$('pdfCanvasWrap');doc.getPage(pageNo).then(p=>{scale=Math.max(.55,Math.min(2.5,(wrap.clientWidth-24)/p.getViewport({scale:1}).width));draw();});};
+ $('pdfFull').onclick=()=>{if(area.requestFullscreen)area.requestFullscreen();};
+}catch(e){
+ title.textContent='تعذر تحميل الكتاب داخل القارئ';
+ area.innerHTML='<div style="padding:25px;text-align:center"><p>لم نتمكن من جلب ملف PDF تلقائيًا من المصدر. يمكنك فتح صفحة ملفات الكتاب أو تنزيله من هناك.</p><a id="archiveFallback" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;background:#174b39;color:white;border-radius:10px;text-decoration:none">فتح ملفات الكتاب في Internet Archive</a></div>';
+ $('archiveFallback').href='https://archive.org/download/'+encodeURIComponent(archiveId)+'/';
+ $('downloadBtn').hidden=true;
+ setStatus('قد لا يتوفر PDF مباشر أو قد يمنع المصدر عرضه داخل الموقع.');
+}
+})();
+</script>
+
 </body>
 </html>
