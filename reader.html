@@ -40,11 +40,58 @@ body.reading-night{background:#111b17;color:#e8e4d9}body.reading-night .panel,bo
 :where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
 [dir="ltr"],[lang="am"]{direction:ltr}
 </style>
+
+<style id="zm-premium-reader">
+:root{--g:#09251e;--g2:#123e31;--gold:#c9a967;--paper:#fffefa;--ink:#20352d;--line:#e7e2d5}
+body{background:#f2f1eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;padding:12px clamp(14px,4vw,48px);background:rgba(7,32,25,.97);border-bottom:1px solid #c5a35b55;box-shadow:0 8px 28px #071d1725}
+header .brand{font-size:18px;letter-spacing:1.5px;color:#e5cb91}
+header nav a{font-size:13px;color:#e7eee9;padding:6px 10px;border-radius:8px}
+header nav a:hover{background:#ffffff18}
+main{max-width:1240px;padding:28px clamp(12px,3vw,32px) 70px}
+.hero{position:relative;overflow:hidden;text-align:right;border:1px solid #b99b5d55;border-radius:22px;padding:clamp(24px,5vw,48px);margin-bottom:22px;background:radial-gradient(circle at 12% 10%,#d4b36b25,transparent 34%),linear-gradient(125deg,#071e18,#123d30 60%,#1c5541);box-shadow:0 18px 42px #09251e20}
+.hero:after{content:"۞";position:absolute;left:5%;top:-40px;font-size:190px;line-height:1;color:#e0c17b12;pointer-events:none}
+.hero h1{font-size:clamp(27px,4vw,40px);color:#e7cb8e;margin:0 0 8px;letter-spacing:-.5px}
+.hero p{color:#e2e9e3;max-width:700px;margin:0;font-size:15px;line-height:2}
+.panel{border:1px solid #e5e0d3;border-radius:18px;padding:clamp(14px,2.5vw,24px);margin:16px 0;background:var(--paper);box-shadow:0 9px 30px #142c2010}
+.panel h2{font-size:19px;color:#174b39;padding-bottom:9px;border-bottom:1px solid #eee9dd}
+button,.filelabel{border-radius:10px;background:linear-gradient(135deg,#174b39,#0b3025);color:#fff;padding:10px 15px;font-size:14px;font-weight:650;box-shadow:0 3px 9px #0b30251a;transition:transform .15s,filter .15s}
+button:hover,.filelabel:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button.secondary{background:#f5f2e9;color:#174332;border:1px solid #e3dac4;box-shadow:none}
+button.danger{background:#8c3d32}
+#bookTitle{font-size:clamp(17px,2.4vw,22px);color:#174b39}
+#readerArea{border:1px solid #e3ddce;border-radius:15px;min-height:360px;background:#fdfcf8;overflow:hidden}
+#empty{padding:clamp(45px,9vw,90px) 20px;color:#79877e}
+#empty:before{content:"📖";display:block;font-size:42px;margin-bottom:12px}
+#pdfToolbar{position:sticky;top:66px;z-index:5;background:#f7f4eb;border:1px solid #e5dcc8;border-radius:13px;padding:10px;margin:14px 0;box-shadow:0 5px 18px #102e270b}
+#pdfPageInfo{color:#174b39;font-variant-numeric:tabular-nums}
+#pdfCanvasWrap{background:#e8e6df;min-height:60vh;padding:clamp(10px,2.5vw,24px);align-items:flex-start}
+#pdfCanvas{max-width:100%;height:auto;box-shadow:0 8px 30px #18271f30;border-radius:3px}
+#textReader{max-width:900px;margin:auto;min-height:60vh;color:#263a32}
+#libraryList{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.saved{border-radius:14px;background:#fffefa;padding:15px;box-shadow:0 4px 15px #102e2708}
+.saved.active{border:1px solid #c7a765;box-shadow:0 0 0 2px #c7a76522}
+.saved strong{font-size:15px;color:#174b39}
+.progress{height:7px;background:#eeeadd}.progress span{background:linear-gradient(90deg,#b3914e,#e0c681)}
+input[type=search],input[type=text],select,textarea{border-color:#e0d9c9;border-radius:10px;background:#fffefa}
+.field label{color:#52695d}
+.note{border-right-color:#c9a967;background:#faf5e8}
+body.reading-night{background:#101a16;color:#e9e4d8}
+body.reading-night .hero{border-color:#6e5c37}
+body.reading-night .panel,body.reading-night .saved{background:#182720;border-color:#33483d}
+body.reading-night .panel h2,body.reading-night .saved strong,body.reading-night #bookTitle{color:#e5cb91}
+body.reading-night #readerArea{background:#142019;border-color:#34483d}
+body.reading-night #pdfToolbar{background:#1b2b23;border-color:#405448}
+body.reading-night #pdfPageInfo{color:#e5cb91}
+body.reading-night .saved.active{border-color:#c9a967}
+@media(max-width:650px){header{padding:10px 12px}header nav{gap:5px}header nav a{font-size:12px;padding:5px 7px}.hero{border-radius:16px}.hero p{font-size:14px}#pdfToolbar{top:60px;gap:6px}#pdfToolbar button{padding:8px 10px;font-size:12px}#readerArea{min-height:300px}#pdfCanvasWrap{min-height:55vh}}
+</style>
+
 </head>
 <body>
 <header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="library.html">المكتبة العامة</a><a href="teachers.html">الدروس</a><a href="./">الرئيسية</a></nav></header>
 <main>
-<section class="hero"><h1>قارئ الكتب الإسلامية</h1><p>مكتبتك العلمية الخاصة: أضف كتبك، ونظّمها، واحفظ موضع القراءة والعلامات والملاحظات على جهازك.</p></section>
+<section class="hero"><h1>قارئ ZULFIKAR MEDIA</h1><p>مساحتك الخاصة لقراءة كتب العلم؛ واجهة هادئة ومريحة، تحكّم بالصفحات والتكبير، واحفظ مواضعك وفوائدك لتعود إليها متى شئت.</p></section>
 
 <section class="panel">
 <h2>إضافة كتاب جديد</h2>
