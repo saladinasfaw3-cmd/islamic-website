@@ -51,7 +51,7 @@ const key=new URLSearchParams(location.search).get("book"),book=catalog[key];
 if(!book){document.getElementById("bookTitle").textContent="لم يتم تحديد كتاب";document.getElementById("bookFrame").remove();return;}
 document.title=book.title+" | ZULFIKAR MEDIA";
 document.getElementById("bookTitle").textContent=book.title;
-document.getElementById("bookFrame").src="https://archive.org/embed/"+encodeURIComponent(book.id);
+location.replace("reader.html?archive="+encodeURIComponent(book.id));
 document.getElementById("downloadLink").href="https://archive.org/download/"+encodeURIComponent(book.id)+"/";
 document.getElementById("sourceLink").href=book.source;
 })();
