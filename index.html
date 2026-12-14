@@ -731,7 +731,7 @@ function speak(message){
  const voices=window.speechSynthesis.getVoices();
  const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(language.value.slice(0,2)));
  const male=matching.find(v=>/\b(?:male|david|mark|guy|daniel|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|jorge|mehdi|hamed|majed|omar|khalid|naif|tarik|zayd)\b/i.test(v.name));
- if(male)utterance.voice=male; else if(matching.length)utterance.voice=matching[0];
+ if(!male){status.textContent='በዚህ ቋንቋ የታወቀ የወንድ ድምፅ አልተገኘም። በጽሑፍ ፍለጋ ይጠቀሙ ወይም የAndroid የድምፅ ቋንቋ ጥቅል ይጫኑ።';return;}utterance.voice=male;
  utterance.rate=0.92;
  window.speechSynthesis.speak(utterance);
 }
