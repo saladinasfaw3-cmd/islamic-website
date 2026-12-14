@@ -30,6 +30,12 @@ button.alt{background:#edf2ec;color:var(--green2);border:1px solid #dbe5dc}
 .notice{background:#fff8e8;border-right:4px solid var(--gold);padding:12px;border-radius:8px;color:#62583f;font-size:14px}
 @media(max-width:600px){.row{grid-template-columns:1fr}nav{justify-content:center}header{justify-content:center}}
 </style>
+
+<style id="zm-bidi-support">/* Arabic and Amharic bidirectional text support */
+:where([lang="ar"],[dir="rtl"],.arabic){direction:rtl;text-align:right;unicode-bidi:plaintext}
+:where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
+[dir="ltr"],[lang="am"]{direction:ltr}
+</style>
 </head>
 <body>
 <header><a class="brand" href="./">ZULFIKAR MEDIA</a><nav><a href="library.html">المكتبة</a><a href="reader.html">قارئ الكتب</a><a href="teachers.html">الدروس</a><a href="./">الرئيسية</a></nav></header>
