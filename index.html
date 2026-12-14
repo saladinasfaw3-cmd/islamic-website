@@ -321,19 +321,23 @@ html.zm-splash-seen #zmSplash{display:none}
 .qari-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.qari-actions button,.qari-actions a{border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.qari-play{background:#e5c36d;color:#16382f}.qari-download{background:#fff;color:#16382f}.qari-status{text-align:center;min-height:24px;color:#e9dba9;font-size:13px;margin:12px 0 0}.qari-note{text-align:center;color:#c9dbd2;font-size:11px;margin:16px 0 0;line-height:1.7}
 @media(max-width:560px){.qari-section{padding:42px 5%}.qari-panel{padding:17px 14px}.qari-fields{grid-template-columns:1fr}.qari-actions button,.qari-actions a{flex:1;text-align:center}}
 
-/* Live news published from the Firebase admin dashboard */
-.zm-news{background:linear-gradient(180deg,#f7f6f0,#edf2eb);padding:48px 7% 54px}
+/* Prominent news section, placed directly after the learning categories */
+.zm-news{position:relative;isolation:isolate;background:linear-gradient(145deg,#e9efe8 0%,#f8f6ee 55%,#eee8d8 100%);padding:58px 7% 64px;border-top:1px solid #d8c58f;border-bottom:1px solid #d8c58f}
+.zm-news:before{content:"";position:absolute;z-index:-1;inset:13px 3%;border:1px solid #c9ad6b66;border-radius:22px;pointer-events:none}
 .zm-news-wrap{max-width:1080px;margin:auto}
-.zm-news-head{text-align:center;margin-bottom:24px}
-.zm-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
-.zm-news-card{overflow:hidden;text-align:left;background:#fff;border:1px solid #e2e8df;border-radius:15px;box-shadow:0 7px 22px #102e2710}
-.zm-news-card img{display:block;width:100%;max-height:230px;object-fit:cover;background:#e9eee8}
-.zm-news-copy{padding:18px 19px}
-.zm-news-copy h3{color:#174638;font-size:19px;line-height:1.5;margin-bottom:8px}
-.zm-news-copy p{color:#52635a;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.zm-news-date{display:block;margin-top:12px;color:#8b7954;font-size:12px}
-.zm-news-empty{text-align:center;color:#68766e;padding:18px}
-@media(max-width:600px){.zm-news{padding:38px 5%}.zm-news-grid{grid-template-columns:1fr}}
+.zm-news-head{position:relative;text-align:center;margin:0 auto 28px;padding:23px 18px 19px;max-width:820px;border-radius:18px;background:linear-gradient(120deg,#0c2922,#205541);box-shadow:0 10px 25px #102e2720}
+.zm-news-head .section-title{color:#f0d99f;font-size:clamp(23px,4vw,30px);margin-bottom:5px}
+.zm-news-head .subtitle{color:#e7eee8;margin:0;font-size:14px}
+.zm-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:19px}
+.zm-news-card{overflow:hidden;text-align:left;background:#fff;border:1px solid #d9c58f;border-radius:17px;box-shadow:0 9px 25px #102e2715;transition:transform .2s,box-shadow .2s}
+.zm-news-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #102e2722}
+.zm-news-card img{display:block;width:100%;max-height:250px;object-fit:cover;background:#e9eee8}
+.zm-news-copy{padding:21px 21px 23px;border-top:3px solid #d9bd7c}
+.zm-news-copy h3{color:#123d30;font-size:20px;line-height:1.55;margin-bottom:10px}
+.zm-news-copy p{color:#40574d;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.zm-news-date{display:block;margin-top:14px;padding-top:10px;border-top:1px solid #edf0e9;color:#8b713e;font-size:12px}
+.zm-news-empty{text-align:center;color:#42594e;padding:22px;background:#fff;border:1px dashed #c9ad6b;border-radius:13px}
+@media(max-width:600px){.zm-news{padding:43px 5%}.zm-news:before{inset:9px 2%;border-radius:17px}.zm-news-head{padding:20px 13px 17px;margin-bottom:22px}.zm-news-grid{grid-template-columns:1fr;gap:14px}.zm-news-copy{padding:18px}.zm-news-copy h3{font-size:19px}}
 
 </style>
 
@@ -409,15 +413,7 @@ html.zm-splash-seen #zmSplash{display:none}
 </div>
 
 
-<section class="zm-news" id="latest-news" aria-labelledby="zm-news-title">
- <div class="zm-news-wrap">
-  <div class="zm-news-head">
-   <h2 class="section-title" id="zm-news-title">📰 አዳዲስ ዜናዎችና ማስታወቂያዎች</h2>
-   <p class="subtitle">በZULFIKAR MEDIA አስተዳዳሪ የሚታተሙ አዳዲስ መረጃዎች</p>
-  </div>
-  <div class="zm-news-grid" id="zmNewsList" aria-live="polite"><p class="zm-news-empty">ዜናዎች እየተጫኑ ነው...</p></div>
- </div>
-</section>
+
 
 <section class="section" id="lessons">
 <h2 class="section-title">የእስላማዊ ትምህርት ዘርፎች</h2>
@@ -434,6 +430,16 @@ html.zm-splash-seen #zmSplash{display:none}
 <div class="card"><div class="symbol">🎓</div><h3>ኡሱሉል ፊቅህ</h3><p>የፊቅህ መርሆችና መሠረቶች</p><p class="category-arabic" lang="ar" dir="rtl">أصول الفقه</p><a href="teachers.html?subject=ኡሱሉል ፊቅህ">ደርሶችን ይመልከቱ ←</a></div>
 <div class="card"><div class="symbol">🌿</div><h3>ተርቢያና አዳብ</h3><p>የእስላማዊ አስተዳደግና ሥነ-ምግባር</p><p class="category-arabic" lang="ar" dir="rtl">التربية والآداب</p><a href="teachers.html?subject=ተርቢያ፣ አዳብና ስነ-ምግባር">ደርሶችን ይመልከቱ ←</a></div>
 </div>
+</section>
+
+<section class="zm-news" id="latest-news" aria-labelledby="zm-news-title">
+ <div class="zm-news-wrap">
+  <div class="zm-news-head">
+   <h2 class="section-title" id="zm-news-title">📰 አዳዲስ ዜናዎችና ማስታወቂያዎች</h2>
+   <p class="subtitle">በZULFIKAR MEDIA አስተዳዳሪ የሚታተሙ አዳዲስ መረጃዎች</p>
+  </div>
+  <div class="zm-news-grid" id="zmNewsList" aria-live="polite"><p class="zm-news-empty">ዜናዎች እየተጫኑ ነው...</p></div>
+ </div>
 </section>
 
 
