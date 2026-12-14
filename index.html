@@ -320,6 +320,21 @@ html.zm-splash-seen #zmSplash{display:none}
 .qari-now{margin:20px 0 10px;text-align:center}.qari-now strong{display:block;font-size:21px;color:#fff}.qari-now span{font-size:13px;color:#d5e5dd}.qari-audio{width:100%;margin:8px 0 2px}
 .qari-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.qari-actions button,.qari-actions a{border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.qari-play{background:#e5c36d;color:#16382f}.qari-download{background:#fff;color:#16382f}.qari-status{text-align:center;min-height:24px;color:#e9dba9;font-size:13px;margin:12px 0 0}.qari-note{text-align:center;color:#c9dbd2;font-size:11px;margin:16px 0 0;line-height:1.7}
 @media(max-width:560px){.qari-section{padding:42px 5%}.qari-panel{padding:17px 14px}.qari-fields{grid-template-columns:1fr}.qari-actions button,.qari-actions a{flex:1;text-align:center}}
+
+/* Live news published from the Firebase admin dashboard */
+.zm-news{background:linear-gradient(180deg,#f7f6f0,#edf2eb);padding:48px 7% 54px}
+.zm-news-wrap{max-width:1080px;margin:auto}
+.zm-news-head{text-align:center;margin-bottom:24px}
+.zm-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.zm-news-card{overflow:hidden;text-align:left;background:#fff;border:1px solid #e2e8df;border-radius:15px;box-shadow:0 7px 22px #102e2710}
+.zm-news-card img{display:block;width:100%;max-height:230px;object-fit:cover;background:#e9eee8}
+.zm-news-copy{padding:18px 19px}
+.zm-news-copy h3{color:#174638;font-size:19px;line-height:1.5;margin-bottom:8px}
+.zm-news-copy p{color:#52635a;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.zm-news-date{display:block;margin-top:12px;color:#8b7954;font-size:12px}
+.zm-news-empty{text-align:center;color:#68766e;padding:18px}
+@media(max-width:600px){.zm-news{padding:38px 5%}.zm-news-grid{grid-template-columns:1fr}}
+
 </style>
 
 <link rel="stylesheet" href="site.css?v=5">
@@ -392,6 +407,17 @@ html.zm-splash-seen #zmSplash{display:none}
  <img class="app-install-logo" src="zulfikar-logo-128.jpg?v=4" alt="ZULFIKAR MEDIA ሎጎ" width="48" height="48">
  <a href="install.html">⬇️ አፑን ይጫኑ</a>
 </div>
+
+
+<section class="zm-news" id="latest-news" aria-labelledby="zm-news-title">
+ <div class="zm-news-wrap">
+  <div class="zm-news-head">
+   <h2 class="section-title" id="zm-news-title">📰 አዳዲስ ዜናዎችና ማስታወቂያዎች</h2>
+   <p class="subtitle">በZULFIKAR MEDIA አስተዳዳሪ የሚታተሙ አዳዲስ መረጃዎች</p>
+  </div>
+  <div class="zm-news-grid" id="zmNewsList" aria-live="polite"><p class="zm-news-empty">ዜናዎች እየተጫኑ ነው...</p></div>
+ </div>
+</section>
 
 <section class="section" id="lessons">
 <h2 class="section-title">የእስላማዊ ትምህርት ዘርፎች</h2>
@@ -839,6 +865,40 @@ if ("serviceWorker" in navigator) {
  playRecitation();
 })();;;
 </script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+ const list=document.getElementById('zmNewsList');
+ if(!list||!window.firebase)return;
+ const config={apiKey:'AIzaSyANF3TFG_Kq9oKvJNR8QfykMu2u5KN9yPo',authDomain:'zulfikar-media.firebaseapp.com',projectId:'zulfikar-media',storageBucket:'zulfikar-media.firebasestorage.app',messagingSenderId:'320163255690',appId:'1:320163255690:web:0c42c38f0a50076aa52473'};
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(config);
+  firebase.firestore().collection('news001').onSnapshot(snapshot=>{
+   list.replaceChildren();
+   if(snapshot.empty){list.innerHTML='<p class="zm-news-empty">እስካሁን የታተመ ዜና የለም።</p>';return;}
+   const docs=snapshot.docs.slice().sort((a,b)=>{
+    const time=d=>{const x=d.data().createdAt||d.data().updatedAt;return x&&typeof x.toMillis==='function'?x.toMillis():0;};
+    return time(b)-time(a);
+   });
+   docs.forEach(doc=>{
+    const data=doc.data(),card=document.createElement('article');card.className='zm-news-card';
+    if(typeof data.imageUrl==='string'&&data.imageUrl.trim()){
+     try{const url=new URL(data.imageUrl);if(url.protocol==='https:'||url.protocol==='http:'){const img=document.createElement('img');img.src=url.href;img.alt=data.title||'ዜና ምስል';img.loading='lazy';img.referrerPolicy='no-referrer';card.appendChild(img);}}catch(e){}
+    }
+    const copy=document.createElement('div');copy.className='zm-news-copy';
+    const title=document.createElement('h3');title.textContent=data.title||'ርዕስ የለውም';copy.appendChild(title);
+    if(data.body){const body=document.createElement('p');body.textContent=data.body;copy.appendChild(body);}
+    const dateValue=data.createdAt||data.updatedAt;
+    if(dateValue&&typeof dateValue.toDate==='function'){const date=document.createElement('time');date.className='zm-news-date';date.dateTime=dateValue.toDate().toISOString();date.textContent=dateValue.toDate().toLocaleDateString('am-ET',{year:'numeric',month:'long',day:'numeric'});copy.appendChild(date);}
+    card.appendChild(copy);list.appendChild(card);
+   });
+  },error=>{console.error('ZULFIKAR MEDIA news:',error);list.innerHTML='<p class="zm-news-empty">ዜናዎችን መጫን አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።</p>';});
+ }catch(error){console.error(error);list.innerHTML='<p class="zm-news-empty">ዜናዎችን መጫን አልተቻለም።</p>';}
+})();
+</script>
+
 <script src="app-enhancements.js?v=1"></script>
 <script src="private-lock.js?v=1"></script>
 </body>
