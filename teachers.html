@@ -211,11 +211,18 @@ function render(){
   const groups=T.map(t=>({teacher:t[0],lessons:t[1].filter(x=>saved.has(String(x[1])))})).filter(g=>g.lessons.length);
   list.innerHTML=groups.length?groups.map(g=>'<details class="teacher"><summary>'+g.teacher+' <span class="count">('+g.lessons.length+' የተቀመጡ ደርሶች)</span></summary><ul>'+g.lessons.map(x=>'<li><strong>'+escapeHtml(x[0])+'</strong>'+lessonMarkup(x)+'</li>').join('')+'</ul></details>').join(''):'<p>ገና ያስቀመጡት ደርስ የለም። ከማንኛውም ደርስ አጠገብ “☆ አስቀምጥ” ይጫኑ።</p>';
  }else if(currentView==='series'){
-  const series=[];
+  const grouped=new Map();
   T.forEach(t=>t[1].forEach(x=>{
-   if(/[0-9]+\s*-\s*[0-9]+|[0-9]+\s*ክፍሎች|ክፍሎች/.test(x[0]))series.push({teacher:t[0],lesson:x});
+   const key=t[0]+'|'+normalizeText(x[0]);
+   if(!grouped.has(key))grouped.set(key,{teacher:t[0],title:x[0],lessons:[]});
+   grouped.get(key).lessons.push(x);
   }));
-  list.innerHTML=series.length?series.map(e=>'<div class="teacher"><strong>'+escapeHtml(e.lesson[0])+'</strong><div class="count">'+escapeHtml(e.teacher)+' • የክፍሎች ብዛት በርዕሱ ላይ ተጠቅሷል</div>'+lessonMarkup(e.lesson)+'</div>').join(''):'<p>በርዕሳቸው ላይ የክፍል ብዛት የተጠቀሰባቸው ደርሶች አልተገኙም።</p>';
+  const series=[...grouped.values()].filter(g=>g.lessons.length>1)
+   .sort((a,b)=>a.teacher.localeCompare(b.teacher,'am')||a.title.localeCompare(b.title,'ar'));
+  list.innerHTML=series.length?series.map(g=>
+   '<details class="teacher"><summary class="teacher-summary"><span class="teacher-info"><span class="teacher-name" dir="auto">'+escapeHtml(g.title)+'</span><span class="teacher-meta">'+escapeHtml(g.teacher)+' • '+g.lessons.length+' የተለያዩ ልጥፎች</span></span><span class="teacher-chevron" aria-hidden="true">⌄</span></summary><ol>'+
+   [...g.lessons].sort((a,b)=>Number(a[1])-Number(b[1])).map((x,i)=>'<li><strong>ልጥፍ '+(i+1)+'</strong>'+lessonMarkup(x)+'</li>').join('')+'</ol></details>'
+  ).join(''):'<p>በአንድ መምህር ሥር ከአንድ በላይ ልጥፍ ያላቸው የደርስ ተከታታዮች አልተገኙም።</p>';
  }else{
   const categories=[
    {name:'ሙስጠለሑል ሐዲስ',keys:['مصطلح الحديث','البيقونية','البيوقونية','نخبة الفكر','نزهة النظر','تدريب الراوي','الموقظة','اختصار علوم الحديث','ألفية العراقي','ألفية السيوطي','علوم الحديث','الجرح والتعديل','علل الحديث','منظومة البيقوني','شرح منظومة السيوطي','ሙስጠለሕ','ሙስጠለሑል ሐዲስ']},
