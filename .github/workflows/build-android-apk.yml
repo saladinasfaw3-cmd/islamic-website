@@ -1,4 +1,4 @@
-name: Build and Publish ZULFIKAR MEDIA APK
+name: Build and Publish ZULFIKAR MEDIA Signed APK
 
 on:
   push:
@@ -26,17 +26,43 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build installable APK
-        working-directory: android
-        run: gradle assembleDebug --no-daemon
+      - name: Restore existing signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/signing.keystore
+          test -s android/app/signing.keystore
+          chmod 600 android/app/signing.keystore
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk ZULFIKAR-MEDIA.apk
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: app/signing.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          gradle assembleRelease --no-daemon
+
+      - name: Verify APK signature
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Prepare APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk ZULFIKAR-MEDIA.apk
+          rm -f android/app/signing.keystore
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ZULFIKAR-MEDIA-Android-APK
+          name: ZULFIKAR-MEDIA-Signed-Android-APK
           path: ZULFIKAR-MEDIA.apk
           retention-days: 30
 
