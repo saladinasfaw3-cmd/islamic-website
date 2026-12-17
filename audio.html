@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="የZULFIKAR MEDIA የእስላማዊ ደርሶችና የድምፅ ትምህርቶች ማዳመጫ።">
+<meta name="theme-color" content="#0c2922"><title>የድምፅ ትምህርቶች | ZULFIKAR MEDIA</title>
+<link rel="icon" href="zulfikar-logo-128.jpg" type="image/jpeg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#243a32;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0c2922;color:#f1dfae;padding:18px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#f1dfae;text-decoration:none;font-weight:bold}
+main{width:min(94%,900px);margin:30px auto 60px}.intro,.audio-card{background:#fff;border:1px solid #e2e7df;border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 7px 22px #102e2710}
+h1,h2{color:#174638;margin:0 0 10px}.muted{color:#68766e;font-size:14px}.audio-card h2{font-size:18px}.audio-card p{margin:5px 0 12px;color:#68766e;font-size:14px}
+audio{width:100%;margin-top:8px}#audioList{margin-top:20px}.status{padding:12px;color:#174638}
+</style></head><body>
+<header><a href="./">ZULFIKAR MEDIA</a><a href="./">← መነሻ ገጽ</a></header>
+<main><section class="intro"><h1>🎧 የድምፅ ትምህርቶች</h1><p class="muted">የእስላማዊ ደርሶችን እዚህ በቀጥታ ያዳምጡ።</p></section>
+<div id="audioList" class="status">አውዲዮዎች እየተጫኑ ነው...</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+(()=>{"use strict";
+const config={apiKey:"AIzaSyANF3TFG_Kq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",storageBucket:"zulfikar-media.firebasestorage.app",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
+if(!firebase.apps.length)firebase.initializeApp(config);
+const root=document.getElementById("audioList");
+const make=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text||"";if(cls)n.className=cls;return n;};
+firebase.storage().ref("audio").listAll().then(async result=>{
+ root.replaceChildren();
+ if(!result.items.length){root.textContent="ገና አውዲዮ አልተጫነም።";return;}
+ const records=await Promise.all(result.items.map(async item=>({item,meta:await item.getMetadata(),url:await item.getDownloadURL()})));
+ records.sort((a,b)=>(Number(b.item.name.split("_")[0])||0)-(Number(a.item.name.split("_")[0])||0));
+ records.forEach(({meta,url})=>{
+  const card=document.createElement("article");card.className="audio-card";
+  card.appendChild(make("h2",meta.customMetadata?.title||meta.name));
+  const detail=[meta.customMetadata?.teacher,meta.customMetadata?.category].filter(Boolean).join(" • ");
+  if(detail)card.appendChild(make("p",detail));
+  const player=document.createElement("audio");player.controls=true;player.preload="none";player.src=url;player.setAttribute("aria-label",meta.customMetadata?.title||"Audio lesson");card.appendChild(player);
+  const download=document.createElement("a");download.href=url;download.textContent="አውዲዮውን አውርድ";download.style.color="#174638";download.style.fontWeight="bold";download.style.display="inline-block";download.style.marginTop="8px";download.setAttribute("download","");card.appendChild(download);
+  root.appendChild(card);
+ });
+}).catch(err=>{root.textContent="አውዲዮዎችን ማምጣት አልተቻለም። "+(err.code==="storage/unauthorized"?"የStorage የመዳረሻ ህግ ማዘጋጀት ያስፈልጋል። ": "")+(err.message||"");});
+})();
+</script></body></html>
