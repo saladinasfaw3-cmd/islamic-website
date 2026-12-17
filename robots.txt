@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saladinasfaw3-cmd.github.io/islamic-website/sitemap.xml
+Sitemap: https://zulfikarmedia.github.io/sitemap.xml
