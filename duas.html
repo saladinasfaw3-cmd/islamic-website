@@ -24,6 +24,16 @@ let data=[
 {id:"o5",cat:"other",title:"ከመስጂድ ሲወጡ",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",am:"አላሁምመ ኢኒ አስአሉከ ሚን ፈድሊክ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 713"}
 ];
 
+const amharicReadings={
+"75-morning":"አዑዙ ቢላሂ ሚነ-ሸይጣኒ-ረጂም። አላሁ ላ ኢላሀ ኢላ ሁወል ሐዩል ቀዩም፤ ላ ተእኹዙሁ ሲነቱን ወላ ነውም፤ ለሁ ማ ፊ-ሰማዋቲ ወማ ፊል አርድ፤ መን ዘለዚ የሽፈዑ ዒንደሁ ኢላ ቢኢዝኒህ፤ የዕለሙ ማ በይነ አይዲሂም ወማ ኸልፈሁም፤ ወላ ዩሒጡነ ቢሸይኢን ሚን ዒልሚሂ ኢላ ቢማ ሻእ፤ ወሲዐ ኩርሲዩሁ-ሰማዋቲ ወልአርድ፤ ወላ የኡዱሁ ሒፍዙሁማ ወሁወል ዐሊዩል ዐዚም።",
+"76-morning":"ሱረቱል ኢኽላስ፦ ቢስሚላሂ-ረሕማኒ-ረሒም። ቁል ሁወላሁ አሐድ፤ አላሁ-ሰመድ፤ ለም የሊድ ወለም ዩለድ፤ ወለም የኩን ለሁ ኩፉወን አሐድ።\nሱረቱል ፈለቅ፦ ቢስሚላሂ-ረሕማኒ-ረሒም። ቁል አዑዙ ቢረቢል ፈለቅ፤ ሚን ሸሪ ማ ኸለቅ፤ ወሚን ሸሪ ጋሲቂን ኢዛ ወቀብ፤ ወሚን ሸሪ-ነፋሳቲ ፊል ዑቀድ፤ ወሚን ሸሪ ሓሲዲን ኢዛ ሐሰድ።\nሱረቱ-ናስ፦ ቢስሚላሂ-ረሕማኒ-ረሒም። ቁል አዑዙ ቢረቢ-ናስ፤ መሊኪ-ናስ፤ ኢላሂ-ናስ፤ ሚን ሸሪል ወስዋሲል ኸናስ፤ አለዚ ዩወስዊሱ ፊ ሱዱሪ-ናስ፤ ሚነል ጂነቲ ወ-ናስ።",
+"77-morning":"አስበሕና ወአስበሐል ሙልኩ ሊላህ፣ ወልሐምዱ ሊላህ፣ ላ ኢላሀ ኢላላሁ ወሕደሁ ላ ሸሪከ ለሁ፣ ለሁል ሙልኩ ወለሁል ሐምዱ ወሁወ ዐላ ኩሊ ሸይኢን ቀዲር፣ ረቢ አስአሉከ ኸይረ ማ ፊ ሃዘል የውም ወኸይረ ማ በዕደሁ፣ ወአዑዙ ቢከ ሚን ሸሪ ማ ፊ ሃዘል የውም ወሸሪ ማ በዕደሁ፣ ረቢ አዑዙ ቢከ ሚነል ከሰሊ ወሱኢል ኪበር፣ ረቢ አዑዙ ቢከ ሚን ዐዛቢን ፊ-ናር ወዐዛቢን ፊል ቀብር።",
+"77-evening":"አምሰይና ወአምሰል ሙልኩ ሊላህ፣ ወልሐምዱ ሊላህ፣ ላ ኢላሀ ኢላላሁ ወሕደሁ ላ ሸሪከ ለሁ፣ ለሁል ሙልኩ ወለሁል ሐምዱ ወሁወ ዐላ ኩሊ ሸይኢን ቀዲር፣ ረቢ አስአሉከ ኸይረ ማ ፊ ሃዚሂ-ለይለቲ ወኸይረ ማ በዕደሃ፣ ወአዑዙ ቢከ ሚን ሸሪ ማ ፊ ሃዚሂ-ለይለቲ ወሸሪ ማ በዕደሃ፣ ረቢ አዑዙ ቢከ ሚነል ከሰሊ ወሱኢል ኪበር፣ ረቢ አዑዙ ቢከ ሚን ዐዛቢን ፊ-ናር ወዐዛቢን ፊል ቀብር።",
+"78-morning":"አላሁመ ቢከ አስበሕና፣ ወቢከ አምሰይና፣ ወቢከ ነሕያ፣ ወቢከ ነሙቱ፣ ወኢለይከ-ኑሹር።",
+"78-evening":"አላሁመ ቢከ አምሰይና፣ ወቢከ አስበሕና፣ ወቢከ ነሕያ፣ ወቢከ ነሙቱ፣ ወኢለይከል መሲር።",
+"79-morning":"አላሁመ ኢኒ አስበሕቱ ኡሽሂዱከ፣ ወኡሽሂዱ ሐመለተ ዐርሺከ፣ ወመላኢከቲከ፣ ወጀሚዐ ኸልቂከ፣ አነከ አንተላሁ ላ ኢላሀ ኢላ አንተ ወሕደከ ላ ሸሪከ ለከ፣ ወአነ ሙሐመደን ዐብዱከ ወረሱሉከ።",
+"79-evening":"አላሁመ ኢኒ አምሰይቱ ኡሽሂዱከ፣ ወኡሽሂዱ ሐመለተ ዐርሺከ፣ ወመላኢከቲከ፣ ወጀሚዐ ኸልቂከ፣ አነከ አንተላሁ ላ ኢላሀ ኢላ አንተ ወሕደከ ላ ሸሪከ ለከ፣ ወአነ ሙሐመደን ዐብዱከ ወረሱሉከ።"
+};
 async function loadCompleteAdhkar(){
  try{
   const response=await fetch("https://opendua.org/v0.0.5/collections/morning-and-evening.json");
@@ -43,10 +53,10 @@ async function loadCompleteAdhkar(){
     if(!recitations.length)continue;
     const recording=(variation.steps||[]).flatMap(x=>x.recordings||[])[0] || (variation.recordings||[])[0];
     const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");
-    const am="";
+    const am=amharicReadings[entry.sourceReference+"-"+cat]||"";
     const count=recitations.map(x=>x.times>1?x.times+" ጊዜ":"").filter(Boolean).join(" + ")||"1 ጊዜ";
     const existing=data.find(x=>(cat==="morning"&&x.id==="m"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":""))||(cat==="evening"&&x.id==="e"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":"")));
-    const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
+    const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:am||existing?.am||"",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
    }
   }
   if(expanded.length>=24)data=[...expanded,...data.filter(x=>x.cat!=="morning"&&x.cat!=="evening")];
