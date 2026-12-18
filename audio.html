@@ -1,5 +1,94 @@
-<!DOCTYPE html><html lang="am"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="የZULFIKAR MEDIA ድምፆች፣ ፎቶዎችና ቪዲዮዎች።"><meta name="theme-color" content="#0c2922"><title>ሚዲያ ቤተ-መዛግብት | ZULFIKAR MEDIA</title><link rel="icon" href="zulfikar-logo-128.jpg" type="image/jpeg">
-<style>*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#243a32;font-family:Arial,sans-serif;line-height:1.7}header{background:#0c2922;color:#f1dfae;padding:18px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#f1dfae;text-decoration:none;font-weight:bold}main{width:min(94%,900px);margin:30px auto 60px}.intro,.media-card{background:#fff;border:1px solid #e2e7df;border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 7px 22px #102e2710}h1,h2{color:#174638;margin:0 0 10px}.muted{color:#68766e;font-size:14px}audio,video{width:100%;margin-top:10px;border-radius:10px}.media-card img{width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:10px;margin-top:10px}.media-card h2{font-size:18px}.media-card p{margin:5px 0;color:#68766e;font-size:14px}.download{display:inline-block;margin-top:10px;color:#174638;font-weight:bold}</style></head><body><header><a href="./">ZULFIKAR MEDIA</a><a href="./">← መነሻ ገጽ</a></header><main><section class="intro"><h1>📁 የሚዲያ ቤተ-መዛግብት</h1><p class="muted">ድምፆችን ያዳምጡ፤ ፎቶዎችንና ቪዲዮዎችን ይመልከቱ።</p></section><div id="mediaList" class="muted">ሚዲያዎች እየተጫኑ ነው...</div></main>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
-(()=>{"use strict";const config={apiKey:"AIzaSyANF3TFG_Kq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};if(!firebase.apps.length)firebase.initializeApp(config);const root=document.getElementById("mediaList");const make=(tag,value)=>{const n=document.createElement(tag);n.textContent=value||"";return n;};firebase.firestore().collection("media001").get().then(s=>{root.replaceChildren();if(s.empty){root.textContent="ገና ሚዲያ አልተመዘገበም።";return;}const docs=s.docs.map(x=>x.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));docs.forEach(d=>{if(!d.url||!d.title)return;const c=document.createElement("article");c.className="media-card";c.appendChild(make("h2",(d.type==="audio"?"🎧 ":d.type==="video"?"🎬 ":"🖼️ ")+d.title));const details=[d.teacher,d.category].filter(Boolean).join(" • ");if(details)c.appendChild(make("p",details));let m;if(d.type==="audio"){m=document.createElement("audio");m.controls=true;m.preload="none";m.src=d.url;}else if(d.type==="video"){m=document.createElement("video");m.controls=true;m.preload="metadata";m.playsInline=true;m.src=d.url;}else{m=document.createElement("img");m.loading="lazy";m.src=d.url;m.alt=d.title;}c.appendChild(m);const a=document.createElement("a");a.className="download";a.href=d.url;a.target="_blank";a.rel="noopener";a.textContent="ፋይሉን ክፈት / አውርድ";c.appendChild(a);root.appendChild(c);});}).catch(e=>{root.textContent="ሚዲያዎችን ማምጣት አልተቻለም። "+e.message;});})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="የZULFIKAR MEDIA ድምፆች፣ ፎቶዎችና ቪዲዮዎች።">
+<meta name="theme-color" content="#0c2922">
+<title>ሚዲያ ቤተ-መዛግብት | ZULFIKAR MEDIA</title>
+<link rel="icon" href="zulfikar-logo-128.jpg" type="image/jpeg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:#243a32;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0c2922;color:#f1dfae;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#f1dfae;text-decoration:none;font-weight:bold}
+main{width:min(94%,980px);margin:26px auto 60px}
+.hero{background:linear-gradient(135deg,#0c2922,#174638);color:#fff;border-radius:20px;padding:26px 22px;margin-bottom:20px;box-shadow:0 10px 28px #102e2718}
+.hero h1{color:#f1dfae;font-size:clamp(23px,5vw,32px);margin:0 0 6px}
+.hero p{margin:0;color:#e1e9e3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#fff;border:1px solid #e1e8e0;border-radius:14px;padding:12px;text-align:center}
+.stat strong{display:block;color:#174638;font-size:22px}
+.stat span{font-size:13px;color:#68766e}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 20px}
+.filter{border:1px solid #d8e1d8;background:#fff;color:#244238;border-radius:12px;padding:11px 5px;font-size:14px;font-weight:bold;cursor:pointer}
+.filter.active{background:#174638;color:#fff;border-color:#174638}
+.filter:focus-visible{outline:3px solid #d6b86a;outline-offset:2px}
+#mediaList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px}
+.media-card{background:#fff;border:1px solid #e2e7df;border-radius:16px;padding:16px;box-shadow:0 6px 20px #102e270c;min-width:0}
+.media-card h2{font-size:18px;color:#174638;margin:0 0 6px;overflow-wrap:anywhere}
+.media-card p{margin:4px 0;color:#68766e;font-size:13px}
+audio,video{display:block;width:100%;margin-top:12px;border-radius:10px}
+.media-card img{display:block;width:100%;height:220px;object-fit:contain;background:#f2f4f0;border-radius:10px;margin-top:12px}
+.download{display:inline-block;margin-top:12px;color:#174638;font-weight:bold;text-decoration:none}
+.download:hover{text-decoration:underline}
+.empty,.loading{grid-column:1/-1;background:#fff;border:1px dashed #cbd8cd;border-radius:14px;padding:24px;text-align:center;color:#68766e}
+@media(max-width:480px){main{margin-top:17px}.hero{padding:21px 17px}.stats{gap:7px}.stat{padding:9px 4px}.stat strong{font-size:19px}.filter{font-size:12px;padding:10px 2px}}
+</style>
+</head>
+<body>
+<header><a href="./">ZULFIKAR MEDIA</a><a href="./">← መነሻ ገጽ</a></header>
+<main>
+<section class="hero"><h1>📁 የሚዲያ ቤተ-መዛግብት</h1><p>የትምህርት ድምፆችን ያዳምጡ፤ ፎቶዎችንና ቪዲዮዎችን ይመልከቱ።</p></section>
+<section class="stats" aria-label="የሚዲያ ብዛት">
+<div class="stat"><strong id="audioCount">0</strong><span>ድምፆች</span></div>
+<div class="stat"><strong id="imageCount">0</strong><span>ፎቶዎች</span></div>
+<div class="stat"><strong id="videoCount">0</strong><span>ቪዲዮዎች</span></div>
+</section>
+<nav class="filters" aria-label="የሚዲያ ምድቦች">
+<button class="filter active" type="button" data-filter="all" aria-pressed="true">ሁሉም</button>
+<button class="filter" type="button" data-filter="audio" aria-pressed="false">🎧 ድምፅ</button>
+<button class="filter" type="button" data-filter="image" aria-pressed="false">🖼️ ፎቶ</button>
+<button class="filter" type="button" data-filter="video" aria-pressed="false">🎬 ቪዲዮ</button>
+</nav>
+<div id="mediaList" class="loading" role="status">ሚዲያዎች እየተጫኑ ነው...</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(()=>{"use strict";
+const config={apiKey:"AIzaSyANF3TF_G_Kq9KvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
+if(!firebase.apps.length)firebase.initializeApp(config);
+const root=document.getElementById("mediaList"),buttons=[...document.querySelectorAll("[data-filter]")];
+let cards=[],activeFilter="all";
+const make=(tag,value)=>{const n=document.createElement(tag);n.textContent=value||"";return n;};
+function render(){
+ root.replaceChildren();
+ const visible=cards.filter(x=>activeFilter==="all"||x.type===activeFilter);
+ buttons.forEach(b=>{const on=b.dataset.filter===activeFilter;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+ if(!visible.length){const e=make("div",activeFilter==="all"?"ገና ሚዲያ አልተመዘገበም።":"በዚህ ምድብ ውስጥ ገና ሚዲያ አልተጨመረም።");e.className="empty";root.appendChild(e);return;}
+ visible.forEach(d=>{
+  const c=document.createElement("article");c.className="media-card";
+  c.appendChild(make("h2",(d.type==="audio"?"🎧 ":d.type==="video"?"🎬 ":"🖼️ ")+d.title));
+  const details=[d.teacher,d.category].filter(Boolean).join(" • ");if(details)c.appendChild(make("p",details));
+  let m;
+  if(d.type==="audio"){m=document.createElement("audio");m.controls=true;m.preload="none";m.src=d.url;}
+  else if(d.type==="video"){m=document.createElement("video");m.controls=true;m.preload="metadata";m.playsInline=true;m.src=d.url;}
+  else{m=document.createElement("img");m.loading="lazy";m.src=d.url;m.alt=d.title;}
+  c.appendChild(m);
+  const a=document.createElement("a");a.className="download";a.href=d.url;a.target="_blank";a.rel="noopener";a.textContent="ፋይሉን ክፈት / አውርድ";c.appendChild(a);
+  root.appendChild(c);
+ });
+}
+buttons.forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;render();}));
+firebase.firestore().collection("media001").get().then(s=>{
+ cards=s.docs.map(x=>x.data()).filter(d=>d.url&&d.title&&["audio","image","video"].includes(d.type)).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+ document.getElementById("audioCount").textContent=cards.filter(x=>x.type==="audio").length;
+ document.getElementById("imageCount").textContent=cards.filter(x=>x.type==="image").length;
+ document.getElementById("videoCount").textContent=cards.filter(x=>x.type==="video").length;
+ render();
+}).catch(e=>{root.className="empty";root.textContent="ሚዲያዎችን ማምጣት አልተቻለም። "+e.message;});
+})();
+</script>
+</body>
+</html>
