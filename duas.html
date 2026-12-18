@@ -45,7 +45,7 @@ async function loadCompleteAdhkar(){
     const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");
     const count=recitations.map(x=>x.times>1?x.times+" ጊዜ":"").filter(Boolean).join(" + ")||"1 ጊዜ";
     const existing=data.find(x=>(cat==="morning"&&x.id==="m"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":""))||(cat==="evening"&&x.id==="e"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":"")));
-    expanded.push({id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"የአማርኛ አነባበብ በማዘጋጀት ላይ ነው።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""});
+    const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"የአማርኛ አነባበብ በማዘጋጀት ላይ ነው።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
    }
   }
   if(expanded.length>=24)data=expanded;
