@@ -24,6 +24,26 @@ let data=[
 {id:"o5",cat:"other",title:"ከመስጂድ ሲወጡ",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",am:"አላሁምመ ኢኒ አስአሉከ ሚን ፈድሊክ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 713"}
 ];
 
+function toAmharicLatin(text){
+ const series={
+ b:["ብ","ቡ","ቢ","ባ","ቤ","ብ","ቦ"],t:["ት","ቱ","ቲ","ታ","ቴ","ት","ቶ"],ṯ:["ሥ","ሡ","ሢ","ሣ","ሤ","ሥ","ሦ"],j:["ጅ","ጁ","ጂ","ጃ","ጄ","ጅ","ጆ"],ḥ:["ሕ","ሑ","ሒ","ሓ","ሔ","ሕ","ሖ"],ḵ:["ኽ","ኹ","ኺ","ኻ","ኼ","ኽ","ኾ"],d:["ድ","ዱ","ዲ","ዳ","ዴ","ድ","ዶ"],ḏ:["ዝ","ዙ","ዚ","ዛ","ዜ","ዝ","ዞ"],r:["ር","ሩ","ሪ","ራ","ሬ","ር","ሮ"],z:["ዝ","ዙ","ዚ","ዛ","ዜ","ዝ","ዞ"],s:["ስ","ሱ","ሲ","ሳ","ሴ","ስ","ሶ"],š:["ሽ","ሹ","ሺ","ሻ","ሼ","ሽ","ሾ"],ṣ:["ጽ","ጹ","ጺ","ጻ","ጼ","ጽ","ጾ"],ḍ:["ድ","ዱ","ዲ","ዳ","ዴ","ድ","ዶ"],ṭ:["ጥ","ጡ","ጢ","ጣ","ጤ","ጥ","ጦ"],ẓ:["ዝ","ዙ","ዚ","ዛ","ዜ","ዝ","ዞ"],ġ:["ግ","ጉ","ጊ","ጋ","ጌ","ግ","ጎ"],f:["ፍ","ፉ","ፊ","ፋ","ፌ","ፍ","ፎ"],q:["ቅ","ቁ","ቂ","ቃ","ቄ","ቅ","ቆ"],k:["ክ","ኩ","ኪ","ካ","ኬ","ክ","ኮ"],l:["ል","ሉ","ሊ","ላ","ሌ","ል","ሎ"],m:["ም","ሙ","ሚ","ማ","ሜ","ም","ሞ"],n:["ን","ኑ","ኒ","ና","ኔ","ን","ኖ"],h:["ህ","ሁ","ሂ","ሃ","ሄ","ህ","ሆ"],w:["ው","ዉ","ዊ","ዋ","ዌ","ው","ዎ"],y:["ይ","ዩ","ዪ","ያ","ዬ","ይ","ዮ"],ʿ:["ዕ","ዑ","ዒ","ዓ","ዔ","ዕ","ዖ"],ʾ:["እ","ኡ","ኢ","አ","ኤ","እ","ኦ"],a:["አ"],i:["ኢ"],u:["ኡ"]
+ };
+ let s=String(text||"").toLowerCase().replace(/ā/g,"a").replace(/ī/g,"i").replace(/ū/g,"u").replace(/ʿ/g,"ʿ").replace(/ʾ/g,"ʾ").replace(/sh/g,"š").replace(/kh/g,"ḵ").replace(/gh/g,"ġ").replace(/th/g,"ṯ").replace(/dh/g,"ḏ");
+ const vowels={a:3,i:2,u:1,e:4,o:6};
+ let out="";
+ for(let p=0;p<s.length;){
+  const ch=s[p];
+  if(/[\s,.;:!?()[\]{}]/.test(ch)){out+=ch;p++;continue;}
+  if(series[ch]){
+   let v=s[p+1],idx=vowels[v];
+   if(idx!==undefined){out+=series[ch][idx];p+=2;}
+   else{out+=series[ch][5];p++;}
+  }else if(vowels[ch]!==undefined){out+=({a:"አ",i:"ኢ",u:"ኡ",e:"ኤ",o:"ኦ"})[ch];p++;}
+  else if(ch==="-"||ch==="’"||ch==="'"){out+="";p++;}
+  else{p++;}
+ }
+ return out;
+}
 async function loadCompleteAdhkar(){
  try{
   const response=await fetch("https://opendua.org/v0.0.5/collections/morning-and-evening.json");
@@ -37,15 +57,15 @@ async function loadCompleteAdhkar(){
      if(step.type!=="recitation")continue;
      for(const item of step.items||[]){
       const dua=item.dua||{};
-      recitations.push({ar:dua.arabic||"",times:item.times||1});
+      recitations.push({ar:dua.arabic||"",latin:dua.transliteration||"",times:item.times||1});
      }
     }
     if(!recitations.length)continue;
     const recording=(variation.steps||[]).flatMap(x=>x.recordings||[])[0] || (variation.recordings||[])[0];
-    const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");
+    const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");\n    const am=recitations.map(x=>toAmharicLatin(x.latin)).filter(Boolean).join(" ؛ ");
     const count=recitations.map(x=>x.times>1?x.times+" ጊዜ":"").filter(Boolean).join(" + ")||"1 ጊዜ";
     const existing=data.find(x=>(cat==="morning"&&x.id==="m"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":""))||(cat==="evening"&&x.id==="e"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":"")));
-    const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"የአማርኛ አነባበብ በማዘጋጀት ላይ ነው።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
+    const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||am||"የአነባበብ ጽሑፍ አልተገኘም።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
    }
   }
   if(expanded.length>=24)data=expanded;
