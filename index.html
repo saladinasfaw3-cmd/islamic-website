@@ -1272,81 +1272,41 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
  const splash=document.getElementById('zmSplash');
+ if(!splash)return;
  const audio=document.getElementById('zmOpeningQuran');
  const listen=document.getElementById('zmSplashListen');
  const skip=document.getElementById('zmSplashSkip');
- if(!audio||!splash)return;
  let closed=false;
  function closeSplash(){
   if(closed)return;
   closed=true;
   splash.classList.add('zm-splash-hide');
-  setTimeout(()=>{splash.remove();},700);
+  window.setTimeout(()=>splash.remove(),700);
  }
- // After the complete Qur'an recitation, use a clearly male voice only.
- // Browser voice lists do not expose reliable gender metadata, so accept only
- // well-known masculine voice names; never fall back to an arbitrary voice.
- function announceBrand(){
-  const synth=window.speechSynthesis;
-  if(!synth||!('SpeechSynthesisUtterance' in window)){
+ function playRecitation(){
+  if(!audio){closeSplash();return;}
+  const result=audio.play();
+  if(result&&typeof result.catch==='function'){
+   result.catch(()=>{if(listen)listen.textContent='ድምፁን ለማዳመጥ እዚህ ይጫኑ';});
+  }
+ }
+ if(audio){
+  audio.addEventListener('ended',closeSplash,{once:true});
+  audio.addEventListener('error',()=>{
+   if(listen)listen.textContent='ድምፁ አልተጫነም';
    closeSplash();
-   return;
-  }
-  const maleName=/\b(?:male|david|mark|guy|daniel|james|fred|tom|aaron|ryan|matthew|arthur|george|oliver|thomas|jorge|mehdi|hamed|majed|omar|khalid|naif|tarik|zayd)\b/i;
-  function chooseMaleVoice(){
-   const voices=synth.getVoices();
-   return voices.find(v=>/^en(-|_)/i.test(v.lang)&&maleName.test(v.name))||null;
-  }
-  let preferred=chooseMaleVoice();
-  if(!preferred){
-   // Some Android/Chrome devices populate voices asynchronously.
-   let settled=false;
-   const finishWithoutFemaleVoice=()=>{
-    if(settled)return;
-    settled=true;
-    synth.removeEventListener('voiceschanged',retryVoice);
-    closeSplash();
-   };
-   const retryVoice=()=>{
-    if(settled)return;
-    const loaded=chooseMaleVoice();
-    if(!loaded)return;
-    settled=true;
-    synth.removeEventListener('voiceschanged',retryVoice);
-    speakWithMaleVoice(loaded);
-   };
-   synth.addEventListener('voiceschanged',retryVoice);
-   window.setTimeout(finishWithoutFemaleVoice,3500);
-   return;
-  }
-  speakWithMaleVoice(preferred);
- }
- function speakWithMaleVoice(voice){
-  const announcement=new SpeechSynthesisUtterance('ZULFIKAR MEDIA. Islamic knowledge for everyone.');
-  announcement.voice=voice;
-  announcement.lang=voice.lang||'en-US';
-  announcement.rate=0.82;
-  announcement.pitch=0.78;
-  announcement.volume=1;
-  announcement.onstart=()=>{if(listen)listen.textContent='♪ ZULFIKAR MEDIA';};
-  announcement.onend=closeSplash;
-  announcement.onerror=closeSplash;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(announcement);
- }
- audio.addEventListener('ended',announceBrand,{once:true});
- audio.addEventListener('error',()=>{
-  if(listen)listen.textContent='ድምፁ አልተጫነም';
-  closeSplash();
- });
+  },{once:true});
  }
  if(listen)listen.addEventListener('click',playRecitation);
- if(skip)skip.addEventListener('click',()=>{audio.pause();if(window.speechSynthesis)window.speechSynthesis.cancel();closeSplash();});
- // Never let the intro prevent access to the homepage if media stalls or autoplay is blocked.
- window.setTimeout(closeSplash,12000);
- playRecitation();
-})();;;
-</script>
+ if(skip)skip.addEventListener('click',()=>{
+  if(audio)audio.pause();
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  closeSplash();
+ });
+ // Always release the intro, even when audio is missing or autoplay is blocked.
+ window.setTimeout(closeSplash,4500);
+ if(audio)playRecitation();
+})();</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
