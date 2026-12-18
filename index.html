@@ -333,6 +333,7 @@ html.zm-splash-seen #zmSplash{display:none}
 .qari-card-credit{display:block;margin-top:4px;color:#b9cec2;font-size:9px;text-decoration:underline}
 .qari-fields .qari-field:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .qari-panel{position:relative}
+.qari-gallery>.qari-panel{grid-column:1/-1;width:100%;max-width:none;margin:4px 0 10px;align-self:start}
 @media(max-width:760px){.qari-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.qari-card{padding:9px;gap:9px}.qari-card-photo{width:62px;height:62px;flex-basis:62px}.qari-card-name{font-size:12px}.qari-card-ar{font-size:11px}}
 @media(max-width:390px){.qari-gallery{grid-template-columns:1fr}.qari-card-photo{width:68px;height:68px;flex-basis:68px}}
 @media(max-width:560px){.qari-section{padding:42px 5%}.qari-panel{padding:17px 14px}.qari-fields{grid-template-columns:1fr}.qari-actions button,.qari-actions a{flex:1;text-align:center}}
@@ -737,10 +738,10 @@ html.zm-splash-seen #zmSplash{display:none}
    if(photo&&photo.page){const source=document.createElement('a');source.className='qari-card-credit';source.href=photo.page;source.target='_blank';source.rel='noopener noreferrer';source.textContent='የፎቶ ምንጭ';source.addEventListener('click',event=>event.stopPropagation());copy.appendChild(source);}
    button.appendChild(copy);
    const badge=document.createElement('span');badge.className='qari-card-rank';badge.textContent=String(index+1).padStart(2,'0');button.appendChild(badge);
-   button.addEventListener('click',()=>{reciter.value=item.options[0].value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));});
+   button.addEventListener('click',()=>{if(panel)gallery.insertBefore(panel,button.nextSibling);reciter.value=item.options[0].value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));});
    gallery.appendChild(button);
   });
-  const first=gallery.querySelector('.qari-card');if(first)first.setAttribute('aria-pressed','true');
+  const first=gallery.querySelector('.qari-card');if(first){first.setAttribute('aria-pressed','true');if(panel)gallery.insertBefore(panel,first.nextSibling);}
  }
  let s=1,a=1,playing=false;
  const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3';
