@@ -332,7 +332,7 @@ html.zm-splash-seen #zmSplash{display:none}
 .qari-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1040px;margin:0 auto 22px}
 .qari-gallery:not(.expanded) .qari-card:nth-of-type(n+10){display:none}
 .qari-gallery-more-wrap{display:flex;justify-content:center;margin:-6px auto 22px}
-.qari-gallery-more{border:1px solid rgba(230,200,121,.65);border-radius:30px;padding:11px 24px;background:rgba(230,200,121,.12);color:#f6e8c2;font:inherit;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s}
+.qari-gallery-more{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:2px solid #f0cf75;border-radius:16px;padding:13px 28px;background:linear-gradient(135deg,#f4d77f,#dfb94f);color:#17382f;font:inherit;font-size:15px;font-weight:900;letter-spacing:.1px;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.16),0 0 0 4px rgba(240,207,117,.16),0 8px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s,background .2s;animation:qariSeeAllPulse 2.4s ease-in-out infinite}.qari-gallery-more::after{content:'↓';font-size:20px;line-height:1;font-weight:900}.qari-gallery-more[aria-expanded='true']::after{content:'↑'}.qari-gallery-more:focus-visible{outline:3px solid #fff;outline-offset:4px}@keyframes qariSeeAllPulse{0%,100%{box-shadow:0 7px 0 rgba(0,0,0,.16),0 0 0 4px rgba(240,207,117,.16),0 8px 24px rgba(0,0,0,.22)}50%{box-shadow:0 7px 0 rgba(0,0,0,.16),0 0 0 8px rgba(240,207,117,.24),0 10px 30px rgba(0,0,0,.25)}}@media(prefers-reduced-motion:reduce){.qari-gallery-more{animation:none;transition:none}}
 .qari-gallery-more:hover{background:rgba(230,200,121,.22);border-color:#e6c879}
 .qari-gallery-more:focus-visible{outline:3px solid #e6c879;outline-offset:3px}
 .qari-card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid rgba(230,200,121,.26);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055));color:#fff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;box-shadow:0 7px 18px rgba(0,0,0,.12)}
@@ -780,7 +780,7 @@ footer{border-top:1px solid #d9bd7c33}
   <div class="qari-head"><span class="qari-kicker">تِلَاوَاتٌ خَاشِعَةٌ · የቁርአን ንባቦች</span><h2 class="qari-title" id="qari-title">የቁርአን ቃሪኦች ድምፅ</h2><p class="qari-subtitle">የሚወዱትን ቃሪ እና ሱራ ይምረጡ፤ ቁርአንን በቀጥታ በድረገፃችን ያዳምጡ።</p></div>
   <div class="qari-gallery-head"><strong>🌙 ቃሪኦችን ይምረጡ</strong><span>በታዋቂነት ቅደም ተከተል</span></div>
   <div class="qari-gallery" id="qariGallery" aria-label="የቁርአን ቃሪኦች"></div>
-  <div class="qari-gallery-more-wrap"><button type="button" class="qari-gallery-more" id="qariGalleryMore" aria-expanded="false">ሁሉንም ይመልከቱ · See all</button></div>
+  <div class="qari-gallery-more-wrap"><button type="button" class="qari-gallery-more" id="qariGalleryMore" aria-expanded="false">ሁሉንም ቃሪኦች ይመልከቱ · See all reciters</button></div>
   <div class="qari-panel">
    <div class="qari-fields">
     <div class="qari-field"><label for="qariSelect">ቃሪ ይምረጡ</label><select id="qariSelect"><option value="Alafasy_128kbps">ሚሽዓሪ ራሺድ አልዓፋሲ · مشاري العفاسي</option><option value="Abdul_Basit_Murattal_192kbps">ዓብዱልባሲጥ ዓብዱሳመድ · عبد الباسط</option><option value="Abdurrahmaan_As-Sudais_192kbps">ዓብዱረህማን አስሱደይስ · السديس</option><option value="MaherAlMuaiqly128kbps">ማሂር አልሙዐይቂሊ · المعيقلي</option><option value="Husary_128kbps">ማሕሙድ አልሑሰሪ · الحصري</option></select></div>
@@ -863,7 +863,7 @@ footer{border-top:1px solid #d9bd7c33}
  const gallery=document.getElementById('qariGallery');
  const panel=document.querySelector('.qari-panel');
  const galleryMore=document.getElementById('qariGalleryMore');
- if(gallery&&galleryMore){galleryMore.addEventListener('click',()=>{const expanded=gallery.classList.toggle('expanded');galleryMore.setAttribute('aria-expanded',String(expanded));galleryMore.textContent=expanded?'ያነሱትን ይመልከቱ · Show less':'ሁሉንም ይመልከቱ · See all';if(!expanded)gallery.scrollIntoView({behavior:'smooth',block:'start'});});}
+ if(gallery&&galleryMore){galleryMore.addEventListener('click',()=>{const expanded=gallery.classList.toggle('expanded');galleryMore.setAttribute('aria-expanded',String(expanded));galleryMore.textContent=expanded?'ያነሱትን ይመልከቱ · Show less':'ሁሉንም ቃሪኦች ይመልከቱ · See all reciters';if(!expanded)gallery.scrollIntoView({behavior:'smooth',block:'start'});});}
  const photoSources=[
   {match:/مشاري العفاسي/,file:'Мишари Рашид.jpg',page:'https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg'},
   {match:/عبد الباسط/,file:'Abdel Basit Abdel Samad 1955.png',page:'https://commons.wikimedia.org/wiki/File:Abdel_Basit_Abdel_Samad_1955.png'},
