@@ -760,12 +760,21 @@ html.zm-splash-seen #zmSplash{display:none}
    const normalize=v=>(v||'').toString().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9\\u0600-\\u06ff]/gi,'').toLowerCase();
    const existing=Array.from(reciter.options).map(o=>normalize(o.textContent+' '+o.value));
    const seen=new Set();
-   const candidates=(enData.reciters||[]).map(x=>{
+   // Merge English and Arabic catalogues; some reciters exist in only one language endpoint.
+   const allById=new Map();
+   for(const x of [...(enData.reciters||[]),...(arData.reciters||[])]) {
+    const key=String(x.id);
+    const prior=allById.get(key)||{};
+    allById.set(key,{...prior,...x,
+     name:(prior.name&&/[a-z]/i.test(prior.name)?prior.name:x.name)||prior.name||'',
+     moshaf:(Array.isArray(x.moshaf)&&x.moshaf.length?x.moshaf:prior.moshaf)||[]});
+   }
+   const candidates=Array.from(allById.values()).map(x=>{
     const ar=arById.get(String(x.id));
     const reads=Array.isArray(x.moshaf)?x.moshaf:[];
     const read=reads.find(m=>Number(m.surah_total)>=114&&/hafs|عاصم/i.test(m.name||''))||reads.find(m=>Number(m.surah_total)>=114);
-    return {id:x.id,latin:x.name||'',arabic:ar?.name||'',read};
-   }).filter(x=>x.read&&x.read.server&&x.latin);
+    return {id:x.id,latin:x.name||ar?.name||'',arabic:ar?.name||'',read};
+   }).filter(x=>x.read&&x.read.server&&(x.latin||x.arabic));
    // Prioritize the additional reciters specifically requested by the site owner.
    const requestedNames=[
     'muhammadrifaat','idreesabkar','idrisabkar','bandarbaleela','khalidaljalil',
