@@ -63,11 +63,11 @@ button:disabled{opacity:.55;cursor:wait}
 </div>
 <div class="panel">
 <h2>📁 ሚዲያ አስመዝግብ</h2>
-<p class="muted">ፋይሉን መጀመሪያ GitHub Release ላይ ጫን፤ ከዚያ የፋይሉን HTTPS ሊንክ እዚህ አስገባ። እዚህ የሚመዘገበው ሊንክና መረጃ ብቻ ነው።</p>
+<p class="muted">የራስህን ፋይል ከGitHub Release ሊንክ ወይም በቀጥታ ማጫወት የሚፈቅድ HTTPS የድምፅ/ቪዲዮ ምንጭ አስገባ። የሌላ ድረገፅ ይዘት ከመጠቀምህ በፊት የማሰራጨት ፈቃዱን አረጋግጥ።</p>
 <form id="mediaForm"><input id="mediaEditId" type="hidden">
 <label for="mediaType">የሚዲያ አይነት</label><select id="mediaType" required><option value="audio">ድምፅ / Audio</option><option value="image">ፎቶ / Image</option><option value="video">ቪዲዮ / Video</option></select>
 <label for="mediaTitle">ርዕስ</label><input id="mediaTitle" maxlength="180" required>
-<label for="mediaUrl">የGitHub ፋይል ሊንክ</label><input id="mediaUrl" type="url" placeholder="https://github.com/.../releases/download/..." required>
+<label for="mediaUrl">ቀጥታ HTTPS የሚዲያ ሊንክ</label><input id="mediaUrl" type="url" placeholder="https://.../audio.mp3 ወይም .m4a" required>
 <label for="mediaTeacher">የመምህሩ ስም (ካለ)</label><input id="mediaTeacher" maxlength="120">
 <label for="mediaCategory">ምድብ (ካለ)</label><input id="mediaCategory" maxlength="80">
 <div class="actions"><button id="mediaSaveButton" type="submit">ሚዲያውን መዝግብ</button><a href="audio.html" target="_blank" rel="noopener" style="align-self:center;color:#174638;font-weight:bold">የሚዲያ ገጹን ክፈት ↗</a></div></form>
