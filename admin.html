@@ -28,6 +28,7 @@ button:disabled{opacity:.55;cursor:wait}
 .news-meta{font-size:12px;color:#78857d}
 .hidden{display:none!important}
 @media(max-width:520px){.panel{padding:18px}main{margin-top:20px}h1{font-size:22px}}
+.upload-guide{margin:14px 0 18px;padding:15px 17px;border:1px solid #d9c38f;border-radius:13px;background:#fbf8ed;color:#35483d;font-size:14px;line-height:1.85}.upload-guide strong{color:#6d5120}.upload-guide ol{margin:8px 0;padding-inline-start:22px}.upload-guide a{color:#155b43;font-weight:700}.upload-guide p{margin:8px 0 0}
 </style>
 <link rel="stylesheet" href="design-system.css?v=1">
 </head>
@@ -64,7 +65,11 @@ button:disabled{opacity:.55;cursor:wait}
 </div>
 <div class="panel">
 <h2>📁 ሚዲያ አስመዝግብ</h2>
-<p class="muted">ማስታወሻ፦ ይህ ቅጽ ፋይሉን በቀጥታ አይጭንም፤ መጀመሪያ ፋይሉን በGitHub Release ላይ ይጫኑ፣ የፋይሉን HTTPS ሊንክ ይቅዱና እዚህ ያስገቡ። ከዚያ ርዕሱና ምድቡ Firebase ላይ ይመዘገባሉ። የሌላ ድረገፅ ይዘት ከመጠቀምዎ በፊት የማሰራጨት ፈቃዱን ያረጋግጡ።</p>
+<div class="upload-guide" role="note" aria-label="የሚዲያ ማስገቢያ መመሪያ">
+<strong>አስፈላጊ፦ ይህ ቅጽ ፋይሉን በቀጥታ አይጭንም፤ የፋይሉን ሊንክ ብቻ ይመዘግባል።</strong>
+<ol><li><a href="https://github.com/zulfikarmedia/zulfikarmedia.github.io/releases" target="_blank" rel="noopener">GitHub Releases ክፈት</a> እና አዲስ Release ፍጠር።</li><li>የድምፅ፣ የፎቶ ወይም የቪድዮ ፋይሉን ጨምርና Release አትም።</li><li>የፋይሉን ቀጥታ HTTPS ሊንክ ኮፒ አድርገህ ከታች ባለው ቦታ አስገባ።</li></ol>
+<p>ከዚያ በኋላ ሚዲያው በድረገጹ የሚዲያ ማዕከል ይታያል። ሊንኩ ቀጥታ ፋይሉን ማጫወት/ማሳየት እንደሚችል ከመመዝገብ በፊት ፈትሽ።</p>
+</div>
 <form id="mediaForm"><input id="mediaEditId" type="hidden">
 <label for="mediaType">የሚዲያ አይነት</label><select id="mediaType" required><option value="audio">ድምፅ / Audio</option><option value="image">ፎቶ / Image</option><option value="video">ቪዲዮ / Video</option></select>
 <label for="mediaTitle">ርዕስ</label><input id="mediaTitle" maxlength="180" required>
