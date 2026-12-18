@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#263b32;font-family:Arial,sans-serif;line-height:1.8}header{background:#0c2922;color:#f3dfaa;padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#f3dfaa;text-decoration:none;font-weight:bold}main{width:min(94%,1000px);margin:24px auto 60px}.hero{background:linear-gradient(135deg,#0c2922,#205541);color:white;border:1px solid #c9ad70;border-radius:20px;padding:26px 22px;text-align:center}.hero .ar{font-size:25px;color:#f0d99d}.hero h1{margin:4px 0;color:#f0d99d;font-size:clamp(23px,5vw,32px)}.hero p{margin:5px 0;color:#e6eee8}.tools{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}.search{width:100%;padding:13px 15px;border:1px solid #d6dfd6;border-radius:12px;font-size:16px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.cat{border:1px solid #d7e0d6;background:#fff;color:#244238;border-radius:11px;padding:10px 4px;font-weight:bold;font-size:13px;cursor:pointer}.cat.active{background:#174638;color:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.action{border:0;border-radius:10px;padding:10px 15px;background:#174638;color:#fff;font-weight:bold;cursor:pointer}.action.alt{background:#e8eee7;color:#174638;border:1px solid #d5dfd5}.list{display:grid;gap:13px}.item{background:#fff;border:1px solid #e1e8df;border-radius:15px;padding:17px;box-shadow:0 5px 18px #102e270b}.item h2{font-size:17px;color:#174638;margin:0 0 7px}.arabic{font-family:serif;font-size:25px;line-height:2;text-align:right;color:#183e31;margin:10px 0;direction:rtl}.reading{font-size:17px;color:#46584f;line-height:1.9;direction:ltr;text-align:left;font-weight:600}.dua-texts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.dua-texts>div{min-width:0}.dua-label{font-size:11px;color:#829087;font-weight:bold}.meta{font-size:12px;color:#78847d;margin-top:8px}.item audio{width:100%;margin-top:12px}.missing{background:#f7f8f5;border:1px dashed #cbd7cb;border-radius:10px;padding:10px;margin-top:10px;color:#64746b;font-size:13px}.count{display:inline-block;background:#f1ead8;color:#705624;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}.empty{background:#fff;border:1px dashed #ccd8cc;padding:24px;text-align:center;border-radius:12px}.notice{font-size:12px;color:#68766e;margin:12px 0}@media(max-width:650px){.dua-texts{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.cat:last-child{grid-column:span 2}.hero{padding:22px 15px}.arabic{font-size:23px}}
 </style></head><body><header><a href="./">ZULFIKAR MEDIA</a><a href="./">← ወደ መነሻ ገጽ</a></header><main><section class="hero"><div class="ar" lang="ar" dir="rtl">أَذْكَارٌ وَأَدْعِيَةٌ صَوْتِيَّةٌ</div><h1>የዱዓና አዝካር ድምፆች</h1><p>የዕለት ተዕለት ዝክሮችንና ዱዓዎችን በዓረብኛ፣ በአማርኛ አነባበብና በድምፅ ይከታተሉ።</p></section>
 <div class="tools"><input id="search" class="search" type="search" placeholder="🔎 ዱዓን ፈልግ..." aria-label="ዱዓን ፈልግ"><div class="cats" id="cats"><button class="cat active" data-cat="all">ሁሉም</button><button class="cat" data-cat="morning">🌅 ጠዋት</button><button class="cat" data-cat="evening">🌙 ማታ</button><button class="cat" data-cat="sleep">🛏️ እንቅልፍ</button><button class="cat" data-cat="travel">🚗 ጉዞ</button><button class="cat" data-cat="other">🤲 ሌሎች</button></div><div class="actions"><button class="action" id="playAll">▶ የምድቡን ድምፆች በተከታታይ አጫውት</button><button class="action alt" id="favorites">♡ የተወደዱ</button><button class="action alt" id="stop">■ አቁም</button></div></div>
-<div id="list" class="list"><div class="empty">ይዘቶች እየተዘጋጁ ነው...</div></div><p class="notice">ማስታወሻ፦ የድምፅ ፋይሎች በሚዲያ ማዕከሉ ሲጨመሩ እዚህ በቀጥታ ይታያሉ። የድምፅ ምንጭ፦ OpenDua (CC BY 4.0)።</p></main>
+<div id="list" class="list"><div class="empty">ይዘቶች እየተዘጋጁ ነው...</div></div><p class="notice">ማስታወሻ፦ የድምፅ ፋይሎች በሚዲያ ማዕከሉ ሲጨመሩ እዚህ በቀጥታ ይታያሉ። የጽሑፍና የድምፅ ምንጭ፦ OpenDua። የድምፅ ፈቃድ፦ OpenDua Audio Licence።</p></main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
 (()=>{"use strict";
-const data=[
+let data=[
 {id:"m1",cat:"morning",title:"የጠዋት ዝክር",ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",am:"አስበሕና ወአስበሐል ሙልኩ ሊላህ፣ ወልሐምዱ ሊላህ፣ ላ ኢላሀ ኢለላሁ ወሕደሁ ላ ሸሪከ ለህ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 2723"},
 {id:"m2",cat:"morning",title:"የጠዋት ምስክርነት",ar:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",am:"አላሁምመ ቢከ አስበሕና፣ ወቢከ አምሰይና፣ ወቢከ ነሕያ፣ ወቢከ ነሙቱ፣ ወኢለይከ ኑሹር።",count:"1 ጊዜ",ref:"ሱነን አቢ ዳውድ 5068"},
 {id:"e1",cat:"evening",title:"የማታ ዝክር",ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",am:"አምሰይና ወአምሰል ሙልኩ ሊላህ፣ ወልሐምዱ ሊላህ፣ ላ ኢላሀ ኢለላሁ ወሕደሁ ላ ሸሪከ ለህ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 2723"},
@@ -23,18 +23,47 @@ const data=[
 {id:"o4",cat:"other",title:"ወደ መስጂድ ሲገቡ",ar:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",am:"አላሁምመፍተሕ ሊ አብዋበ ረሕመቲክ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 713"},
 {id:"o5",cat:"other",title:"ከመስጂድ ሲወጡ",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",am:"አላሁምመ ኢኒ አስአሉከ ሚን ፈድሊክ።",count:"1 ጊዜ",ref:"ሰሒሕ ሙስሊም 713"}
 ];
+
+async function loadCompleteAdhkar(){
+ try{
+  const response=await fetch("https://opendua.org/v0.0.5/collections/morning-and-evening.json");
+  if(!response.ok)throw new Error("dataset unavailable");
+  const pack=await response.json(), expanded=[];
+  for(const entry of pack.entries||[]){
+   for(const variation of entry.variations||[]){
+    const cat=variation.id==="evening"?"evening":"morning";
+    const recitations=[];
+    for(const step of variation.steps||[]){
+     if(step.type!=="recitation")continue;
+     for(const item of step.items||[]){
+      const dua=item.dua||{};
+      recitations.push({ar:dua.arabic||"",times:item.times||1});
+     }
+    }
+    if(!recitations.length)continue;
+    const recording=(variation.steps||[]).flatMap(x=>x.recordings||[])[0] || (variation.recordings||[])[0];
+    const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");
+    const count=recitations.map(x=>x.times>1?x.times+" ጊዜ":"").filter(Boolean).join(" + ")||"1 ጊዜ";
+    const existing=data.find(x=>(cat==="morning"&&x.id==="m"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":""))||(cat==="evening"&&x.id==="e"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":"")));
+    expanded.push({id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"የአማርኛ አነባበብ በማዘጋጀት ላይ ነው።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""});
+   }
+  }
+  if(expanded.length>=24)data=expanded;
+ }catch(error){console.warn("OpenDua list could not load; using saved entries.",error);}
+ render();
+}
 const catNames={morning:"ጠዋት",evening:"ማታ",sleep:"እንቅልፍ",travel:"ጉዞ",other:"ሌሎች"};
 let active="all",favOnly=false,media=[],queue=[],qIndex=0;
 const directAudio={m1:"https://audio.opendua.org/hisn/v0.0.2/OD-077.mp3",m2:"https://audio.opendua.org/hisn/v0.0.2/OD-078.mp3",e1:"https://audio.opendua.org/hisn/v0.0.2/OD-077-2.mp3",e2:"https://audio.opendua.org/hisn/v0.0.2/OD-078-2.mp3"};
 const list=document.getElementById("list"),fav=()=>JSON.parse(localStorage.getItem("zmDuaFavs")||"[]");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function visible(){let q=document.getElementById("search").value.trim().toLowerCase();return data.filter(d=>(active==="all"||d.cat===active)&&(!favOnly||fav().includes(d.id))&&(!q||[d.title,d.ar,d.am,d.ref,catNames[d.cat]].join(" ").toLowerCase().includes(q)));}
-function render(){let items=visible();list.innerHTML=items.length?items.map(d=>{let m=media.find(x=>(x.duaId===d.id||x.category==="dua-"+d.id||x.category==="dua-"+d.cat||x.category==="duas")&&x.url);let audioUrl=m?.url||directAudio[d.id]||"";return '<article class="item" data-id="'+d.id+'"><h2>'+esc(d.title)+' <span class="count">'+esc(d.count)+'</span></h2><div class="dua-texts"><div><div class="dua-label">النَّصُّ الْعَرَبِيُّ</div><div class="arabic" lang="ar">'+esc(d.ar)+'</div></div><div><div class="dua-label">የአማርኛ አነባበብ</div><div class="reading">'+esc(d.am)+'</div></div></div><p class="meta">ምንጭ፦ '+esc(d.ref)+' · '+catNames[d.cat]+'</p>'+(audioUrl?'<audio controls preload="none" src="'+esc(audioUrl)+'"></audio>':'<div class="missing">🎧 የዚህ ዱዓ ድምፅ ገና አልተጨመረም።')+'</div><div class="actions"><button class="action alt fav" data-id="'+d.id+'">'+(fav().includes(d.id)?"♥ ከተወዳጆች አስወግድ":"♡ ወደ ተወዳጆች")+'</button></div></article>';}).join(""):'<div class="empty">የተመረጠው ዝርዝር ውስጥ ይዘት የለም።</div>';}
+function render(){let items=visible();list.innerHTML=items.length?items.map(d=>{let m=media.find(x=>(x.duaId===d.id||x.category==="dua-"+d.id||x.category==="dua-"+d.cat||x.category==="duas")&&x.url);let audioUrl=m?.url||d.audioUrl||directAudio[d.id]||"";return '<article class="item" data-id="'+d.id+'"><h2>'+esc(d.title)+' <span class="count">'+esc(d.count)+'</span></h2><div class="dua-texts"><div><div class="dua-label">النَّصُّ الْعَرَبِيُّ</div><div class="arabic" lang="ar">'+esc(d.ar)+'</div></div><div><div class="dua-label">የአማርኛ አነባበብ</div><div class="reading">'+esc(d.am)+'</div></div></div><p class="meta">ምንጭ፦ '+esc(d.ref)+' · '+catNames[d.cat]+'</p>'+(audioUrl?'<audio controls preload="none" src="'+esc(audioUrl)+'"></audio>':'<div class="missing">🎧 የዚህ ዱዓ ድምፅ ገና አልተጨመረም።')+'</div><div class="actions"><button class="action alt fav" data-id="'+d.id+'">'+(fav().includes(d.id)?"♥ ከተወዳጆች አስወግድ":"♡ ወደ ተወዳጆች")+'</button></div></article>';}).join(""):'<div class="empty">የተመረጠው ዝርዝር ውስጥ ይዘት የለም።</div>';}
 document.getElementById("cats").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;favOnly=false;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("favorites").onclick=()=>{favOnly=!favOnly;render();};
 list.addEventListener("click",e=>{let b=e.target.closest(".fav");if(!b)return;let a=fav(),id=b.dataset.id;a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem("zmDuaFavs",JSON.stringify(a));render();});
-function playNext(){if(qIndex>=queue.length)return;let d=queue[qIndex++],m=media.find(x=>(x.duaId===d.id||x.category==="dua-"+d.id||x.category==="dua-"+d.cat||x.category==="duas")&&x.url),url=m?.url||directAudio[d.id];if(!url){playNext();return;}let a=new Audio(url);a.onended=playNext;a.onerror=playNext;a.play().catch(()=>{});window.currentDuaAudio=a;}
+function playNext(){if(qIndex>=queue.length)return;let d=queue[qIndex++],m=media.find(x=>(x.duaId===d.id||x.category==="dua-"+d.id||x.category==="dua-"+d.cat||x.category==="duas")&&x.url),url=m?.url||d.audioUrl||directAudio[d.id];if(!url){playNext();return;}let a=new Audio(url);a.onended=playNext;a.onerror=playNext;a.play().catch(()=>{});window.currentDuaAudio=a;}
 document.getElementById("playAll").onclick=()=>{queue=visible();qIndex=0;playNext();};
 document.getElementById("stop").onclick=()=>{if(window.currentDuaAudio)window.currentDuaAudio.pause();queue=[];qIndex=0;};
 const config={apiKey:"AIzaSyANF3TF_G_Kq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
