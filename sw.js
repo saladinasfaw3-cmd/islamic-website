@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v115";;
+const CACHE_NAME="zulfikar-media-v116";;
 const APP_SHELL = [
   "./",
   "./index.html",
