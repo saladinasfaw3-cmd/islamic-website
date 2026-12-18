@@ -320,6 +320,21 @@ html.zm-splash-seen #zmSplash{display:none}
 .qari-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qari-field label{display:block;color:#f0d991;font-size:13px;font-weight:700;margin:0 0 7px}.qari-field select{width:100%;min-height:48px;border-radius:12px;border:1px solid #d8c58b;background:#fff;color:#17382f;padding:10px;font:inherit}
 .qari-now{margin:20px 0 10px;text-align:center}.qari-now strong{display:block;font-size:21px;color:#fff}.qari-now span{font-size:13px;color:#d5e5dd}.qari-audio{width:100%;margin:8px 0 2px}
 .qari-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.qari-actions button,.qari-actions a{border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.qari-play{background:#e5c36d;color:#16382f}.qari-download{background:#fff;color:#16382f}.qari-status{text-align:center;min-height:24px;color:#e9dba9;font-size:13px;margin:12px 0 0}.qari-note{text-align:center;color:#c9dbd2;font-size:11px;margin:16px 0 0;line-height:1.7}
+.qari-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto 15px;color:#f4e7c4}
+.qari-gallery-head strong{font-size:16px}.qari-gallery-head span{font-size:12px;color:#d4e2da}
+.qari-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1040px;margin:0 auto 22px}
+.qari-card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid rgba(230,200,121,.26);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055));color:#fff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.qari-card:hover{transform:translateY(-3px);border-color:#e6c879;background:rgba(255,255,255,.15)}
+.qari-card[aria-pressed="true"]{border:2px solid #e6c879;background:linear-gradient(135deg,rgba(230,200,121,.2),rgba(255,255,255,.1));box-shadow:0 0 0 3px rgba(230,200,121,.1)}
+.qari-card-photo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;object-position:center 25%;border-radius:13px;border:1px solid rgba(230,200,121,.6);background:#e8e3d6}
+.qari-card-placeholder{display:grid;place-items:center;color:#d9bd7c;font-size:30px;background:linear-gradient(145deg,#285d4b,#102f27)}
+.qari-card-copy{min-width:0;flex:1}.qari-card-name{display:block;font-size:14px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}.qari-card-ar{display:block;margin-top:3px;color:#e4d19d;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.qari-card-rank{position:absolute;top:7px;right:8px;min-width:23px;height:23px;padding:0 5px;display:grid;place-items:center;border-radius:8px;background:#e6c879;color:#17382f;font-size:11px;font-weight:900}
+.qari-card-credit{display:block;margin-top:4px;color:#b9cec2;font-size:9px;text-decoration:underline}
+.qari-fields .qari-field:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.qari-panel{position:relative}
+@media(max-width:760px){.qari-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.qari-card{padding:9px;gap:9px}.qari-card-photo{width:62px;height:62px;flex-basis:62px}.qari-card-name{font-size:12px}.qari-card-ar{font-size:11px}}
+@media(max-width:390px){.qari-gallery{grid-template-columns:1fr}.qari-card-photo{width:68px;height:68px;flex-basis:68px}}
 @media(max-width:560px){.qari-section{padding:42px 5%}.qari-panel{padding:17px 14px}.qari-fields{grid-template-columns:1fr}.qari-actions button,.qari-actions a{flex:1;text-align:center}}
 
 /* Prominent news section, placed directly after the learning categories */
@@ -585,6 +600,8 @@ html.zm-splash-seen #zmSplash{display:none}
 <section class="qari-section" id="quran-recitation" aria-labelledby="qari-title">
  <div class="qari-wrap">
   <div class="qari-head"><span class="qari-kicker">تِلَاوَاتٌ خَاشِعَةٌ · የቁርአን ንባቦች</span><h2 class="qari-title" id="qari-title">የቁርአን ቃሪኦች ድምፅ</h2><p class="qari-subtitle">የሚወዱትን ቃሪ እና ሱራ ይምረጡ፤ ቁርአንን በቀጥታ በድረገፃችን ያዳምጡ።</p></div>
+  <div class="qari-gallery-head"><strong>🌙 ቃሪኦችን ይምረጡ</strong><span>በታዋቂነት ቅደም ተከተል</span></div>
+  <div class="qari-gallery" id="qariGallery" aria-label="የቁርአን ቃሪኦች"></div>
   <div class="qari-panel">
    <div class="qari-fields">
     <div class="qari-field"><label for="qariSelect">ቃሪ ይምረጡ</label><select id="qariSelect"><option value="Alafasy_128kbps">ሚሽዓሪ ራሺድ አልዓፋሲ · مشاري العفاسي</option><option value="Abdul_Basit_Murattal_192kbps">ዓብዱልባሲጥ ዓብዱሳመድ · عبد الباسط</option><option value="Abdurrahmaan_As-Sudais_192kbps">ዓብዱረህማን አስሱደይስ · السديس</option><option value="MaherAlMuaiqly128kbps">ማሂር አልሙዐይቂሊ · المعيقلي</option><option value="Husary_128kbps">ማሕሙድ አልሑሰሪ · الحصري</option></select></div>
@@ -662,6 +679,56 @@ html.zm-splash-seen #zmSplash{display:none}
   ['Menshawi_32kbps','ሙሐመድ ሲዲቅ አል-ሚንሻዊ (32 kbps) · المنشاوي']
  ];
  extra.forEach(([value,label])=>{if(!Array.from(reciter.options).some(o=>o.value===value)){const o=document.createElement('option');o.value=value;o.textContent=label;reciter.appendChild(o);}});
+ // Build one visual card per distinct reciter; alternate bitrate/recitation files
+ // remain available through the same reciter entry without duplicating portraits.
+ const gallery=document.getElementById('qariGallery');
+ const photoSources=[
+  {match:/مشاري العفاسي/,file:'Мишари Рашид.jpg',page:'https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg'},
+  {match:/عبد الباسط/,file:'Abdel Basit Abdel Samad 1955.png',page:'https://commons.wikimedia.org/wiki/File:Abdel_Basit_Abdel_Samad_1955.png'},
+  {match:/السديس/,file:'Abdul-Rahman Al-Sudais (Cropped, 2011).jpg',page:'https://commons.wikimedia.org/wiki/File:Abdul-Rahman_Al-Sudais_(Cropped,_2011).jpg'},
+  {match:/المعيقلي/,file:'Maher Al Mueaqly.png',page:'https://commons.wikimedia.org/wiki/File:Maher_Al_Mueaqly.png'},
+  {match:/الحصري/,file:'Hussary.jpg',page:'https://commons.wikimedia.org/wiki/File:Hussary.jpg'},
+  {match:/سعد الغامدي/,file:'Saad al Ghamdi.jpg',page:'https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg'},
+  {match:/ياسر الدوسري/,file:'Yasser Al-Dosari (cropped).jpg',page:'https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari_(cropped).jpg'},
+  {match:/المنشاوي/,file:'Al-Minshawi 1954.jpg',page:'https://commons.wikimedia.org/wiki/File:Al-Minshawi_1954.jpg'}
+ ];
+ const popularity=[
+  'مشاري العفاسي','عبد الباسط','السديس','المعيقلي','الحصري','المنشاوي','سعد الغامدي','ياسر الدوسري',
+  'هاني الرفاعي','عبد الرشيد صوفي','فارس عباد','ناصر القطامي','محمد أيوب','أحمد بن علي العجمي','علي جابر',
+  'علي الحذيفي','إبراهيم الأخضر','خليفة الطنيجي','خالد عبدالله القحطاني','محمود علي البنا','محمد جبريل',
+  'صلاح البدير','سعود الشريم','عبدالله بصفر','أحمد نعينع','مصطفى إسماعيل','محمد الطبلاوي'
+ ];
+ const rankOf=name=>{const i=popularity.findIndex(x=>name.includes(x)||x.includes(name));return i<0?999:i;};
+ const groups=new Map();
+ Array.from(reciter.options).forEach(o=>{
+  const bits=o.textContent.split('·');
+  const ar=(bits[1]||bits[0]).trim().replace(/\s*\([^)]*\)/g,'').replace(/\s+(مجود|مرتل)$/,'').trim();
+  const key=ar||o.textContent.trim();
+  if(!groups.has(key))groups.set(key,{name:bits[0].trim().replace(/\s*\([^)]*\)/g,'').trim(),ar,key,options:[]});
+  groups.get(key).options.push(o);
+ });
+ const ordered=[...groups.values()].sort((a,b)=>rankOf(a.ar)-rankOf(b.ar)||a.ar.localeCompare(b.ar,'ar'));
+ if(gallery){
+  ordered.forEach((item,index)=>{
+   const button=document.createElement('button');button.type='button';button.className='qari-card';button.dataset.qari=item.options[0].value;button.setAttribute('aria-pressed','false');
+   const photo=photoSources.find(x=>x.match.test(item.ar));
+   if(photo){
+    const img=document.createElement('img');img.className='qari-card-photo';img.loading='lazy';img.decoding='async';img.alt='የ'+item.name+' ፎቶ';img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.file)+'?width=240';
+    img.onerror=()=>{const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';img.replaceWith(placeholder);};button.appendChild(img);
+   }else{
+    const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';button.appendChild(placeholder);
+   }
+   const copy=document.createElement('span');copy.className='qari-card-copy';
+   const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.name;copy.appendChild(title);
+   const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.ar;copy.appendChild(arabic);
+   if(item.options.length>1){const variants=document.createElement('span');variants.className='qari-card-credit';variants.textContent=item.options.length+' የድምፅ አማራጮች';copy.appendChild(variants);}
+   button.appendChild(copy);
+   const badge=document.createElement('span');badge.className='qari-card-rank';badge.textContent=String(index+1).padStart(2,'0');button.appendChild(badge);
+   button.addEventListener('click',()=>{reciter.value=item.options[0].value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));});
+   gallery.appendChild(button);
+  });
+  const first=gallery.querySelector('.qari-card');if(first)first.setAttribute('aria-pressed','true');
+ }
  let s=1,a=1,playing=false;
  const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3';
  function pad(n){return String(n).padStart(3,'0');}
