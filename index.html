@@ -351,6 +351,33 @@ html.zm-splash-seen #zmSplash{display:none}
 .zm-audio-test-player{max-width:560px;margin:auto;padding:14px;background:#fff;border:1px solid #dfd5bb;border-radius:16px;box-shadow:0 9px 25px #102e2710;overflow:hidden}
 .zm-audio-test-note{text-align:center;margin:16px auto 0;max-width:650px}
 @media(max-width:600px){.zm-audio-test{padding:42px 5%}.zm-audio-test-player{padding:8px}}
+
+/* Refined media-library feature on the home page */
+.zm-media-showcase{position:relative;isolation:isolate;overflow:hidden;padding:clamp(42px,7vw,76px) 6%;background:radial-gradient(ellipse at 85% 15%,rgba(217,189,124,.17),transparent 34%),linear-gradient(125deg,#071f19 0%,#103d30 55%,#174b3a 100%);color:#fff}
+.zm-media-showcase:before,.zm-media-showcase:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(225,199,143,.18);border-radius:50%;pointer-events:none}
+.zm-media-showcase:before{width:440px;height:440px;right:-180px;top:-290px;box-shadow:0 0 0 25px rgba(225,199,143,.035),0 0 0 55px rgba(225,199,143,.025)}
+.zm-media-showcase:after{width:280px;height:280px;left:-190px;bottom:-220px}
+.zm-media-shell{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(28px,5vw,65px)}
+.zm-media-copy{text-align:left}
+.zm-media-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e7d19b;font-size:11px;font-weight:800;letter-spacing:1.35px}
+.zm-media-eyebrow span{width:7px;height:7px;border-radius:50%;background:#e7d19b;box-shadow:0 0 12px #e7d19b}
+.zm-media-copy h2{margin:15px 0 12px;color:#fff4d8;font-size:clamp(27px,4vw,39px);line-height:1.4}
+.zm-media-description{max-width:560px;color:#dce9e1;font-size:15px;line-height:2}
+.zm-media-button{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding:13px 23px;border:1px solid #e4c987;border-radius:30px;background:linear-gradient(120deg,#f0dca9,#d5b66e);color:#14392e;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 8px 22px #0003;transition:transform .2s,box-shadow .2s}
+.zm-media-button:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0004}
+.zm-media-button span{font-size:19px}
+.zm-media-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:rotate(-2deg)}
+.zm-media-tile{min-height:135px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:5px;padding:18px;border:1px solid rgba(239,220,174,.28);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));color:#fff;text-decoration:none;box-shadow:0 12px 28px #001a1238;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+.zm-media-tile:hover{transform:translateY(-5px);border-color:#e7d19b}
+.zm-media-tile .zm-media-icon{width:39px;height:39px;display:grid;place-items:center;margin-bottom:7px;border-radius:12px;background:rgba(231,209,155,.16);color:#f0d99f;font-size:24px}
+.zm-media-tile strong{font-size:17px}
+.zm-media-tile small{color:#c6d8ce;font-size:11px;letter-spacing:.4px}
+.zm-photo-tile{margin-top:25px}
+.zm-video-tile{grid-column:1/-1;min-height:104px;flex-direction:row;align-items:center;justify-content:flex-start}
+.zm-video-tile .zm-media-icon{margin:0 8px 0 0}
+@media(max-width:680px){.zm-media-showcase{padding:42px 6%}.zm-media-shell{grid-template-columns:1fr;gap:28px}.zm-media-copy{text-align:center}.zm-media-description{margin:auto;font-size:14px}.zm-media-tiles{width:min(440px,100%);margin:0 auto;transform:none}.zm-media-tile{min-height:116px;padding:15px}.zm-photo-tile{margin-top:18px}.zm-video-tile{min-height:88px}}
+@media(prefers-reduced-motion:reduce){.zm-media-tile,.zm-media-button{transition:none}}
+
 </style>
 
 <link rel="stylesheet" href="site.css?v=5">
@@ -430,15 +457,18 @@ html.zm-splash-seen #zmSplash{display:none}
  <a href="install.html">⬇️ አፑን ይጫኑ</a>
 </div>
 
-<section class="section" id="media-library-home" style="background:linear-gradient(135deg,#edf3ed,#f8f4e9)">
- <h2 class="section-title">🎧 የሚዲያ ማዕከል</h2>
- <p class="subtitle">የደርሶች ድምፆችን፣ ፎቶዎችንና ቪድዮዎችን በአንድ ቦታ ያግኙ።</p>
- <div class="cards" style="max-width:760px;margin:0 auto">
-  <div class="card" style="border:1px solid #d9c58f;box-shadow:0 10px 28px #102e2710">
-   <div class="symbol">🎙️ 📷 ▶️</div>
-   <h3>ድምፅ • ፎቶ • ቪድዮ</h3>
-   <p>የተመዘገቡ ሚዲያዎችን ያዳምጡ፣ ይመልከቱ ወይም ያውርዱ።</p>
-   <a href="audio.html">ወደ ሚዲያ ማዕከሉ ይግቡ ←</a>
+<section class="zm-media-showcase" id="media-library-home" aria-labelledby="zmMediaTitle">
+ <div class="zm-media-shell">
+  <div class="zm-media-copy">
+   <span class="zm-media-eyebrow"><span></span> ZULFIKAR MEDIA • MEDIA LIBRARY</span>
+   <h2 id="zmMediaTitle">የእውቀት ሚዲያ ማዕከል</h2>
+   <p class="zm-media-description">የደርሶችን ድምፆች ያዳምጡ፣ ጠቃሚ ፎቶዎችን ይመልከቱ፣ ቪድዮዎችንም በአንድ የተዋበ ቦታ ያግኙ።</p>
+   <a class="zm-media-button" href="audio.html">ሚዲያዎችን ይመልከቱ <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="zm-media-tiles" aria-label="የሚዲያ ዓይነቶች">
+   <a class="zm-media-tile zm-audio-tile" href="audio.html"><span class="zm-media-icon">♫</span><strong>ድምፅ</strong><small>Audio lessons</small></a>
+   <a class="zm-media-tile zm-photo-tile" href="audio.html"><span class="zm-media-icon">▧</span><strong>ፎቶ</strong><small>Photo gallery</small></a>
+   <a class="zm-media-tile zm-video-tile" href="audio.html"><span class="zm-media-icon">▶</span><strong>ቪድዮ</strong><small>Video lessons</small></a>
   </div>
  </div>
 </section>
