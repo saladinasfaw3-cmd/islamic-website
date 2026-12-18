@@ -62,25 +62,23 @@ button:disabled{opacity:.55;cursor:wait}
 <p class="status" id="newsStatus" role="status" aria-live="polite"></p>
 </div>
 <div class="panel">
-<h2>🎧 አውዲዮ ጫን</h2>
-<p class="muted">MP3፣ M4A፣ WAV ወይም OGG ፋይል ከስልክህ ምረጥ። ከፍተኛ መጠን 100 MB ነው።</p>
-<form id="audioForm">
-<label for="audioTitle">የደርሱ/ድምፁ ርዕስ</label><input id="audioTitle" maxlength="180" required>
-<label for="audioTeacher">የመምህሩ ስም</label><input id="audioTeacher" maxlength="120">
-<label for="audioCategory">ምድብ (ለምሳሌ ፊቅህ፣ ሐዲስ፣ ዐቂዳ)</label><input id="audioCategory" maxlength="80">
-<label for="audioFile">የአውዲዮ ፋይል</label><input id="audioFile" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/ogg" required>
-<div class="actions"><button id="audioUploadButton" type="submit">አውዲዮውን ጫን</button><a href="audio.html" target="_blank" rel="noopener" style="align-self:center;color:#174638;font-weight:bold">የአውዲዮ ገጽን ክፈት ↗</a></div>
-</form>
-<p class="status" id="audioStatus" role="status" aria-live="polite"></p>
-<div id="audioAdminList" class="muted">የተጫኑ አውዲዮዎች እዚህ ይታያሉ።</div>
-</div>
+<h2>📁 ሚዲያ አስመዝግብ</h2>
+<p class="muted">ፋይሉን መጀመሪያ GitHub Release ላይ ጫን፤ ከዚያ የፋይሉን HTTPS ሊንክ እዚህ አስገባ። እዚህ የሚመዘገበው ሊንክና መረጃ ብቻ ነው።</p>
+<form id="mediaForm"><input id="mediaEditId" type="hidden">
+<label for="mediaType">የሚዲያ አይነት</label><select id="mediaType" required><option value="audio">ድምፅ / Audio</option><option value="image">ፎቶ / Image</option><option value="video">ቪዲዮ / Video</option></select>
+<label for="mediaTitle">ርዕስ</label><input id="mediaTitle" maxlength="180" required>
+<label for="mediaUrl">የGitHub ፋይል ሊንክ</label><input id="mediaUrl" type="url" placeholder="https://github.com/.../releases/download/..." required>
+<label for="mediaTeacher">የመምህሩ ስም (ካለ)</label><input id="mediaTeacher" maxlength="120">
+<label for="mediaCategory">ምድብ (ካለ)</label><input id="mediaCategory" maxlength="80">
+<div class="actions"><button id="mediaSaveButton" type="submit">ሚዲያውን መዝግብ</button><a href="audio.html" target="_blank" rel="noopener" style="align-self:center;color:#174638;font-weight:bold">የሚዲያ ገጹን ክፈት ↗</a></div></form>
+<p class="status" id="mediaStatus" role="status" aria-live="polite"></p><div id="mediaAdminList" class="muted">የተመዘገቡ ሚዲያዎች እዚህ ይታያሉ።</div></div>
 <div class="panel"><h2>የተመዘገቡ ዜናዎች</h2><div id="newsList" class="muted">እየተጫኑ ነው...</div></div>
 </section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
 <script src="admin.js?v=3"></script>
 </body>
 </html>
