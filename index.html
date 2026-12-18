@@ -313,6 +313,13 @@ html.zm-splash-seen #zmSplash{display:none}
 @media(prefers-reduced-motion:reduce){.women-feature .women-cta{transition:none}}
 
 
+
+/* Dedicated scholars lessons feature on the homepage */
+.scholar-feature{position:relative;isolation:isolate;overflow:hidden;padding:64px 7%;background:radial-gradient(circle at 12% 12%,rgba(220,194,130,.13),transparent 28%),linear-gradient(135deg,#08271f 0%,#174638 55%,#0c3028 100%);color:#f8f4e8;border-top:1px solid #c8a85e;border-bottom:1px solid #c8a85e}
+.scholar-feature:before,.scholar-feature:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(224,196,132,.18);border-radius:50%;pointer-events:none}.scholar-feature:before{width:360px;height:360px;right:-170px;top:-220px;box-shadow:0 0 0 22px rgba(224,196,132,.035),0 0 0 48px rgba(224,196,132,.025)}.scholar-feature:after{width:280px;height:280px;left:-150px;bottom:-190px}
+.scholar-wrap{max-width:1120px;margin:auto}.scholar-head{text-align:center;max-width:760px;margin:0 auto 28px}.scholar-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(224,196,132,.45);border-radius:30px;color:#ead49b;background:rgba(255,255,255,.055);font-size:12px;font-weight:800;letter-spacing:.4px}.scholar-title{margin:13px 0 8px;color:#fff4d8;font-size:clamp(25px,4vw,36px);line-height:1.4}.scholar-desc{color:#d9e6df;font-size:15px;line-height:1.9}.scholar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.scholar-item{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 16px;border:1px solid rgba(225,201,146,.25);border-radius:14px;background:linear-gradient(120deg,rgba(255,255,255,.095),rgba(255,255,255,.045));box-shadow:0 8px 22px rgba(0,0,0,.12)}.scholar-number{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(231,204,143,.55);border-radius:11px;background:rgba(224,196,132,.12);color:#f0d99f;font-weight:800}.scholar-name{color:#fff;font-weight:750;font-size:15px;line-height:1.55}.scholar-topics{display:block;margin-top:3px;color:#c6d8ce;font-size:11px;line-height:1.6}.scholar-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}.scholar-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:11px 23px;border:1px solid #ead49b;border-radius:30px;background:linear-gradient(135deg,#f0dca9,#d4b66f);color:#173b30;text-decoration:none;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.18);transition:transform .18s}.scholar-cta:hover{transform:translateY(-2px)}.scholar-secondary{border-color:rgba(235,218,176,.45);background:rgba(255,255,255,.07);color:#f6e9c7;box-shadow:none}.scholar-note{margin:15px auto 0;text-align:center;color:#c4d4cb;font-size:11px;max-width:760px}
+@media(max-width:760px){.scholar-feature{padding:48px 5%}.scholar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.scholar-item{padding:12px 10px;gap:9px}.scholar-name{font-size:13px}.scholar-number{width:33px;height:33px;flex-basis:33px}}
+@media(max-width:390px){.scholar-grid{grid-template-columns:1fr}.scholar-item{padding:12px 14px}}
 /* Quran recitation section */
 .qari-section{padding:54px 5%;background:linear-gradient(135deg,#092e27,#10483b 58%,#0b352e);color:#fff}
 .qari-wrap{max-width:1080px;margin:auto}.qari-head{text-align:center;margin-bottom:24px}.qari-kicker{color:#e6c879;font-size:13px}.qari-title{font-size:clamp(25px,4vw,34px);margin:8px 0;color:#fff}.qari-subtitle{color:#d8e8df;margin:0 auto;max-width:650px;line-height:1.8}
@@ -456,7 +463,7 @@ html.zm-splash-seen #zmSplash{display:none}
 <a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="text-decoration:none">ZULFIKAR MEDIA</a>
 <a class="zm-admin-entry" href="admin.html" aria-label="የአስተዳዳሪ መግቢያ" title="የአስተዳዳሪ መግቢያ">🔑 <span>አድሚን</span></a>
 <nav aria-label="ዋና ማውጫ">
-<a href="#home">መነሻ</a><a href="ar/">العربية</a><a href="teachers.html">የመምህራን ደርሶች</a><a href="videos.html">የቪድዮ ማዕከል</a><a href="audio.html">የሚዲያ ማዕከል</a><a href="search.html">🔎 ሁሉንም ፈልግ</a><a href="learning-path.html">የጀማሪ መንገድ</a><a href="#lessons">የትምህርት ዘርፎች</a><a href="#about">ስለ መድረኩ</a><a href="#contact">አግኙን</a>
+<a href="#home">መነሻ</a><a href="ar/">العربية</a><a href="#scholars-library">የዑለማዎች ደርሶች</a><a href="teachers.html">የመምህራን ደርሶች</a><a href="videos.html">የቪድዮ ማዕከል</a><a href="audio.html">የሚዲያ ማዕከል</a><a href="search.html">🔎 ሁሉንም ፈልግ</a><a href="learning-path.html">የጀማሪ መንገድ</a><a href="#lessons">የትምህርት ዘርፎች</a><a href="#about">ስለ መድረኩ</a><a href="#contact">አግኙን</a>
 </nav>
 </header>
 
@@ -486,6 +493,29 @@ html.zm-splash-seen #zmSplash{display:none}
    <a class="zm-media-tile zm-photo-tile" href="audio.html"><span class="zm-media-icon">▧</span><strong>ፎቶ</strong><small>Photo gallery</small></a>
    <a class="zm-media-tile zm-video-tile" href="audio.html"><span class="zm-media-icon">▶</span><strong>ቪድዮ</strong><small>Video lessons</small></a>
   </div>
+ </div>
+</section>
+
+<section class="scholar-feature" id="scholars-library" aria-labelledby="scholar-title">
+ <div class="scholar-wrap">
+  <div class="scholar-head">
+   <span class="scholar-kicker">✦ دُرُوسُ الْعُلَمَاءِ · SCHOLARS LIBRARY</span>
+   <h2 class="scholar-title" id="scholar-title">የዑለማዎች ደርሶች ማዕከል</h2>
+   <p class="scholar-desc">የታወቁ ዑለማዎችን የአቂዳ፣ ፊቅህ፣ ሐዲስ፣ ፈትዋና የኪታብ ማብራሪያ ደርሶች በአንድ የተለየ ማዕከል ያግኙ።</p>
+  </div>
+  <div class="scholar-grid" aria-label="በማዕከሉ የሚካተቱ ዑለማዎች">
+   <div class="scholar-item"><span class="scholar-number">01</span><div><span class="scholar-name">ሸይኽ ኢብኑ ባዝ</span><span class="scholar-topics">አቂዳ • ፊቅህ • ፈትዋ • ሐዲስ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">02</span><div><span class="scholar-name">ሸይኽ ኢብኑ ዑሰይሚን</span><span class="scholar-topics">ኪታብ • ፊቅህ • አቂዳ • ነህው</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">03</span><div><span class="scholar-name">ሸይኽ አልባኒ</span><span class="scholar-topics">ሐዲስ • ማጣራት • ፊቅህ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">04</span><div><span class="scholar-name">ሸይኽ ሷሊህ አልፈውዛን</span><span class="scholar-topics">አቂዳ • ፊቅህ • ኪታብ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">05</span><div><span class="scholar-name">ሸይኽ ሙሐመድ አማን አልጃሚ</span><span class="scholar-topics">አቂዳ • የኪታብ ማብራሪያ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">06</span><div><span class="scholar-name">ሸይኽ ዐብዱረዛቅ አልበድር</span><span class="scholar-topics">ተርቢያ • አቂዳ • ዚክር</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">07</span><div><span class="scholar-name">ሸይኽ ዐብዱልሙህሲን አልዐባድ</span><span class="scholar-topics">ሐዲስ • የኪታብ ማብራሪያ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">08</span><div><span class="scholar-name">ሸይኽ ዐብዱላህ አልጅብሪን</span><span class="scholar-topics">ፊቅህ • አቂዳ • ፈትዋ</span></div></div>
+   <div class="scholar-item"><span class="scholar-number">09</span><div><span class="scholar-name">ሸይኽ ሙሐመድ ዓሊ ዓደም አልኢትዮቢ</span><span class="scholar-topics">ሐዲስ • ፊቅህ • የኪታብ ማብራሪያ</span></div></div>
+  </div>
+  <div class="scholar-actions"><a class="scholar-cta" href="teachers.html">የመምህራን ደርሶችን ይክፈቱ <span aria-hidden="true">←</span></a><a class="scholar-cta scholar-secondary" href="audio.html">የድምፅ ማዕከል</a></div>
+  <p class="scholar-note">የደርሶቹ የድምፅ ምንጮች በተራ እየተጨመሩና እየተረጋገጡ ነው።</p>
  </div>
 </section>
 
