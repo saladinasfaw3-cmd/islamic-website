@@ -49,7 +49,7 @@ async function loadCompleteAdhkar(){
     const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||"",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
    }
   }
-  if(expanded.length>=24)data=expanded;
+  if(expanded.length>=24)data=[...expanded,...data.filter(x=>x.cat!=="morning"&&x.cat!=="evening")];
  }catch(error){console.warn("OpenDua list could not load; using saved entries.",error);}
  render();
 }
