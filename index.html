@@ -744,11 +744,74 @@ html.zm-splash-seen #zmSplash{display:none}
   });
   const first=gallery.querySelector('.qari-card');if(first){first.setAttribute('aria-pressed','true');if(panel)gallery.insertBefore(panel,first.nextSibling);}
  }
+ const mp3QuranBases = new Map();
+ // Add up to 50 additional distinct reciters from the public MP3Quran catalogue.
+ // Their full-surah audio URLs are provided by MP3Quran; existing EveryAyah playback stays unchanged.
+ (async function addMoreReciters(){
+  if(!gallery)return;
+  try{
+   const responses=await Promise.all([
+    fetch('https://www.mp3quran.net/api/v3/reciters?language=eng'),
+    fetch('https://www.mp3quran.net/api/v3/reciters?language=ar')
+   ]);
+   if(responses.some(r=>!r.ok))throw new Error('Reciter catalogue unavailable');
+   const [enData,arData]=await Promise.all(responses.map(r=>r.json()));
+   const arById=new Map((arData.reciters||[]).map(x=>[String(x.id),x]));
+   const normalize=v=>(v||'').toString().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9\\u0600-\\u06ff]/gi,'').toLowerCase();
+   const existing=Array.from(reciter.options).map(o=>normalize(o.textContent+' '+o.value));
+   const seen=new Set();
+   const candidates=(enData.reciters||[]).map(x=>{
+    const ar=arById.get(String(x.id));
+    const reads=Array.isArray(x.moshaf)?x.moshaf:[];
+    const read=reads.find(m=>Number(m.surah_total)>=114&&/hafs|عاصم/i.test(m.name||''))||reads.find(m=>Number(m.surah_total)>=114);
+    return {id:x.id,latin:x.name||'',arabic:ar?.name||'',read};
+   }).filter(x=>x.read&&x.read.server&&x.latin);
+   let added=0;
+   for(const item of candidates){
+    if(added>=50)break;
+    const key=normalize(item.arabic||item.latin);
+    if(!key||seen.has(key))continue;
+    seen.add(key);
+    if(existing.some(x=>x.includes(key)||key.includes(x)&&x.length>5))continue;
+    const slug=normalize(item.latin);
+    if(existing.some(x=>slug&&x.includes(slug)&&slug.length>7))continue;
+    const value='mp3quran|'+item.id;
+    const option=document.createElement('option');
+    option.value=value;
+    option.textContent=item.latin+' · '+(item.arabic||'قارئ القرآن');
+    reciter.appendChild(option);
+    mp3QuranBases.set(value,item.read.server.endsWith('/')?item.read.server:item.read.server+'/');
+    const button=document.createElement('button');
+    button.type='button';button.className='qari-card';button.dataset.qari=value;button.setAttribute('aria-pressed','false');
+    const portrait=document.createElement('span');portrait.className='qari-card-photo qari-card-placeholder';portrait.textContent='۞';button.appendChild(portrait);
+    const copy=document.createElement('span');copy.className='qari-card-copy';
+    const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.latin;copy.appendChild(title);
+    const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.arabic||'قارئ القرآن';copy.appendChild(arabic);
+    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='MP3Quran';copy.appendChild(credit);
+    button.appendChild(copy);
+    const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(ordered.length+added+1).padStart(2,'0');button.appendChild(rank);
+    button.addEventListener('click',()=>{
+     if(panel)gallery.insertBefore(panel,button.nextSibling);
+     reciter.value=value;reciter.dispatchEvent(new Event('change'));
+     gallery.querySelectorAll('.qari-card').forEach(card=>card.setAttribute('aria-pressed',String(card===button)));
+    });
+    gallery.appendChild(button);
+    existing.push(normalize(item.latin+' '+item.arabic+' '+value));
+    added++;
+   }
+   if(added)status.textContent=added+' ተጨማሪ ቃሪኦች ተጨምረዋል።';
+   else status.textContent='ተጨማሪ ቃሪኦች አልተገኙም፤ ኢንተርኔትን ያረጋግጡ።';
+  }catch(error){
+   console.warn('Additional reciters could not be loaded:',error);
+   status.textContent='ተጨማሪ ቃሪኦችን ለመጫን አልተቻለም። ኢንተርኔትን ያረጋግጡ።';
+  }
+ })();
  let s=1,a=1,playing=false;
- const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3';
+ const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3'||reciter.value.startsWith('mp3quran|');
  function pad(n){return String(n).padStart(3,'0');}
  function url(){
-  if(fullSurah())return 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/'+pad(s)+'.mp3';
+  if(reciter.value.startsWith('mp3quran|'))return (mp3QuranBases.get(reciter.value)||'')+pad(s)+'.mp3';
+  if(reciter.value==='abdulrasheed-sufi/r3')return 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/'+pad(s)+'.mp3';
   return 'https://everyayah.com/data/'+reciter.value+'/'+pad(s)+pad(a)+'.mp3';
  }
  function update(){
