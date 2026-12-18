@@ -690,7 +690,17 @@ html.zm-splash-seen #zmSplash{display:none}
   {match:/الحصري/,file:'Hussary.jpg',page:'https://commons.wikimedia.org/wiki/File:Hussary.jpg'},
   {match:/سعد الغامدي/,file:'Saad al Ghamdi.jpg',page:'https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg'},
   {match:/ياسر الدوسري/,file:'Yasser Al-Dosari (cropped).jpg',page:'https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari_(cropped).jpg'},
-  {match:/المنشاوي/,file:'Al-Minshawi 1954.jpg',page:'https://commons.wikimedia.org/wiki/File:Al-Minshawi_1954.jpg'}
+  {match:/المنشاوي/,file:'Al-Minshawi 1954.jpg',page:'https://commons.wikimedia.org/wiki/File:Al-Minshawi_1954.jpg'},
+  {match:/أحمد بن علي العجمي/,file:'Ahmad bin Ali Al-Ajmi.png',page:'https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al-Ajmi.png'},
+  {match:/علي الحذيفي/,file:'Huthaify.jpg',page:'https://commons.wikimedia.org/wiki/File:Huthaify.jpg'},
+  {match:/علي جابر/,file:'الشيخ علي جابر.png',page:'https://commons.wikimedia.org/wiki/File:الشيخ_علي_جابر.png'},
+  {match:/عبدالله عواد الجهني/,file:'Abdullah Al Juhany (Cropped).png',page:'https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png'},
+  {match:/عبدالله المطرود/,file:'Abdullah Al Matroud.jpg',page:'https://commons.wikimedia.org/wiki/File:Abdullah_Al_Matroud.jpg'},
+  {match:/محمد جبريل/,file:'Qari Muhammad Jebril, Ramadan 2019.png',page:'https://commons.wikimedia.org/wiki/File:Qari_Muhammad_Jebril,_Ramadan_2019.png'},
+  {match:/مصطفى إسماعيل/,file:'Mostafa Ismaeel.jpg',page:'https://commons.wikimedia.org/wiki/File:Mostafa_Ismaeel.jpg'},
+  {match:/ناصر القطامي/,file:'صورة شخصية الشيخ ناصر القطامي.jpg',page:'https://commons.wikimedia.org/wiki/File:صورة_شخصية_الشيخ_ناصر_القطامي.jpg'},
+  {match:/صلاح البدير/,file:'Salah Ibn Mohammed Al Budair.jpg',page:'https://commons.wikimedia.org/wiki/File:Salah_Ibn_Mohammed_Al_Budair.jpg'},
+  {match:/سعود الشريم/,file:'Saud Shuraim doing the Khutbah.png',page:'https://commons.wikimedia.org/wiki/File:Saud_Shuraim_doing_the_Khutbah.png'}
  ];
  const popularity=[
   'مشاري العفاسي','عبد الباسط','السديس','المعيقلي','الحصري','المنشاوي','سعد الغامدي','ياسر الدوسري',
@@ -722,6 +732,7 @@ html.zm-splash-seen #zmSplash{display:none}
    const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.name;copy.appendChild(title);
    const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.ar;copy.appendChild(arabic);
    if(item.options.length>1){const variants=document.createElement('span');variants.className='qari-card-credit';variants.textContent=item.options.length+' የድምፅ አማራጮች';copy.appendChild(variants);}
+   if(photo&&photo.page){const source=document.createElement('a');source.className='qari-card-credit';source.href=photo.page;source.target='_blank';source.rel='noopener noreferrer';source.textContent='የፎቶ ምንጭ';source.addEventListener('click',event=>event.stopPropagation());copy.appendChild(source);}
    button.appendChild(copy);
    const badge=document.createElement('span');badge.className='qari-card-rank';badge.textContent=String(index+1).padStart(2,'0');button.appendChild(badge);
    button.addEventListener('click',()=>{reciter.value=item.options[0].value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));});
