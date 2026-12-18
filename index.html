@@ -436,6 +436,66 @@ html.zm-splash-seen #zmSplash{display:none}
 :where(.arabic,[lang="ar"]){font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.9}
 [dir="ltr"],[lang="am"]{direction:ltr}
 </style>
+
+<style>
+/* ZULFIKAR MEDIA — premium home refresh */
+:root{--green:#09271f;--green2:#174b39;--gold:#d9bd7c;--cream:#f6f5ef}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",Arial,sans-serif;background:#f6f5ef;color:#20372f}
+header{position:sticky;top:0;z-index:1000;padding:12px clamp(16px,4vw,58px);gap:12px;background:rgba(7,29,23,.96);border-bottom:1px solid rgba(217,189,124,.35);box-shadow:0 8px 24px #071d1725;backdrop-filter:blur(14px)}
+.logo{font-size:clamp(18px,2vw,24px);letter-spacing:1.5px;text-shadow:0 2px 16px #d9bd7c25}
+nav{gap:8px 16px;align-items:center}
+nav a{padding:7px 9px;border-radius:20px;font-weight:600;transition:background .2s,color .2s}
+nav a:hover{background:#ffffff12;color:#e7ce96}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:490px;padding:78px 20px 88px;background:radial-gradient(ellipse at 50% 0%,#28674f 0%,transparent 54%),linear-gradient(135deg,#071e18 0%,#123d2e 52%,#09271f 100%)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;border:1px solid #d9bd7c24;transform:rotate(45deg);border-radius:34px;pointer-events:none}
+.hero:before{top:-245px;left:-150px;box-shadow:0 0 0 22px #d9bd7c08,0 0 0 45px #d9bd7c06}
+.hero:after{right:-170px;bottom:-270px;box-shadow:0 0 0 22px #d9bd7c08,0 0 0 45px #d9bd7c06}
+.hero .arabic{font-family:Georgia,serif;font-size:clamp(23px,3vw,31px);color:#e7cf98;letter-spacing:.4px}
+.hero h1{font-size:clamp(32px,6vw,54px);letter-spacing:clamp(1px,.5vw,4px);margin:10px auto 16px;text-shadow:0 5px 28px #0005}
+.hero p{max-width:720px;font-size:clamp(15px,2vw,18px);line-height:2;color:#edf2ed}
+.hero .btn{margin-top:25px;padding:14px 30px;border:1px solid #f0d99e;border-radius:30px;background:linear-gradient(135deg,#ead39b,#c6a55f);box-shadow:0 10px 28px #0003;transition:transform .2s,box-shadow .2s}
+.hero .btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0004}
+.app-install-bar{margin-top:25px}
+.section{padding:clamp(48px,6vw,76px) clamp(18px,6vw,7%)}
+.section-title{font-size:clamp(24px,3vw,32px);font-weight:850;letter-spacing:.1px}
+.subtitle{max-width:720px;margin:8px auto 28px;line-height:1.9}
+.search{border-radius:30px;box-shadow:0 5px 20px #102e2709;padding:15px 22px}
+.cards{gap:18px}
+.card{position:relative;overflow:hidden;border-radius:17px;padding:27px 20px 25px;border:1px solid #e1e7dd;box-shadow:0 7px 22px #102e2709;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#174b39,#d9bd7c,#174b39);opacity:.75}
+.card:hover{transform:translateY(-6px);border-color:#d4bd83;box-shadow:0 16px 32px #102e2718}
+.card .symbol{width:58px;height:58px;margin:0 auto 13px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#edf3ed,#f8f2df);font-size:29px}
+.card h3{font-weight:800}
+.card a{padding:7px 13px;border-radius:20px;background:#edf3ed}
+.card a:hover{background:#174b39;color:#fff}
+.zm-media-showcase,.video-heritage,.women-feature,.qari-section,.nahw-channel,.zm-news{border-radius:22px}
+.zm-media-showcase{margin:12px auto 24px;width:min(94%,1240px);overflow:hidden;box-shadow:0 16px 38px #102e2712}
+.zm-media-shell{padding:clamp(24px,4vw,44px)}
+.zm-media-tile{border-radius:17px;transition:transform .2s,box-shadow .2s}
+.zm-media-tile:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0002}
+.ibadah-tools .tool-card{border-radius:16px}
+.ibadah-tools .tool-card:focus-visible,.card a:focus-visible,nav a:focus-visible{outline:3px solid #bd9853;outline-offset:3px}
+.about{background:linear-gradient(180deg,#e9eee8,#f2f4ed)}
+.about p{line-height:2}
+.social{background:radial-gradient(ellipse at 50% 0%,#205541,#09271f 72%);border-top:1px solid #d9bd7c44}
+footer{border-top:1px solid #d9bd7c33}
+@media(max-width:760px){
+ header{position:relative;justify-content:center;padding:13px 12px}
+ header nav{width:100%;justify-content:center;gap:5px 7px}
+ header nav a{font-size:12px;padding:6px 8px;background:#ffffff08}
+ .hero{min-height:420px;padding:62px 18px 70px}
+ .hero p{max-width:560px}
+ .zm-media-showcase{width:calc(100% - 22px);border-radius:18px}
+}
+@media(max-width:420px){
+ .hero h1{letter-spacing:1px}
+ .hero .btn{width:min(100%,280px)}
+ .section{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
 </head>
 
 <body>
