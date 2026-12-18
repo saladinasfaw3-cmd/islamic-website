@@ -62,7 +62,8 @@ async function loadCompleteAdhkar(){
     }
     if(!recitations.length)continue;
     const recording=(variation.steps||[]).flatMap(x=>x.recordings||[])[0] || (variation.recordings||[])[0];
-    const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");\n    const am=recitations.map(x=>toAmharicLatin(x.latin)).filter(Boolean).join(" ؛ ");
+    const ar=recitations.map(x=>x.ar).filter(Boolean).join(" ؛ ");
+    const am=recitations.map(x=>toAmharicLatin(x.latin)).filter(Boolean).join(" ؛ ");
     const count=recitations.map(x=>x.times>1?x.times+" ጊዜ":"").filter(Boolean).join(" + ")||"1 ጊዜ";
     const existing=data.find(x=>(cat==="morning"&&x.id==="m"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":""))||(cat==="evening"&&x.id==="e"+(entry.sourceReference==="77"?"1":entry.sourceReference==="78"?"2":"")));
     const itemData={id:"od-"+entry.sourceReference+"-"+cat,cat,title:"ዝክር "+entry.sourceReference,ar,am:existing?.am||am||"የአነባበብ ጽሑፍ አልተገኘም።",count,ref:"ሒስኑል ሙስሊም "+entry.sourceReference,audioUrl:recording?.url||""}; expanded.push(itemData); if(variation.id==="standard")expanded.push({...itemData,id:itemData.id+"-evening",cat:"evening"});
