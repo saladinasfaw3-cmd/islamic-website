@@ -611,6 +611,7 @@ footer{border-top:1px solid #d9bd7c33}
   <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
  </audio>
  <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 አንቀፁን ያዳምጡ</button>
+ <button class="zm-splash-skip" id="zmSplashSkip" type="button">ወደ መነሻ ገጽ ይግቡ · Skip</button>
 </div>
 <header class="zm-main-header">
 <a class="logo zm-brand" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ">
@@ -618,7 +619,7 @@ footer{border-top:1px solid #d9bd7c33}
  <span><strong>ZULFIKAR MEDIA</strong><small>ISLAMIC KNOWLEDGE • MEDIA</small></span>
 </a>
 <nav class="zm-primary-nav" aria-label="ዋና ማውጫ">
- <a href="#lessons">ትምህርቶች</a><a href="#scholars-library">ዑለማዎች</a><a href="duas.html">ዱዓና አዝካር</a><a href="audio.html">ሚዲያ</a><a href="library.html">ቤተ መጻሕፍት</a><a href="search.html" class="zm-nav-search">⌕ ፈልግ</a>
+ <a href="#lessons">ትምህርቶች</a><a href="teachers.html">ዑለማዎች</a><a href="duas.html">ዱዓና አዝካር</a><a href="audio.html">ሚዲያ</a><a href="library.html">ቤተ መጻሕፍት</a><a href="search.html" class="zm-nav-search">⌕ ፈልግ</a>
 </nav>
 <div class="zm-header-actions"><a class="zm-language-link" href="ar/" lang="ar" dir="rtl">العربية</a><a class="zm-admin-entry" href="admin.html" aria-label="የአስተዳዳሪ መግቢያ" title="የአስተዳዳሪ መግቢያ">አድሚን</a></div>
 </header>
@@ -1269,6 +1270,7 @@ if ("serviceWorker" in navigator) {
  const splash=document.getElementById('zmSplash');
  const audio=document.getElementById('zmOpeningQuran');
  const listen=document.getElementById('zmSplashListen');
+ const skip=document.getElementById('zmSplashSkip');
  if(!audio||!splash)return;
  let closed=false;
  function closeSplash(){
@@ -1330,17 +1332,14 @@ if ("serviceWorker" in navigator) {
  }
  audio.addEventListener('ended',announceBrand,{once:true});
  audio.addEventListener('error',()=>{
-  if(listen)listen.textContent='ድምፁ አልተጫነም — እንደገና ይሞክሩ';
+  if(listen)listen.textContent='ድምፁ አልተጫነም';
+  closeSplash();
  });
- function playRecitation(){
-  audio.play().then(()=>{
-   if(listen)listen.textContent='♪ ቁርኣኑ እየተነበበ ነው';
-  }).catch(()=>{
-   if(listen)listen.textContent='🔊 አንቀፁን ያዳምጡ';
-  });
  }
  if(listen)listen.addEventListener('click',playRecitation);
- // Attempt autoplay; if blocked, the user can start it with the listen button.
+ if(skip)skip.addEventListener('click',()=>{audio.pause();if(window.speechSynthesis)window.speechSynthesis.cancel();closeSplash();});
+ // Never let the intro prevent access to the homepage if media stalls or autoplay is blocked.
+ window.setTimeout(closeSplash,12000);
  playRecitation();
 })();;;
 </script>
