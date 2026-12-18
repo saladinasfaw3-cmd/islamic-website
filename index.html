@@ -537,6 +537,27 @@ footer{border-top:1px solid #d9bd7c33}
 @media(max-width:600px){.zm-main-header{padding:11px 13px;gap:8px}.zm-brand img{width:37px;height:37px}.zm-brand strong{font-size:15px}.zm-brand small{font-size:8px;letter-spacing:.8px}.zm-primary-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:17px;padding:9px 2px 7px}.zm-primary-nav::-webkit-scrollbar{display:none}.zm-primary-nav a{font-size:12px}.zm-header-actions{gap:9px}.zm-language-link{font-size:12px}.zm-admin-entry{padding:6px 9px;font-size:11px}.zm-hero{padding:58px 17px 62px}.zm-hero h1{font-size:clamp(30px,9vw,42px);letter-spacing:1px}.zm-hero .zm-hero-am{font-size:15px;line-height:1.95}.zm-hero .zm-hero-ar{font-size:15px}.zm-hero-actions{display:grid;grid-template-columns:1fr;width:min(100%,360px);margin:22px auto 0}.zm-hero-actions a{width:100%}.zm-hero-trust{gap:8px 13px;font-size:11px;margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.zm-hero-secondary:hover{transform:none}}
 </style>
+<style id="zm-subjects-v2">
+.zm-subjects{position:relative;background:linear-gradient(180deg,#f6f7f2 0%,#fff 100%);padding:76px clamp(18px,6vw,82px) 82px;border-top:1px solid #e5e9df;border-bottom:1px solid #e5e9df}
+.zm-subjects .zm-section-heading{max-width:760px;margin:0 auto 30px;text-align:center}
+.zm-section-kicker{display:inline-block;margin-bottom:11px;color:#9a7a3d;font-size:10px;font-weight:850;letter-spacing:2px}
+.zm-subjects .section-title{margin:0 0 10px;color:#153d31;font-size:clamp(25px,3.2vw,34px);line-height:1.5}
+.zm-subjects .subtitle{max-width:650px;margin:0 auto;color:#68766e;font-size:15px;line-height:1.9}
+.zm-subjects .search{max-width:620px;margin:25px auto 30px;padding:14px 19px;border:1px solid #dce3da;border-radius:13px;background:#fff;box-shadow:0 5px 18px #173c3010}
+.zm-subjects .search:focus{border-color:#9a7a3d;box-shadow:0 0 0 3px #c9ad6b30}
+.zm-subjects .cards{max-width:1120px;margin:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.zm-subjects .card{position:relative;display:flex;min-height:224px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px 20px 20px;border:1px solid #e2e8df;border-radius:16px;background:linear-gradient(150deg,#fff,#fbfcf8);box-shadow:0 5px 18px #102e2709;transition:transform .22s,border-color .22s,box-shadow .22s}
+.zm-subjects .card:hover{transform:translateY(-4px);border-color:#c8b17a;box-shadow:0 13px 28px #102e2715}
+.zm-subjects .card .symbol{display:grid;place-items:center;width:46px;height:46px;margin:0 0 16px;border-radius:13px;background:#edf3ed;color:#a17e3e;font-size:24px}
+.zm-subjects .card h3{margin:0 0 7px;color:#173e32;font-size:19px;line-height:1.5}
+.zm-subjects .card p{margin:0 0 5px;color:#68766e;font-size:13px;line-height:1.75}
+.zm-subjects .card .category-arabic{margin-top:2px;color:#8b754c;font-size:17px;line-height:1.8}
+.zm-subjects .card a{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:15px;color:#88682f;font-size:13px;font-weight:800}
+.zm-subjects .card a:hover{color:#153d31}
+.zm-subjects .search-status{min-height:1.4em;color:#65766b;font-size:13px}
+@media(max-width:900px){.zm-subjects .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.zm-subjects{padding:54px 16px 60px}.zm-subjects .cards{gap:11px}.zm-subjects .card{min-height:210px;padding:17px 14px;border-radius:13px}.zm-subjects .card .symbol{width:40px;height:40px;margin-bottom:12px;font-size:21px}.zm-subjects .card h3{font-size:16px}.zm-subjects .card p{font-size:12px}.zm-subjects .card .category-arabic{font-size:15px}.zm-subjects .card a{font-size:12px}.zm-subjects .subtitle{font-size:14px}}
+</style>
 </head>
 
 <body>
@@ -617,9 +638,12 @@ footer{border-top:1px solid #d9bd7c33}
  </div>
 </section>
 
-<section class="section" id="lessons">
-<h2 class="section-title">የእስላማዊ ትምህርት ዘርፎች</h2>
-<p class="subtitle">የሚፈልጉትን ዘርፍ በአማርኛ ወይም በዓረብኛ ይፈልጉና ይምረጡ</p>
+<section class="section zm-subjects" id="lessons">
+<div class="zm-section-heading">
+ <span class="zm-section-kicker">A STRUCTURED PATH TO KNOWLEDGE</span>
+ <h2 class="section-title">የእስላማዊ ትምህርት ዘርፎች</h2>
+ <p class="subtitle">ከመሠረታዊ እውቀት እስከ ጥልቅ የኪታብ ጥናት፤ የሚፈልጉትን ዘርፍ ይምረጡና ደርሶቹን ይከታተሉ።</p>
+</div>
 <input class="search" id="search" aria-label="የትምህርት ዘርፍ ፍለጋ" placeholder="🔍 ሐዲስ / الحديث / ፊቅህ / الفقه..." type="search" oninput="filterLessons()">
 <p class="search-status" id="homeSearchStatus" aria-live="polite"></p>
 
