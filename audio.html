@@ -61,8 +61,9 @@ audio,video{display:block;width:100%;margin-top:12px;border-radius:10px}
 <script>
 (()=>{"use strict";
 const config={apiKey:"AIzaSyANF3TF_G_Kq9KvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
-if(!firebase.apps.length)firebase.initializeApp(config);
 const root=document.getElementById("mediaList"),buttons=[...document.querySelectorAll("[data-filter]")];
+if(!window.firebase){root.className="empty";root.textContent="የሚዲያ አገልግሎቱን ማግኘት አልተቻለም። ኢንተርኔትዎን ያረጋግጡና ገጹን ያድሱ።";return;}
+try{if(!firebase.apps.length)firebase.initializeApp(config);}catch(error){console.error("Firebase initialization failed:",error);root.className="empty";root.textContent="የሚዲያ አገልግሎቱ ለጊዜው አልተከፈተም። ገጹን እንደገና ያድሱ።";return;}
 root.setAttribute("aria-busy","true");
 let cards=[],activeFilter="all";
 const make=(tag,value)=>{const n=document.createElement(tag);n.textContent=value||"";return n;};
