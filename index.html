@@ -750,32 +750,12 @@ html.zm-splash-seen #zmSplash{display:none}
  (async function addMoreReciters(){
   if(!gallery)return;
   try{
-   const responses=await Promise.all([
-    fetch('https://www.mp3quran.net/api/v3/reciters?language=eng'),
-    fetch('https://www.mp3quran.net/api/v3/reciters?language=ar')
-   ]);
-   if(responses.some(r=>!r.ok))throw new Error('Reciter catalogue unavailable');
-   const [enData,arData]=await Promise.all(responses.map(r=>r.json()));
-   const arById=new Map((arData.reciters||[]).map(x=>[String(x.id),x]));
+   const response=await fetch('https://api.mp3quran.net/v4/reciters?all=true&include=recitations&locale=en');
+   if(!response.ok)throw new Error('MP3Quran catalogue HTTP '+response.status);
+   const payload=await response.json();
+   const reciters=Array.isArray(payload.data)?payload.data:[];
    const normalize=v=>(v||'').toString().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9\\u0600-\\u06ff]/gi,'').toLowerCase();
    const existing=Array.from(reciter.options).map(o=>normalize(o.textContent+' '+o.value));
-   const seen=new Set();
-   // Merge English and Arabic catalogues; some reciters exist in only one language endpoint.
-   const allById=new Map();
-   for(const x of [...(enData.reciters||[]),...(arData.reciters||[])]) {
-    const key=String(x.id);
-    const prior=allById.get(key)||{};
-    allById.set(key,{...prior,...x,
-     name:(prior.name&&/[a-z]/i.test(prior.name)?prior.name:x.name)||prior.name||'',
-     moshaf:(Array.isArray(x.moshaf)&&x.moshaf.length?x.moshaf:prior.moshaf)||[]});
-   }
-   const candidates=Array.from(allById.values()).map(x=>{
-    const ar=arById.get(String(x.id));
-    const reads=Array.isArray(x.moshaf)?x.moshaf:[];
-    const read=reads.find(m=>Number(m.surah_total)>=114&&/hafs|عاصم/i.test(m.name||''))||reads.find(m=>Number(m.surah_total)>=114);
-    return {id:x.id,latin:x.name||ar?.name||'',arabic:ar?.name||'',read};
-   }).filter(x=>x.read&&x.read.server&&(x.latin||x.arabic));
-   // Prioritize the additional reciters specifically requested by the site owner.
    const requestedNames=[
     'muhammadrifaat','idreesabkar','idrisabkar','bandarbaleela','khalidaljalil',
     'wadeealyamani','wadiyemeni','islamsobhi','hazzaalbalushi','mansouralsalimi',
@@ -796,6 +776,14 @@ html.zm-splash-seen #zmSplash{display:none}
     'abdulbarialthubaiti','hussainalialsheikh','ahmedbentalibhamed',
     'yasseralfailakawi','muzammilhasballah','tahaaljunayd','fatihseferagic'
    ].map(normalize);
+   const candidates=[];
+   for(const person of reciters){
+    const reads=Array.isArray(person.recitations)?person.recitations:[];
+    const read=reads.find(x=>x.coverage?.complete===true)||
+      reads.find(x=>Array.isArray(x.coverage?.surahs)&&x.coverage.surahs.length===114);
+    if(!read||!read.audio?.base||!read.code)continue;
+    candidates.push({code:read.code,latin:person.name_latin||person.name||'',arabic:person.name||'',base:read.audio.base});
+   }
    const matchRequested=item=>{
     const name=normalize(item.latin+' '+item.arabic);
     return requestedNames.findIndex(alias=>alias&&name.includes(alias));
@@ -804,46 +792,39 @@ html.zm-splash-seen #zmSplash{display:none}
     const ai=matchRequested(a),bi=matchRequested(b);
     return (ai<0?999:ai)-(bi<0?999:bi);
    });
-   let added=0;
+   let added=0;const seen=new Set();
    for(const item of candidates){
-    if(added>=70)break;
+    if(added>=100)break;
     const key=normalize(item.arabic||item.latin);
-    if(!key||seen.has(key))continue;
-    seen.add(key);
+    if(!key||seen.has(key))continue;seen.add(key);
     if(existing.some(x=>x.includes(key)||key.includes(x)&&x.length>5))continue;
     const slug=normalize(item.latin);
     if(existing.some(x=>slug&&x.includes(slug)&&slug.length>7))continue;
-    const value='mp3quran|'+item.id;
-    const option=document.createElement('option');
-    option.value=value;
-    option.textContent=item.latin+' · '+(item.arabic||'قارئ القرآن');
-    reciter.appendChild(option);
-    mp3QuranBases.set(value,item.read.server.endsWith('/')?item.read.server:item.read.server+'/');
-    const button=document.createElement('button');
-    button.type='button';button.className='qari-card';button.dataset.qari=value;button.setAttribute('aria-pressed','false');
+    const value='mp3quran|'+item.code;
+    const option=document.createElement('option');option.value=value;
+    option.textContent=item.latin+' · '+(item.arabic||'قارئ القرآن');reciter.appendChild(option);
+    mp3QuranBases.set(value,item.base.endsWith('/')?item.base:item.base+'/');
+    const button=document.createElement('button');button.type='button';button.className='qari-card';
+    button.dataset.qari=value;button.setAttribute('aria-pressed','false');
     const portrait=document.createElement('span');portrait.className='qari-card-photo qari-card-placeholder';portrait.textContent='۞';button.appendChild(portrait);
     const copy=document.createElement('span');copy.className='qari-card-copy';
     const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.latin;copy.appendChild(title);
     const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.arabic||'قارئ القرآن';copy.appendChild(arabic);
-    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='MP3Quran';copy.appendChild(credit);
-    button.appendChild(copy);
+    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='MP3Quran';copy.appendChild(credit);button.appendChild(copy);
     const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(ordered.length+added+1).padStart(2,'0');button.appendChild(rank);
     button.addEventListener('click',()=>{
      if(panel)gallery.insertBefore(panel,button.nextSibling);
      reciter.value=value;reciter.dispatchEvent(new Event('change'));
      gallery.querySelectorAll('.qari-card').forEach(card=>card.setAttribute('aria-pressed',String(card===button)));
     });
-    gallery.appendChild(button);
-    existing.push(normalize(item.latin+' '+item.arabic+' '+value));
-    added++;
+    gallery.appendChild(button);existing.push(normalize(item.latin+' '+item.arabic+' '+value));added++;
    }
-   if(added)status.textContent=added+' ተጨማሪ ቃሪኦች ተጨምረዋል።';
-   else status.textContent='ተጨማሪ ቃሪኦች አልተገኙም፤ ኢንተርኔትን ያረጋግጡ።';
+   status.textContent=added?added+' ተጨማሪ ቃሪኦች ተጨምረዋል።':'ከዚህ ምንጭ ሙሉ ቁርአን ያላቸው አዳዲስ ቃሪኦች አልተገኙም።';
   }catch(error){
    console.warn('Additional reciters could not be loaded:',error);
-   status.textContent='ተጨማሪ ቃሪኦችን ለመጫን አልተቻለም። ኢንተርኔትን ያረጋግጡ።';
+   status.textContent='ተጨማሪ ቃሪኦችን ለመጫን አልተቻለም። '+(error.message||'ኢንተርኔትን ያረጋግጡ።');
   }
- })();
+ })();;
  let s=1,a=1,playing=false;
  const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3'||reciter.value.startsWith('mp3quran|');
  function pad(n){return String(n).padStart(3,'0');}
