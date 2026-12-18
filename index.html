@@ -766,9 +766,38 @@ html.zm-splash-seen #zmSplash{display:none}
     const read=reads.find(m=>Number(m.surah_total)>=114&&/hafs|عاصم/i.test(m.name||''))||reads.find(m=>Number(m.surah_total)>=114);
     return {id:x.id,latin:x.name||'',arabic:ar?.name||'',read};
    }).filter(x=>x.read&&x.read.server&&x.latin);
+   // Prioritize the additional reciters specifically requested by the site owner.
+   const requestedNames=[
+    'muhammadrifaat','idreesabkar','idrisabkar','bandarbaleela','khalidaljalil',
+    'wadeealyamani','wadiyemeni','islamsobhi','hazzaalbalushi','mansouralsalimi',
+    'raadalkurdi','muhammadal luhaydan','muhammadal luhidan','abdullahkamil',
+    'muhammadhassan','tawfiqalsayegh','omaralqazabri','oyoonalkushi',
+    'nourinmuhammadsiddiq','noorainmuhammadsiddiq','alfatihmuhammadzubair',
+    'alzainmuhammadahmed','siddiqahmadhamdoun','ahmedaltarabulsi',
+    'zakidaghestani','abdulhadikanakari','sherzadabdulrahmantahir',
+    'ahmedalhawashi','muhammadalbarak','yasseralmazroui','fahadalkandari',
+    'muhammadal arifi','salmanalotaibi','abdulwalialarkani','nabilalrifai',
+    'jibreelwahab','abdulrahmanalossi','bishaalrifai','abdulmajeed alarkani',
+    'yusufbinnoahmad','kamilyusufalbahtimi','abdulfattah alshashai',
+    'raghibmustafaghalwash','muhammadallaithi','hamdialzamil',
+    'abdulazizalzahrani','mustafalahouni','alialbarrak','abdullahkhayyat',
+    'muhammadbinsulaimanalmuhaisini','yusufalshuwai','hassansaleh',
+    'ahmadsaber','muhammadimran','abdulrahmanalmajid','usamakhayyat',
+    'faisalghazzawi','hashimalsaqqaf','ibrahimaljibrin',
+    'abdulbarialthubaiti','hussainalialsheikh','ahmedbentalibhamed',
+    'yasseralfailakawi','muzammilhasballah','tahaaljunayd','fatihseferagic'
+   ].map(normalize);
+   const matchRequested=item=>{
+    const name=normalize(item.latin+' '+item.arabic);
+    return requestedNames.findIndex(alias=>alias&&name.includes(alias));
+   };
+   candidates.sort((a,b)=>{
+    const ai=matchRequested(a),bi=matchRequested(b);
+    return (ai<0?999:ai)-(bi<0?999:bi);
+   });
    let added=0;
    for(const item of candidates){
-    if(added>=50)break;
+    if(added>=70)break;
     const key=normalize(item.arabic||item.latin);
     if(!key||seen.has(key))continue;
     seen.add(key);
