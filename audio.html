@@ -62,6 +62,7 @@ audio,video{display:block;width:100%;margin-top:12px;border-radius:10px}
 const config={apiKey:"AIzaSyANF3TF_G_Kq9KvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
 if(!firebase.apps.length)firebase.initializeApp(config);
 const root=document.getElementById("mediaList"),buttons=[...document.querySelectorAll("[data-filter]")];
+root.setAttribute("aria-busy","true");
 let cards=[],activeFilter="all";
 const make=(tag,value)=>{const n=document.createElement(tag);n.textContent=value||"";return n;};
 function render(){
@@ -84,12 +85,13 @@ function render(){
 }
 buttons.forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;render();}));
 firebase.firestore().collection("media001").get().then(s=>{
+ root.setAttribute("aria-busy","false");root.className="";
  cards=s.docs.map(x=>x.data()).filter(d=>d.url&&d.title&&["audio","image","video"].includes(d.type)).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
  document.getElementById("audioCount").textContent=cards.filter(x=>x.type==="audio").length;
  document.getElementById("imageCount").textContent=cards.filter(x=>x.type==="image").length;
  document.getElementById("videoCount").textContent=cards.filter(x=>x.type==="video").length;
  render();
-}).catch(e=>{root.className="empty";root.textContent="ሚዲያዎችን ማምጣት አልተቻለም። "+e.message;});
+}).catch(e=>{console.error("ZULFIKAR MEDIA media loading failed:",e);root.setAttribute("aria-busy","false");root.className="empty";root.replaceChildren();const msg=document.createElement("p");msg.textContent="ሚዲያዎችን መጫን አልተሳካም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።";const retry=document.createElement("button");retry.type="button";retry.textContent="እንደገና ሞክር";retry.addEventListener("click",()=>location.reload());root.append(msg,retry);});
 })();
 </script>
 </body>
