@@ -785,7 +785,7 @@ footer{border-top:1px solid #d9bd7c33}
 <section class="qari-section" id="quran-recitation" aria-labelledby="qari-title">
  <div class="qari-wrap">
   <div class="qari-head"><span class="qari-kicker">تِلَاوَاتٌ خَاشِعَةٌ · የቁርአን ንባቦች</span><h2 class="qari-title" id="qari-title">የቁርአን ቃሪኦች ድምፅ</h2><p class="qari-subtitle">የሚወዱትን ቃሪ እና ሱራ ይምረጡ፤ ቁርአንን በቀጥታ በድረገፃችን ያዳምጡ።</p></div>
-  <div class="qari-gallery-head"><strong>🌙 ቃሪኦችን ይምረጡ</strong><span>በታዋቂነት ቅደም ተከተል</span></div>
+  <div class="qari-gallery-head"><strong>🌙 ቃሪኦችን ይምረጡ</strong><span id="qariGalleryCount" aria-live="polite">ቃሪኦች በመጫን ላይ…</span></div>
   <div class="qari-gallery" id="qariGallery" aria-label="የቁርአን ቃሪኦች"></div>
   <div class="qari-gallery-more-wrap"><button type="button" class="qari-gallery-more" id="qariGalleryMore" aria-expanded="false">ሁሉንም ቃሪኦች ይመልከቱ · See all reciters</button></div>
   <div class="qari-panel">
@@ -870,6 +870,8 @@ footer{border-top:1px solid #d9bd7c33}
  const gallery=document.getElementById('qariGallery');
  const panel=document.querySelector('.qari-panel');
  const galleryMore=document.getElementById('qariGalleryMore');
+ const galleryCount=document.getElementById('qariGalleryCount');
+ const updateGalleryCount=()=>{if(galleryCount&&gallery)galleryCount.textContent=gallery.querySelectorAll('.qari-card').length+' ቃሪኦች ይገኛሉ';};
  if(gallery&&galleryMore){galleryMore.addEventListener('click',()=>{const expanded=gallery.classList.toggle('expanded');galleryMore.setAttribute('aria-expanded',String(expanded));galleryMore.textContent=expanded?'ያነሱትን ይመልከቱ · Show less':'ሁሉንም ቃሪኦች ይመልከቱ · See all reciters';if(!expanded)gallery.scrollIntoView({behavior:'smooth',block:'start'});});}
  const photoSources=[
   {match:/مشاري العفاسي/,file:'Мишари Рашид.jpg',page:'https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg'},
@@ -933,6 +935,7 @@ footer{border-top:1px solid #d9bd7c33}
    gallery.appendChild(button);
   });
   const first=gallery.querySelector('.qari-card');if(first){first.setAttribute('aria-pressed','true');if(panel)gallery.insertBefore(panel,first.nextSibling);}
+  updateGalleryCount();
  }
  const mp3QuranBases = new Map();
  // Add up to 50 additional distinct reciters from the public MP3Quran catalogue.
@@ -1009,6 +1012,7 @@ footer{border-top:1px solid #d9bd7c33}
     });
     gallery.appendChild(button);existing.push(normalize(item.latin+' '+item.arabic+' '+value));added++;
    }
+   updateGalleryCount();
    status.textContent=added?added+' ተጨማሪ ቃሪኦች ተጨምረዋል።':'ከዚህ ምንጭ ሙሉ ቁርአን ያላቸው አዳዲስ ቃሪኦች አልተገኙም።';
   }catch(error){
    console.warn('Additional reciters could not be loaded:',error);
