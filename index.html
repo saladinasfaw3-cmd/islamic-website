@@ -516,6 +516,27 @@ footer{border-top:1px solid #d9bd7c33}
 .dua-home-caption{margin-top:12px;color:#e6d6ae;font-size:12px;letter-spacing:1px}
 @media(max-width:700px){.dua-home-feature{padding:22px 13px 30px}.dua-home-inner{grid-template-columns:1fr;gap:14px;padding:25px 22px;border-radius:20px}.dua-home-art{min-height:145px;grid-row:1}.dua-home-orb{width:145px}.dua-home-caption{margin-top:8px}.dua-home-copy h2{font-size:26px}.dua-home-copy p{font-size:14px}}
 </style>
+<style id="zm-homepage-v2">
+.zm-main-header{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:13px clamp(18px,5vw,72px);background:linear-gradient(110deg,#091f19,#123c30 65%,#0b2a21);border-bottom:1px solid rgba(217,189,124,.34);box-shadow:0 8px 24px rgba(7,29,22,.16)}
+.zm-brand{display:flex;align-items:center;gap:11px;min-width:0;color:#f5e6bd;text-decoration:none}
+.zm-brand img{width:42px;height:42px;object-fit:cover;border:1px solid rgba(217,189,124,.7);border-radius:12px;box-shadow:0 3px 12px #0003}
+.zm-brand span{display:flex;flex-direction:column;gap:1px}.zm-brand strong{font-size:17px;line-height:1.25;letter-spacing:1.1px}.zm-brand small{font-size:9px;letter-spacing:1.2px;color:#c5d4ca;white-space:nowrap}
+.zm-primary-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.7vw,24px);min-width:0}
+.zm-primary-nav a,.zm-language-link{color:#f2f5ef;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
+.zm-primary-nav a:hover,.zm-language-link:hover{color:#e4c47b}.zm-primary-nav .zm-nav-search{padding:7px 13px;border:1px solid #d9bd7c80;border-radius:30px;color:#f3dfad}
+.zm-header-actions{display:flex;align-items:center;gap:12px}.zm-admin-entry{padding:7px 11px;border-radius:25px}
+.zm-hero{padding:clamp(66px,8vw,104px) 20px clamp(58px,7vw,82px)}.zm-hero-inner{max-width:900px;margin:auto}
+.zm-hero-kicker{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:18px;color:#e5ce94;font-size:11px;font-weight:800;letter-spacing:2px}.zm-hero-kicker span{width:28px;height:1px;background:#d9bd7c}
+.zm-hero .arabic{font-size:clamp(23px,3vw,30px);margin-bottom:14px;line-height:1.9}.zm-hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:clamp(1px,.45vw,4px);margin:0 0 16px}
+.zm-hero .zm-hero-am{max-width:720px;margin:0 auto;color:#f0f3ed;font-size:clamp(16px,2vw,19px);line-height:2}.zm-hero .zm-hero-ar{margin:10px auto 0;color:#d9c99f;font-size:17px;line-height:2}
+.zm-hero-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:25px}.zm-hero-actions .btn{margin:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px}
+.zm-hero-primary{background:linear-gradient(135deg,#ead49d,#d4b66f);border:1px solid #f5e4b9}.zm-hero-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border:1px solid rgba(238,220,174,.65);border-radius:999px;color:#f6edda;text-decoration:none;font-weight:750;background:rgba(255,255,255,.055)}
+.zm-hero-secondary:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}.zm-hero-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 22px;margin-top:30px;color:#dce7df;font-size:12px}.zm-hero-trust span{white-space:nowrap}
+.zm-main-header a:focus-visible,.zm-hero a:focus-visible{outline:3px solid #f0d99f;outline-offset:4px}
+@media(max-width:1000px){.zm-main-header{grid-template-columns:1fr auto;gap:10px 16px}.zm-primary-nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap;padding:4px 0 2px}.zm-header-actions{grid-column:2;grid-row:1}.zm-brand{grid-column:1;grid-row:1}}
+@media(max-width:600px){.zm-main-header{padding:11px 13px;gap:8px}.zm-brand img{width:37px;height:37px}.zm-brand strong{font-size:15px}.zm-brand small{font-size:8px;letter-spacing:.8px}.zm-primary-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:17px;padding:9px 2px 7px}.zm-primary-nav::-webkit-scrollbar{display:none}.zm-primary-nav a{font-size:12px}.zm-header-actions{gap:9px}.zm-language-link{font-size:12px}.zm-admin-entry{padding:6px 9px;font-size:11px}.zm-hero{padding:58px 17px 62px}.zm-hero h1{font-size:clamp(30px,9vw,42px);letter-spacing:1px}.zm-hero .zm-hero-am{font-size:15px;line-height:1.95}.zm-hero .zm-hero-ar{font-size:15px}.zm-hero-actions{display:grid;grid-template-columns:1fr;width:min(100%,360px);margin:22px auto 0}.zm-hero-actions a{width:100%}.zm-hero-trust{gap:8px 13px;font-size:11px;margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.zm-hero-secondary:hover{transform:none}}
+</style>
 </head>
 
 <body>
@@ -539,20 +560,27 @@ footer{border-top:1px solid #d9bd7c33}
  </audio>
  <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 አንቀፁን ያዳምጡ</button>
 </div>
-<header>
-<a class="logo" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ" style="text-decoration:none">ZULFIKAR MEDIA</a>
-<a class="zm-admin-entry" href="admin.html" aria-label="የአስተዳዳሪ መግቢያ" title="የአስተዳዳሪ መግቢያ">🔑 <span>አድሚን</span></a>
-<nav aria-label="ዋና ማውጫ">
-<a href="#home">መነሻ</a><a href="ar/">العربية</a><a href="#scholars-library">የዑለማዎች ደርሶች</a><a href="teachers.html">የመምህራን ደርሶች</a><a href="videos.html">የቪድዮ ማዕከል</a><a href="audio.html">የሚዲያ ማዕከል</a><a href="search.html">🔎 ሁሉንም ፈልግ</a><a href="learning-path.html">የጀማሪ መንገድ</a><a href="#lessons">የትምህርት ዘርፎች</a><a href="#about">ስለ መድረኩ</a><a href="#contact">አግኙን</a>
+<header class="zm-main-header">
+<a class="logo zm-brand" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ">
+ <img src="zulfikar-logo-128.jpg?v=4" alt="" width="42" height="42">
+ <span><strong>ZULFIKAR MEDIA</strong><small>ISLAMIC KNOWLEDGE • MEDIA</small></span>
+</a>
+<nav class="zm-primary-nav" aria-label="ዋና ማውጫ">
+ <a href="#lessons">ትምህርቶች</a><a href="#scholars-library">ዑለማዎች</a><a href="duas.html">ዱዓና አዝካር</a><a href="audio.html">ሚዲያ</a><a href="library.html">ቤተ መጻሕፍት</a><a href="search.html" class="zm-nav-search">⌕ ፈልግ</a>
 </nav>
+<div class="zm-header-actions"><a class="zm-language-link" href="ar/" lang="ar" dir="rtl">العربية</a><a class="zm-admin-entry" href="admin.html" aria-label="የአስተዳዳሪ መግቢያ" title="የአስተዳዳሪ መግቢያ">አድሚን</a></div>
 </header>
 
-<section class="hero" id="home">
-<div class="arabic" lang="ar" dir="rtl">منصة العلم الشرعي والدعوة</div>
-<h1>ZULFIKAR MEDIA</h1>
-<p>መሠረታዊና ጥልቅ የእስልምና እውቀትን፣ የዑለማዎችን ትምህርቶችና ጠቃሚ ደርሶችን በቀላሉ ለማግኘት የተዘጋጀ መድረክ።</p>
-<p dir="rtl" lang="ar">منارة لنشر العلم الشرعي والدعوة إلى الله على منهج أهل السنة والجماعة</p>
-<a href="#lessons" class="btn">ደርሶችን ይመልከቱ ←</a>
+<section class="hero zm-hero" id="home">
+<div class="zm-hero-inner">
+ <div class="zm-hero-kicker"><span></span> YOUR GATEWAY TO ISLAMIC KNOWLEDGE</div>
+ <div class="arabic" lang="ar" dir="rtl">منصة للعلم الشرعي والدعوة إلى الله</div>
+ <h1>ZULFIKAR MEDIA</h1>
+ <p class="zm-hero-am">የእስልምና እውቀትን በተደራጀ መልኩ ይማሩ፤ የዑለማዎችን ደርሶች፣ የኪታብ ትምህርቶችን፣ የቁርኣን ንባቦችንና ጠቃሚ ሚዲያዎችን በአንድ ቦታ ያግኙ።</p>
+ <p class="zm-hero-ar" dir="rtl" lang="ar">رحلتك إلى العلم الشرعي تبدأ من هنا</p>
+ <div class="zm-hero-actions"><a href="learning-path.html" class="btn zm-hero-primary">እውቀትን መማር ይጀምሩ <span aria-hidden="true">←</span></a><a href="duas.html" class="zm-hero-secondary">ዱዓና አዝካር <span aria-hidden="true">↗</span></a></div>
+ <div class="zm-hero-trust"><span>📚 የተደራጁ ደርሶች</span><span>🎧 የድምፅ ትምህርቶች</span><span>🌙 የዕለት ዚክሮች</span></div>
+</div>
 </section>
 
 <div class="app-install-bar" role="region" aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
