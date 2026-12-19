@@ -609,7 +609,7 @@ footer{border-top:1px solid #d9bd7c33}
   <div class="zm-splash-line" aria-hidden="true"></div>
   <p style="margin-top:15px;color:rgba(246,240,220,.68);font-size:12px;letter-spacing:1px">WELCOME · مرحباً بكم</p>
  </div>
- <audio id="zmOpeningQuran" preload="auto" playsinline>
+ <audio id="zmOpeningQuran" preload="auto" autoplay playsinline>
   <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
  </audio>
  <p id="zmSplashPrompt" class="zm-splash-prompt" role="status">የቁርአን አያውን ለማዳመጥ ስክሪኑን አንድ ጊዜ ይንኩ።</p>
@@ -1429,7 +1429,7 @@ if ("serviceWorker" in navigator) {
  if(!splash)return;
  const audio=document.getElementById('zmOpeningQuran');
  const prompt=document.getElementById('zmSplashPrompt');
- let closed=false,started=false;
+ let closed=false,started=false,attemptPending=false;
  function closeSplash(){
   if(closed)return;
   closed=true;
@@ -1437,20 +1437,35 @@ if ("serviceWorker" in navigator) {
   window.setTimeout(()=>splash.remove(),700);
  }
  function playRecitation(){
-  if(!audio)return;
-  if(started&&!audio.paused)return;
+  if(!audio||started||attemptPending||!audio.paused)return;
+  attemptPending=true;
   const result=audio.play();
   if(result&&typeof result.then==='function'){
-   result.then(()=>{started=true;if(prompt)prompt.textContent='የቁርአን አያው እየተነበበ ነው…';})
-    .catch(()=>{started=false;if(prompt)prompt.textContent='ድምፁ እንዲጀምር ስክሪኑን እንደገና ይንኩ።';});
-  }else{started=true;}
+   result.then(()=>{
+    started=true;
+    if(prompt)prompt.textContent='የቁርአን አያው እየተነበበ ነው…';
+   }).catch(()=>{
+    started=false;
+    if(prompt)prompt.textContent='የስልክ አሳሹ ያለ ንክኪ ድምፅ መጀመርን ከከለከለ፣ አንድ ጊዜ ይንኩ።';
+   }).finally(()=>{attemptPending=false;});
+  }else{
+   started=true;
+   attemptPending=false;
+  }
  }
  if(audio){
   audio.addEventListener('ended',closeSplash,{once:true});
-  audio.addEventListener('error',()=>{if(prompt)prompt.textContent='የድምፅ ግንኙነት ችግር አለ። እባክዎ ገጹን እንደገና ይክፈቱ።';});
+  audio.addEventListener('error',()=>{
+   if(prompt)prompt.textContent='የድምፅ ግንኙነት ችግር አለ። እባክዎ ገጹን እንደገና ይክፈቱ።';
+  });
+  audio.addEventListener('canplay',playRecitation,{once:true});
+  audio.addEventListener('loadeddata',playRecitation,{once:true});
+  audio.load();
  }
  splash.addEventListener('click',playRecitation);
- document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!closed)playRecitation();}});
+ document.addEventListener('keydown',e=>{
+  if(!closed&&(e.key==='Enter'||e.key===' '))playRecitation();
+ });
  playRecitation();
 })();</script>
 
