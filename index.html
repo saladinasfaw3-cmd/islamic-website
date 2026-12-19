@@ -1429,6 +1429,8 @@ if ("serviceWorker" in navigator) {
  const audio=document.getElementById('zmOpeningQuran');
  const prompt=document.getElementById('zmSplashPrompt');
  if(!splash||!audio)return;
+ // Keep the welcome-screen Quran recitation gentle on phone speakers.
+ audio.volume=0.20;
  let started=false,attempting=false,closed=false;
  const initialPrompt=prompt?prompt.textContent:'';
  let fallbackTimer=null;
