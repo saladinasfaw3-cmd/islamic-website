@@ -9,6 +9,7 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceUrl": "https://islamhouse.com/am/books/2815281",
     "sourceName": "IslamHouse",
     "fileSize": "5.9 MB",
-    "pages": 292
+    "pages": 292,
+    "cover": "amaneoch-gasha-cover.webp"
   }
 ];
