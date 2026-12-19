@@ -609,6 +609,10 @@ footer{border-top:1px solid #d9bd7c33}
   <div class="zm-splash-line" aria-hidden="true"></div>
   <p style="margin-top:15px;color:rgba(246,240,220,.68);font-size:12px;letter-spacing:1px">WELCOME · مرحباً بكم</p>
  </div>
+ <audio id="zmOpeningQuran" preload="auto" playsinline>
+  <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
+ </audio>
+ <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 የቁርአን አያውን ያዳምጡ</button>
  <button class="zm-splash-skip" id="zmSplashSkip" type="button">ወደ መነሻ ገጽ ይግቡ · Skip</button>
 </div>
 <header class="zm-main-header">
@@ -1285,7 +1289,7 @@ if ("serviceWorker" in navigator) {
   if(!audio){closeSplash();return;}
   const result=audio.play();
   if(result&&typeof result.catch==='function'){
-   result.catch(()=>{if(listen)listen.textContent='ድምፁን ለማዳመጥ እዚህ ይጫኑ';});
+   result.catch(()=>{if(listen)listen.textContent='🔊 አያውን ለማዳመጥ ይጫኑ';});
   }
  }
  if(audio){
@@ -1302,7 +1306,7 @@ if ("serviceWorker" in navigator) {
   closeSplash();
  });
  // Always release the intro, even when audio is missing or autoplay is blocked.
- window.setTimeout(closeSplash,3600);
+ window.setTimeout(()=>{if(!audio||audio.paused)closeSplash();},9000);
  if(audio)playRecitation();
 })();</script>
 
