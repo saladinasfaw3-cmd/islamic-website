@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d24">
+<meta name="description" content="የቁርአን አረብኛ ጽሑፍና የሙሐመድ ዘይን ዘህረዲን የአማርኛ ትርጉም።">
+<title>ቁርአን ከአማርኛ ትርጉም ጋር | ZULFIKAR MEDIA</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="design-system.css">
+<style>
+.qm-wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}.qm-top{background:#082d24;color:#fff;padding:18px max(16px,calc((100% - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.qm-top a{color:#f0d38a;text-decoration:none}.qm-brand{font-weight:800;letter-spacing:.04em}.qm-hero{text-align:center;padding:34px 16px 24px;background:linear-gradient(145deg,#0a392c,#06251e);color:#fff;border-radius:0 0 24px 24px}.qm-hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}.qm-hero p{margin:0;color:#d9e7df}.qm-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:22px 0 12px}.qm-controls select,.qm-controls input,.qm-controls button{min-height:46px;border:1px solid #d8dfd9;border-radius:12px;padding:10px 13px;background:#fff;color:#19352b;font:inherit}.qm-controls button{background:#0b4937;color:#fff;border:0;cursor:pointer}.qm-status{min-height:25px;color:#5c6e65;font-size:14px;margin:8px 2px}.qm-card{background:#fff;border:1px solid #e5e9e5;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #102d2010}.qm-ayah{border-bottom:1px solid #edf0ec;padding:22px 4px}.qm-ayah:last-child{border:0}.qm-ayah-no{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:50%;background:#edf4ef;color:#15523e;font-weight:700;font-size:13px}.qm-ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(25px,5vw,34px);line-height:2.05;text-align:right;direction:rtl;color:#173b2e;margin:14px 0 12px;overflow-wrap:anywhere}.qm-am{font-size:17px;line-height:1.95;color:#293d34;text-align:left;direction:ltr;unicode-bidi:plaintext}.qm-foot{white-space:pre-line;color:#66756d;background:#f7f8f5;padding:12px;border-radius:10px;font-size:14px;margin-top:12px;line-height:1.8}.qm-source{font-size:13px;line-height:1.8;color:#647269;background:#f4f7f3;border-radius:14px;padding:15px;margin-top:24px}.qm-source a{color:#175b43}.qm-pager{display:flex;justify-content:space-between;gap:10px;margin:18px 0}.qm-pager button{border:1px solid #d7e0d9;background:#fff;color:#174b38;border-radius:11px;padding:11px 16px;font:inherit}.qm-pager button:disabled{opacity:.4}.qm-empty{text-align:center;padding:35px 15px;color:#66756d}.qm-note{font-size:13px;color:#68766e;margin:8px 2px}@media(max-width:600px){.qm-controls{grid-template-columns:1fr 1fr}.qm-controls select,.qm-controls input{grid-column:1/-1}.qm-card{padding:14px}.qm-am{font-size:16px}.qm-top{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header class="qm-top"><a class="qm-brand" href="./">ZULFIKAR MEDIA</a><a href="./">ወደ መነሻ ገጽ ←</a></header>
+<section class="qm-hero"><h1>القرآن الكريم</h1><p>ቅዱስ ቁርአን — በአማርኛ ትርጉም</p></section>
+<main class="qm-wrap">
+<div class="qm-controls">
+<select id="qmSura" aria-label="ሱራ ይምረጡ"><option value="">ሱራዎች በመጫን ላይ…</option></select>
+<button id="qmPrev" type="button" disabled>← ቀዳሚ</button>
+<button id="qmNext" type="button" disabled>ቀጣይ →</button>
+<input id="qmSearch" type="search" placeholder="በዚህ ሱራ ውስጥ ትርጉም ፈልግ…" aria-label="ትርጉም ፈልግ">
+</div>
+<p id="qmStatus" class="qm-status" role="status" aria-live="polite">የቁርአን ይዘት በመጫን ላይ…</p>
+<section id="qmVerses" class="qm-card" aria-live="polite"><div class="qm-empty">እባክዎ ትንሽ ይጠብቁ።</div></section>
+<div class="qm-pager"><button id="qmPrevBottom" type="button" disabled>← ቀዳሚ ሱራ</button><button id="qmNextBottom" type="button" disabled>ቀጣይ ሱራ →</button></div>
+<aside class="qm-source">
+<strong>የትርጉሙ ምንጭና መብት</strong><br>
+የአማርኛ ትርጉም፦ አፍሪካ አካዳሚ — ተርጓሚ ሙሐመድ ዘይን ዘህረዲን።<br>
+የይዘት ምንጭ፦ <a href="https://quranenc.com/am/browse/amharic_zain" target="_blank" rel="noopener">QuranEnc.com — የአማርኛ ትርጉም</a>።<br>
+የስሪት መረጃ፦ <span id="qmVersion">ከምንጩ በመጫን ላይ…</span><br>
+ይዘቱ ከምንጩ በቀጥታ ይጫናል፤ የትርጉሙ ጽሑፍ አይቀየርም። ለቅርብ ማሻሻያዎች የQuranEnc ምንጭን ይመልከቱ።
+</aside>
+</main>
+<script>
+(function(){
+"use strict";
+const API="https://quranenc.com/api/v1";
+const KEY="amharic_zain";
+const $=id=>document.getElementById(id);
+const select=$("qmSura"), verses=$("qmVerses"), status=$("qmStatus"), search=$("qmSearch");
+let current=1, allVerses=[], suraNames={};
+function setStatus(s){status.textContent=s;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function pager(){
+["qmPrev","qmPrevBottom"].forEach(id=>$(id).disabled=current<=1);
+["qmNext","qmNextBottom"].forEach(id=>$(id).disabled=current>=114);
+}
+function render(){
+const q=search.value.trim().toLocaleLowerCase();
+const rows=allVerses.filter(v=>!q||String(v.translation||"").toLocaleLowerCase().includes(q)||String(v.aya||"").includes(q));
+if(!rows.length){verses.innerHTML='<div class="qm-empty">የሚፈልጉት ጽሑፍ በዚህ ሱራ ውስጥ አልተገኘም።</div>';return;}
+verses.innerHTML=rows.map(v=>'<article class="qm-ayah" id="aya-'+esc(v.aya)+'"><span class="qm-ayah-no">'+esc(v.aya)+'</span><p class="qm-ar" lang="ar" dir="rtl">'+esc(v.arabic_text)+'</p><div class="qm-am" lang="am" dir="ltr">'+esc(v.translation)+'</div>'+(v.footnotes?'<div class="qm-foot">'+esc(v.footnotes)+'</div>':'')+'</article>').join("");
+}
+async function loadSura(n){
+current=Math.max(1,Math.min(114,Number(n)||1));select.value=String(current);search.value="";
+verses.setAttribute("aria-busy","true");verses.innerHTML='<div class="qm-empty">ሱራው በመጫን ላይ…</div>';setStatus("የሱራ "+current+" አንቀጾች በመጫን ላይ…");pager();
+try{
+const response=await fetch(API+"/translation/sura/"+KEY+"/"+current,{headers:{Accept:"application/json"}});
+if(!response.ok)throw new Error("HTTP "+response.status);
+const data=await response.json();
+if(!Array.isArray(data.result)||!data.result.length)throw new Error("No verses returned");
+allVerses=data.result;render();
+setStatus((suraNames[String(current)]||("ሱራ "+current))+" — "+allVerses.length+" አንቀጾች");
+}catch(err){verses.innerHTML='<div class="qm-empty">ይዘቱን ከQuranEnc ማግኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።<br><br><button id="qmRetry" type="button">እንደገና ሞክር</button></div>';setStatus("የመጫን ችግር ተፈጥሯል።");$("qmRetry").addEventListener("click",()=>loadSura(current));}
+finally{verses.setAttribute("aria-busy","false");}
+}
+function move(delta){loadSura(current+delta);window.scrollTo({top:0,behavior:"smooth"});}
+["qmPrev","qmPrevBottom"].forEach(id=>$(id).addEventListener("click",()=>move(-1)));
+["qmNext","qmNextBottom"].forEach(id=>$(id).addEventListener("click",()=>move(1)));
+select.addEventListener("change",()=>loadSura(select.value));
+search.addEventListener("input",render);
+Promise.all([
+fetch(API+"/translations/sowar_names?iso_code=am").then(r=>{if(!r.ok)throw Error();return r.json();}),
+fetch(API+"/translations/list/am?localization=am").then(r=>{if(!r.ok)throw Error();return r.json();})
+]).then(([names,list])=>{
+suraNames=names||{};
+select.innerHTML=Object.keys(suraNames).sort((a,b)=>Number(a)-Number(b)).map(k=>'<option value="'+esc(k)+'">'+esc(k)+". "+esc(suraNames[k])+'</option>').join("");
+const item=(list.translations||[]).find(t=>t.key===KEY);
+if(item)$("qmVersion").textContent="v"+item.version+" · "+new Date(item.last_update*1000).toLocaleDateString("am-ET");
+else $("qmVersion").textContent="amharic_zain";
+loadSura(1);
+}).catch(()=>{select.innerHTML='<option value="1">1. አልፋቲሐ</option>'; $("qmVersion").textContent="amharic_zain";setStatus("የሱራ ዝርዝር ከምንጩ ሳይጫን ቀርቷል፤ የመጀመሪያውን ሱራ እየሞከርን ነው።");loadSura(1);});
+})();
+</script>
+</body>
+</html>
