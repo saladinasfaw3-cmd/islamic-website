@@ -708,6 +708,11 @@ footer{border-top:1px solid #d9bd7c33}
 .zm-apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .zm-app-card{min-width:0;display:flex;flex-direction:column;position:relative;padding:19px 18px 17px;border:1px solid #e3e8df;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px #142f2209;transition:transform .2s,border-color .2s,box-shadow .2s}
 .zm-app-card:hover{transform:translateY(-4px);border-color:#d0b778;box-shadow:0 14px 28px #142f2214}
+.zm-app-extra[hidden]{display:none!important}
+.zm-apps-more-wrap{display:flex;justify-content:center;margin-top:22px}
+.zm-apps-more{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:190px;min-height:46px;padding:11px 20px;border:1px solid #b99a5c;border-radius:30px;background:#fffdf7;color:#174638;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 5px 16px #142f220b;transition:background .18s,transform .18s,box-shadow .18s}
+.zm-apps-more:hover{background:#f2ead7;transform:translateY(-2px);box-shadow:0 9px 20px #142f2214}
+.zm-apps-more:focus-visible{outline:3px solid #c8a65d;outline-offset:3px}
 .zm-app-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
 .zm-app-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #d9c99f;border-radius:14px;background:linear-gradient(145deg,#f7f1df,#e9e0c7);color:#174638;font-family:Georgia,serif;font-size:22px;font-weight:800}
 .zm-app-index{margin-left:auto;color:#a5aaa1;font-size:11px;font-weight:800;letter-spacing:1px}
@@ -729,7 +734,7 @@ footer{border-top:1px solid #d9bd7c33}
    <p>ለቁርዓን ጥናት፣ ሐዲስ፣ ፊቅህ፣ ፈትዋና የእስልምና መጻሕፍት የሚያግዙ የተመረጡ መተግበሪያዎችን ከGoogle Play ያግኙ።</p>
    <span class="zm-apps-count"><span aria-hidden="true">✦</span> 7 የተመረጡ አፖች</span>
   </div>
-  <div class="zm-apps-grid">
+  <div class="zm-apps-grid" id="islamicAppsGrid">
    <article class="zm-app-card">
     <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ق</span><span class="zm-app-index">01</span></div>
     <h3 lang="ar" dir="rtl">الباحث القرآني</h3>
@@ -748,34 +753,46 @@ footer{border-top:1px solid #d9bd7c33}
     <p>ሐዲሶችን ለማግኘትና ለማጥናት የሚያግዝ መተግበሪያ።</p>
     <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.zad.hadith" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
    </article>
-   <article class="zm-app-card">
+   <article class="zm-app-card zm-app-extra" hidden>
     <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ف</span><span class="zm-app-index">04</span></div>
     <h3 lang="ar" dir="rtl">الدرر الفقهية</h3>
     <p>የፊቅህ ጉዳዮችንና የሸሪዓ ሕግጋትን ለማጥናት።</p>
     <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=net.dorar.feqhia" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
    </article>
-   <article class="zm-app-card">
+   <article class="zm-app-card zm-app-extra" hidden>
     <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ب</span><span class="zm-app-index">05</span></div>
     <h3 lang="ar" dir="rtl">تطبيق ابن باز</h3>
     <p>የሸይኽ ዐብዱልዐዚዝ ኢብኑ ባዝ ፈትዋዎችና ጽሑፎች።</p>
     <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=online.binbaz.mobileapp" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
    </article>
-   <article class="zm-app-card">
+   <article class="zm-app-card zm-app-extra" hidden>
     <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">م</span><span class="zm-app-index">06</span></div>
     <h3 lang="ar" dir="rtl">تطبيق المنجد</h3>
     <p>የሸይኽ ሙሐመድ ሷሊሕ አልሙነጂድ የእውቀት ይዘቶች።</p>
     <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.zad.almunajjid" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
    </article>
-   <article class="zm-app-card">
+   <article class="zm-app-card zm-app-extra" hidden>
     <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ش</span><span class="zm-app-index">07</span></div>
     <h3 lang="ar" dir="rtl">المكتبة الشاملة</h3>
     <p>የእስልምና መጻሕፍትን በአንድ ቤተ-መጻሕፍት ለማግኘትና ለማንበብ።</p>
     <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.arabdt.shamla" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
    </article>
   </div>
+  <div class="zm-apps-more-wrap"><button class="zm-apps-more" id="zmAppsToggle" type="button" aria-expanded="false" aria-controls="islamicAppsGrid" onclick="toggleIslamicApps()">See all apps <span aria-hidden="true">⌄</span></button></div>
   <p class="zm-app-note">የመተግበሪያዎቹ ማውረጃ ከGoogle Play Store ይከናወናል።</p>
  </div>
 </section>
+<script>
+function toggleIslamicApps(){
+ const grid=document.getElementById("islamicAppsGrid");
+ const button=document.getElementById("zmAppsToggle");
+ if(!grid||!button)return;
+ const expanded=button.getAttribute("aria-expanded")==="true";
+ grid.querySelectorAll(".zm-app-extra").forEach(card=>{card.hidden=expanded;});
+ button.setAttribute("aria-expanded",String(!expanded));
+ button.innerHTML=expanded?'See all apps <span aria-hidden="true">⌄</span>':'Show fewer <span aria-hidden="true">⌃</span>';
+}
+</script>
 
 <section class="zm-media-showcase" id="media-library-home" aria-labelledby="zmMediaTitle">
  <div class="zm-media-shell">
