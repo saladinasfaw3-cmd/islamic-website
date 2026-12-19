@@ -17,8 +17,8 @@ window.ZM_AMHARIC_BOOKS = [
     "title": "ነሲሓ መጽሔት — ቅጽ 1 ቁጥር 1",
     "author": "ነሲሓ መጽሔት • ዋና አዘጋጅ፦ አዲኑ ነሲሓ ናስር ሱለይማን",
     "category": "ሌሎች",
-    "description": "የነሲሓ መጽሔት የመጀመሪያ እትም፤ መጋቢት 2011 ዓ.ል። 51 ገጾች። በScribd ላይ በቀጥታ ያንብቡ።",
-    "readUrl": "https://www.scribd.com/document/521864732/01-%E1%8A%90%E1%88%B2%E1%88%93-%E1%8B%A8%E1%88%98%E1%8C%80%E1%88%98%E1%88%AA%E1%8B%AB-%E1%8A%A5%E1%89%B5%E1%88%9D",
+    "description": "የነሲሓ መጽሔት የመጀመሪያ እትም፤ መጋቢት 2011 ዓ.ል። 51 ገጾች። በድረገጻችን ውስጥ በቀጥታ ያንብቡ።",
+    "embedUrl": "https://www.scribd.com/embeds/521864732/content?start_page=1&view_mode=scroll",
     "sourceUrl": "https://www.scribd.com/document/521864732/01-%E1%8A%90%E1%88%B2%E1%88%93-%E1%8B%A8%E1%88%98%E1%8C%80%E1%88%98%E1%88%AA%E1%8B%AB-%E1%8A%A5%E1%89%B5%E1%88%9D",
     "sourceName": "Scribd"
   }
