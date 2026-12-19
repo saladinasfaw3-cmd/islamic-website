@@ -21,5 +21,16 @@ window.ZM_AMHARIC_BOOKS = [
     "embedUrl": "https://www.scribd.com/embeds/521864732/content?start_page=1&view_mode=scroll",
     "sourceUrl": "https://www.scribd.com/document/521864732/01-%E1%8A%90%E1%88%B2%E1%88%93-%E1%8B%A8%E1%88%98%E1%8C%80%E1%88%98%E1%88%AA%E1%8B%AB-%E1%8A%A5%E1%89%B5%E1%88%9D",
     "sourceName": "Scribd"
+  },
+  {
+    "title": "የዘካህ ህግጋት አጭር ማብራርያ",
+    "author": "እልያስ አህመድ",
+    "category": "ፊቅህ",
+    "description": "ስለ ዘካህ ትርጉም፣ ግዴታነት፣ መስፈርቶች፣ የዘካህ ንብረቶችና አከፋፈሉ የሚያብራራ አጭር መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_ZAKAH.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/321288",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.2 MB",
+    "pages": 35
   }
 ];
