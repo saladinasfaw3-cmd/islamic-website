@@ -620,7 +620,7 @@ footer{border-top:1px solid #d9bd7c33}
  <span><strong>ZULFIKAR MEDIA</strong><small>ISLAMIC KNOWLEDGE • MEDIA</small></span>
 </a>
 <nav class="zm-primary-nav" aria-label="ዋና ማውጫ">
- <a href="#lessons">ትምህርቶች</a><a href="teachers.html">ዑለማዎች</a><a href="duas.html">ዱዓና አዝካር</a><a href="quran.html">ቁርአን</a><a href="audio.html">ሚዲያ</a><a href="library.html">ቤተ መጻሕፍት</a><a href="search.html" class="zm-nav-search">⌕ ፈልግ</a>
+ <a href="#lessons">ትምህርቶች</a><a href="teachers.html">ዑለማዎች</a><a href="duas.html">ዱዓና አዝካር</a><a href="quran.html">ቁርአን</a><a href="audio.html">ሚዲያ</a><a href="library.html">ቤተ መጻሕፍት</a><a href="#islamic-apps">ጠቃሚ አፖች</a><a href="search.html" class="zm-nav-search">⌕ ፈልግ</a>
 </nav>
 <div class="zm-header-actions"><a class="zm-language-link" href="ar/" lang="ar" dir="rtl">العربية</a><a class="zm-admin-entry" href="admin.html" aria-label="የአስተዳዳሪ መግቢያ" title="የአስተዳዳሪ መግቢያ">አድሚን</a></div>
 </header>
@@ -692,6 +692,88 @@ footer{border-top:1px solid #d9bd7c33}
     <span class="zm-quran-home-arabic" lang="ar" dir="rtl">القرآن الكريم</span>
    </div>
   </div>
+ </div>
+</section>
+
+<style>
+/* Curated Islamic apps — premium homepage directory */
+.zm-apps{position:relative;isolation:isolate;overflow:hidden;padding:64px 6%;background:linear-gradient(180deg,#f4f5ef 0%,#faf9f4 100%);border-top:1px solid #e4e8df;border-bottom:1px solid #e4e8df}
+.zm-apps:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:-190px;top:-220px;border:1px solid #c7ad7140;border-radius:50%;box-shadow:0 0 0 22px #c7ad7110,0 0 0 48px #c7ad7109}
+.zm-apps-wrap{max-width:1120px;margin:0 auto}
+.zm-apps-heading{text-align:center;max-width:720px;margin:0 auto 30px}
+.zm-apps-kicker{display:inline-block;color:#9a7a3e;font-size:11px;font-weight:900;letter-spacing:1.5px;margin-bottom:9px}
+.zm-apps-heading h2{color:#123d30;font-size:clamp(25px,4vw,34px);line-height:1.4;margin:0 0 8px}
+.zm-apps-heading p{color:#68776e;font-size:14px;line-height:1.9;margin:0}
+.zm-apps-count{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:6px 12px;border:1px solid #dfd3b6;border-radius:30px;background:#fffdf7;color:#725b2d;font-size:12px;font-weight:800}
+.zm-apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.zm-app-card{min-width:0;display:flex;flex-direction:column;position:relative;padding:19px 18px 17px;border:1px solid #e3e8df;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px #142f2209;transition:transform .2s,border-color .2s,box-shadow .2s}
+.zm-app-card:hover{transform:translateY(-4px);border-color:#d0b778;box-shadow:0 14px 28px #142f2214}
+.zm-app-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.zm-app-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #d9c99f;border-radius:14px;background:linear-gradient(145deg,#f7f1df,#e9e0c7);color:#174638;font-family:Georgia,serif;font-size:22px;font-weight:800}
+.zm-app-index{margin-left:auto;color:#a5aaa1;font-size:11px;font-weight:800;letter-spacing:1px}
+.zm-app-card h3{color:#174638;font-size:17px;line-height:1.5;margin:0 0 5px}
+.zm-app-card p{color:#6c7971;font-size:13px;line-height:1.8;margin:0 0 15px;flex:1}
+.zm-app-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:9px 12px;border:1px solid #174638;border-radius:10px;background:#174638;color:#fff;text-decoration:none;font-size:12px;font-weight:800;transition:background .18s,border-color .18s}
+.zm-app-link:hover{background:#0c2922;border-color:#0c2922}
+.zm-app-link:focus-visible{outline:3px solid #c8a65d;outline-offset:3px}
+.zm-app-note{text-align:center;color:#829087;font-size:11px;margin:18px 0 0}
+@media(max-width:850px){.zm-apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.zm-apps{padding:46px 5%}.zm-apps-heading{margin-bottom:22px}.zm-apps-grid{grid-template-columns:1fr;gap:11px}.zm-app-card{padding:16px}.zm-app-card p{margin-bottom:12px}.zm-app-mark{width:44px;height:44px;flex-basis:44px}}
+@media(prefers-reduced-motion:reduce){.zm-app-card,.zm-app-link{transition:none}}
+</style>
+<section class="zm-apps" id="islamic-apps" aria-labelledby="zmAppsTitle">
+ <div class="zm-apps-wrap">
+  <div class="zm-apps-heading">
+   <span class="zm-apps-kicker">CURATED ISLAMIC RESOURCES</span>
+   <h2 id="zmAppsTitle">ጠቃሚ የእስልምና አፖች</h2>
+   <p>ለቁርዓን ጥናት፣ ሐዲስ፣ ፊቅህ፣ ፈትዋና የእስልምና መጻሕፍት የሚያግዙ የተመረጡ መተግበሪያዎችን ከGoogle Play ያግኙ።</p>
+   <span class="zm-apps-count"><span aria-hidden="true">✦</span> 7 የተመረጡ አፖች</span>
+  </div>
+  <div class="zm-apps-grid">
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ق</span><span class="zm-app-index">01</span></div>
+    <h3 lang="ar" dir="rtl">الباحث القرآني</h3>
+    <p>በቁርዓን አንቀጾች፣ ቃላትና የተፍሲር መረጃዎች ላይ ለመፈለግና ለጥናት።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.thedawah.furqan" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">س</span><span class="zm-app-index">02</span></div>
+    <h3>Islam QA</h3>
+    <p>በተለያዩ የእስልምና ጉዳዮች ላይ ጥያቄና መልሶችን ለማንበብ።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=zad.com.islamqa" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ح</span><span class="zm-app-index">03</span></div>
+    <h3 lang="ar" dir="rtl">تطبيق الحديث</h3>
+    <p>ሐዲሶችን ለማግኘትና ለማጥናት የሚያግዝ መተግበሪያ።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.zad.hadith" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ف</span><span class="zm-app-index">04</span></div>
+    <h3 lang="ar" dir="rtl">الدرر الفقهية</h3>
+    <p>የፊቅህ ጉዳዮችንና የሸሪዓ ሕግጋትን ለማጥናት።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=net.dorar.feqhia" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ب</span><span class="zm-app-index">05</span></div>
+    <h3 lang="ar" dir="rtl">تطبيق ابن باز</h3>
+    <p>የሸይኽ ዐብዱልዐዚዝ ኢብኑ ባዝ ፈትዋዎችና ጽሑፎች።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=online.binbaz.mobileapp" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">م</span><span class="zm-app-index">06</span></div>
+    <h3 lang="ar" dir="rtl">تطبيق المنجد</h3>
+    <p>የሸይኽ ሙሐመድ ሷሊሕ አልሙነጂድ የእውቀት ይዘቶች።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.zad.almunajjid" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="zm-app-card">
+    <div class="zm-app-top"><span class="zm-app-mark" aria-hidden="true">ش</span><span class="zm-app-index">07</span></div>
+    <h3 lang="ar" dir="rtl">المكتبة الشاملة</h3>
+    <p>የእስልምና መጻሕፍትን በአንድ ቤተ-መጻሕፍት ለማግኘትና ለማንበብ።</p>
+    <a class="zm-app-link" href="https://play.google.com/store/apps/details?id=com.arabdt.shamla" target="_blank" rel="noopener noreferrer">በGoogle Play ይመልከቱ <span aria-hidden="true">↗</span></a>
+   </article>
+  </div>
+  <p class="zm-app-note">የመተግበሪያዎቹ ማውረጃ ከGoogle Play Store ይከናወናል።</p>
  </div>
 </section>
 
