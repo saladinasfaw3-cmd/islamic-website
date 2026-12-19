@@ -655,6 +655,48 @@ footer{border-top:1px solid #d9bd7c33}
  </div>
 </section>
 
+<style>
+.zm-quran-home{position:relative;isolation:isolate;overflow:hidden;margin:30px auto 42px;max-width:1180px;width:calc(100% - 32px);border-radius:28px;background:radial-gradient(ellipse at 82% 15%,rgba(211,174,91,.18),transparent 34%),linear-gradient(118deg,#061f19 0%,#0b3c2d 54%,#14533d 100%);color:#fff;box-shadow:0 22px 55px rgba(5,39,28,.2);border:1px solid rgba(226,194,123,.34)}
+.zm-quran-home:before,.zm-quran-home:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(224,190,112,.18);border-radius:50%;width:340px;height:340px;right:-120px;top:-180px;box-shadow:0 0 0 22px rgba(224,190,112,.035),0 0 0 46px rgba(224,190,112,.025)}
+.zm-quran-home:after{width:220px;height:220px;right:auto;left:-130px;top:auto;bottom:-150px}
+.zm-quran-home-inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px;padding:clamp(25px,5vw,54px)}
+.zm-quran-home-copy{max-width:650px}
+.zm-quran-home-kicker{display:inline-flex;align-items:center;gap:9px;color:#e9ca83;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.zm-quran-home-kicker:before{content:"";width:25px;height:1px;background:#d8b66e}
+.zm-quran-home h2{font-size:clamp(27px,4.3vw,43px);line-height:1.35;margin:13px 0 10px;color:#fff}
+.zm-quran-home p{font-size:clamp(15px,1.7vw,18px);line-height:1.9;color:#e0ebe4;margin:0;max-width:590px}
+.zm-quran-home-meta{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 25px}
+.zm-quran-home-meta span{font-size:12px;color:#f1e4c5;border:1px solid rgba(234,207,151,.27);background:rgba(255,255,255,.055);padding:7px 11px;border-radius:999px}
+.zm-quran-home-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 23px;border-radius:14px;background:linear-gradient(135deg,#f0d99e,#d8b66e);color:#163a2b!important;text-decoration:none!important;font-weight:850;box-shadow:0 9px 24px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease}
+.zm-quran-home-cta:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.zm-quran-home-art{min-height:245px;display:grid;place-items:center;position:relative}
+.zm-quran-home-medallion{width:min(270px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 44%,rgba(239,218,166,.16),rgba(255,255,255,.025) 57%,transparent 58%);border:1px solid rgba(234,207,151,.43);box-shadow:0 0 0 12px rgba(234,207,151,.045),0 0 0 26px rgba(234,207,151,.025),inset 0 0 40px rgba(234,207,151,.08)}
+.zm-quran-home-medallion:before,.zm-quran-home-medallion:after{content:"";position:absolute;inset:17px;border:1px solid rgba(234,207,151,.32);border-radius:50%;transform:rotate(45deg)}
+.zm-quran-home-medallion:after{inset:31px;transform:rotate(-45deg);border-style:dashed;opacity:.65}
+.zm-quran-home-book{width:112px;height:112px;display:grid;place-items:center;border-radius:24px 24px 30px 30px;background:linear-gradient(145deg,#e9d39b,#bd9650);color:#103a2b;box-shadow:0 16px 35px rgba(0,0,0,.25);transform:rotate(-7deg)}
+.zm-quran-home-book svg{width:67px;height:67px}
+.zm-quran-home-arabic{position:absolute;bottom:5px;color:#efdcae;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:21px;letter-spacing:.02em;text-shadow:0 2px 12px #0005}
+@media(max-width:720px){.zm-quran-home{margin:22px auto 30px;border-radius:22px}.zm-quran-home-inner{grid-template-columns:1fr;padding:27px 22px 23px;gap:8px}.zm-quran-home-art{min-height:210px;grid-row:1}.zm-quran-home-medallion{width:195px}.zm-quran-home-book{width:88px;height:88px}.zm-quran-home-book svg{width:54px;height:54px}.zm-quran-home-arabic{font-size:18px}.zm-quran-home h2{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.zm-quran-home-cta{transition:none}}
+</style>
+<section class="zm-quran-home" id="quran-translation-home" aria-labelledby="zmQuranHomeTitle">
+ <div class="zm-quran-home-inner">
+  <div class="zm-quran-home-copy">
+   <span class="zm-quran-home-kicker">THE NOBLE QURAN • AMHARIC TRANSLATION</span>
+   <h2 id="zmQuranHomeTitle">ቁርአንን በአረብኛና በአማርኛ ያንብቡ</h2>
+   <p>የአላህን ቃል በአረብኛ ጽሑፍ ከሸይኽ ሙሐመድ ዘይን ዘህረዲን የአማርኛ ትርጉም ጋር በአንድ ቦታ ያንብቡ። ሱራዎችን ይምረጡ፣ አንቀጾችን ይከታተሉ፣ የሚፈልጉትንም ትርጉም ይፈልጉ።</p>
+   <div class="zm-quran-home-meta"><span>١١٤ ሱራዎች</span><span>አረብኛ + አማርኛ</span><span>በቀጥታ ከምንጩ</span></div>
+   <a class="zm-quran-home-cta" href="quran.html">የቁርአን ንባብን ጀምር <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="zm-quran-home-art" aria-hidden="true">
+   <div class="zm-quran-home-medallion">
+    <div class="zm-quran-home-book"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15c10-4 18-2 24 4v34c-6-6-14-8-24-4V15Z"/><path d="M56 15c-10-4-18-2-24 4v34c6-6 14-8 24-4V15Z"/><path d="M14 24c5-1 9 0 13 3M14 31c5-1 9 0 13 3M50 24c-5-1-9 0-13 3M50 31c-5-1-9 0-13 3"/></svg></div>
+    <span class="zm-quran-home-arabic" lang="ar" dir="rtl">القرآن الكريم</span>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="zm-media-showcase" id="media-library-home" aria-labelledby="zmMediaTitle">
  <div class="zm-media-shell">
   <div class="zm-media-copy">
