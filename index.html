@@ -1429,23 +1429,29 @@ if ("serviceWorker" in navigator) {
  const audio=document.getElementById('zmOpeningQuran');
  const prompt=document.getElementById('zmSplashPrompt');
  if(!splash||!audio)return;
- let started=false,attempting=false;
+ let started=false,attempting=false,closed=false;
  const initialPrompt=prompt?prompt.textContent:'';
- function setPrompt(message){
-  if(prompt)prompt.textContent=message;
- }
+ let fallbackTimer=null;
+ function setPrompt(message){if(prompt)prompt.textContent=message;}
  function removeGestureListeners(){
   document.removeEventListener('pointerdown',onGesture,true);
   document.removeEventListener('keydown',onGesture,true);
  }
+ function closeSplash(){
+  if(closed)return;
+  closed=true;
+  if(fallbackTimer)clearTimeout(fallbackTimer);
+  removeGestureListeners();
+  splash.classList.add('zm-splash-hide');
+  window.setTimeout(()=>splash.remove(),700);
+ }
  function onGesture(event){
   if(event.type==='keydown'&&event.key!=='Enter'&&event.key!==' ')return;
-  if(started||attempting)return;
-  // Call play() synchronously within the user's first trusted gesture.
+  if(started||attempting||closed)return;
   startAudio(true);
  }
  function startAudio(fromGesture){
-  if(started||attempting||!audio.paused)return;
+  if(started||attempting||closed||!audio.paused)return;
   attempting=true;
   let result;
   try{result=audio.play();}
@@ -1453,35 +1459,40 @@ if ("serviceWorker" in navigator) {
   if(result&&typeof result.then==='function'){
    result.then(()=>{
     started=true;
+    if(fallbackTimer)clearTimeout(fallbackTimer);
     removeGestureListeners();
-    setPrompt('');
     if(prompt)prompt.hidden=true;
    }).catch(error=>handleFailure(error,fromGesture)).finally(()=>{attempting=false;});
   }else{
-   started=true;attempting=false;removeGestureListeners();
+   started=true;attempting=false;
+   if(fallbackTimer)clearTimeout(fallbackTimer);
+   removeGestureListeners();
    if(prompt)prompt.hidden=true;
   }
  }
  function handleFailure(error,fromGesture){
+  attempting=false;
   if(fromGesture){
-   setPrompt('ድምፁ አልተጀመረም። እባክዎ የድምፅ ግንኙነቱን ይፈትሹ።');
+   setPrompt('ድምፁ አልተጀመረም። ወደ መነሻ ገጽ እየገቡ ነው…');
   }else{
-   setPrompt('የቁርዓን ንባቡን ለመጀመር ስክሪኑን አንድ ጊዜ ይንኩ።');
+   setPrompt('የቁርዓን ንባቡ ካልተጀመረ በራስ-ሰር ወደ መነሻ ገጽ ይገባሉ።');
   }
  }
- audio.addEventListener('ended',()=>{
-  splash.classList.add('zm-splash-hide');
-  window.setTimeout(()=>splash.remove(),700);
- },{once:true});
+ audio.addEventListener('ended',closeSplash,{once:true});
  audio.addEventListener('error',()=>{
-  setPrompt('የድምፅ ፋይሉን ማግኘት አልተቻለም። እባክዎ ኢንተርኔትዎን ይፈትሹ።');
- });
- // Register the first-gesture handlers before attempting autoplay.
+  setPrompt('የድምፅ ፋይሉ አልተገኘም። ወደ መነሻ ገጽ እየገቡ ነው…');
+  window.setTimeout(closeSplash,1200);
+ },{once:true});
+ // Allow a visitor to start recitation with their first tap, if desired.
  document.addEventListener('pointerdown',onGesture,{capture:true,passive:true});
  document.addEventListener('keydown',onGesture,true);
- if(prompt){prompt.hidden=false;setPrompt(initialPrompt||'የቁርዓን ንባቡን ለመጀመር ስክሪኑን አንድ ጊዜ ይንኩ።');}
- // One autoplay attempt only. Do not retry on canplay/loadeddata.
+ if(prompt){prompt.hidden=false;setPrompt(initialPrompt||'የቁርዓን ንባብ ለማዳመጥ ስክሪኑን ይንኩ። ካልነኩም ወደ መነሻ ገጽ ይገባሉ።');}
+ // Make one autoplay attempt; never retry on media readiness events.
  startAudio(false);
+ // Crucial fallback: never trap visitors on the splash when autoplay is blocked.
+ fallbackTimer=window.setTimeout(()=>{
+  if(!started&&audio.paused)closeSplash();
+ },4500);
 })();</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
