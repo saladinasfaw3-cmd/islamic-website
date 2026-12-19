@@ -609,10 +609,7 @@ footer{border-top:1px solid #d9bd7c33}
   <div class="zm-splash-line" aria-hidden="true"></div>
   <p style="margin-top:15px;color:rgba(246,240,220,.68);font-size:12px;letter-spacing:1px">WELCOME · مرحباً بكم</p>
  </div>
- <audio id="zmOpeningQuran" preload="auto" autoplay playsinline>
-  <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
- </audio>
- <p id="zmSplashPrompt" class="zm-splash-prompt" role="status">የቁርአን አያውን ለማዳመጥ ስክሪኑን አንድ ጊዜ ይንኩ።</p>
+
 </div>
 <header class="zm-main-header">
 <a class="logo zm-brand" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ">
@@ -1426,75 +1423,12 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
  const splash=document.getElementById('zmSplash');
- const audio=document.getElementById('zmOpeningQuran');
- const prompt=document.getElementById('zmSplashPrompt');
- if(!splash||!audio)return;
- // Keep the welcome-screen Quran recitation gentle on phone speakers.
- audio.volume=0.20;
- let started=false,attempting=false,closed=false;
- const initialPrompt=prompt?prompt.textContent:'';
- let fallbackTimer=null;
- function setPrompt(message){if(prompt)prompt.textContent=message;}
- function removeGestureListeners(){
-  document.removeEventListener('pointerdown',onGesture,true);
-  document.removeEventListener('keydown',onGesture,true);
- }
- function closeSplash(){
-  if(closed)return;
-  closed=true;
-  if(fallbackTimer)clearTimeout(fallbackTimer);
-  removeGestureListeners();
+ if(!splash)return;
+ // Show the animated welcome screen briefly, then enter the homepage silently.
+ window.setTimeout(()=>{
   splash.classList.add('zm-splash-hide');
   window.setTimeout(()=>splash.remove(),700);
- }
- function onGesture(event){
-  if(event.type==='keydown'&&event.key!=='Enter'&&event.key!==' ')return;
-  if(started||attempting||closed)return;
-  startAudio(true);
- }
- function startAudio(fromGesture){
-  if(started||attempting||closed||!audio.paused)return;
-  attempting=true;
-  let result;
-  try{result=audio.play();}
-  catch(error){attempting=false;handleFailure(error,fromGesture);return;}
-  if(result&&typeof result.then==='function'){
-   result.then(()=>{
-    started=true;
-    if(fallbackTimer)clearTimeout(fallbackTimer);
-    removeGestureListeners();
-    if(prompt)prompt.hidden=true;
-   }).catch(error=>handleFailure(error,fromGesture)).finally(()=>{attempting=false;});
-  }else{
-   started=true;attempting=false;
-   if(fallbackTimer)clearTimeout(fallbackTimer);
-   removeGestureListeners();
-   if(prompt)prompt.hidden=true;
-  }
- }
- function handleFailure(error,fromGesture){
-  attempting=false;
-  if(fromGesture){
-   setPrompt('ድምፁ አልተጀመረም። ወደ መነሻ ገጽ እየገቡ ነው…');
-  }else{
-   setPrompt('የቁርዓን ንባቡ ካልተጀመረ በራስ-ሰር ወደ መነሻ ገጽ ይገባሉ።');
-  }
- }
- audio.addEventListener('ended',closeSplash,{once:true});
- audio.addEventListener('error',()=>{
-  setPrompt('የድምፅ ፋይሉ አልተገኘም። ወደ መነሻ ገጽ እየገቡ ነው…');
-  window.setTimeout(closeSplash,1200);
- },{once:true});
- // Allow a visitor to start recitation with their first tap, if desired.
- document.addEventListener('pointerdown',onGesture,{capture:true,passive:true});
- document.addEventListener('keydown',onGesture,true);
- if(prompt){prompt.hidden=false;setPrompt(initialPrompt||'የቁርዓን ንባብ ለማዳመጥ ስክሪኑን ይንኩ። ካልነኩም ወደ መነሻ ገጽ ይገባሉ።');}
- // Make one autoplay attempt; never retry on media readiness events.
- startAudio(false);
- // Crucial fallback: never trap visitors on the splash when autoplay is blocked.
- fallbackTimer=window.setTimeout(()=>{
-  if(!started&&audio.paused)closeSplash();
- },4500);
+ },2500);
 })();</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
