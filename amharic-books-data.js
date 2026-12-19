@@ -10,7 +10,6 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceName": "IslamHouse",
     "fileSize": "5.9 MB",
     "pages": 292,
-    "cover": "amaneoch-gasha-cover.webp",
-    "audioUrl": "https://t.me/Durus_Tv1/4172"
+    "cover": "amaneoch-gasha-cover.webp"
   }
 ];
