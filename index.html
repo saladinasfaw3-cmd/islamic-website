@@ -612,8 +612,7 @@ footer{border-top:1px solid #d9bd7c33}
  <audio id="zmOpeningQuran" preload="auto" playsinline>
   <source src="https://everyayah.com/data/Alafasy_128kbps/012108.mp3" type="audio/mpeg">
  </audio>
- <button class="zm-splash-listen" id="zmSplashListen" type="button">🔊 የቁርአን አያውን ያዳምጡ</button>
- <button class="zm-splash-skip" id="zmSplashSkip" type="button">ወደ መነሻ ገጽ ይግቡ · Skip</button>
+ <p id="zmSplashPrompt" class="zm-splash-prompt" role="status">የቁርአን አያውን ለማዳመጥ ስክሪኑን አንድ ጊዜ ይንኩ።</p>
 </div>
 <header class="zm-main-header">
 <a class="logo zm-brand" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ">
@@ -1276,9 +1275,8 @@ if ("serviceWorker" in navigator) {
  const splash=document.getElementById('zmSplash');
  if(!splash)return;
  const audio=document.getElementById('zmOpeningQuran');
- const listen=document.getElementById('zmSplashListen');
- const skip=document.getElementById('zmSplashSkip');
- let closed=false;
+ const prompt=document.getElementById('zmSplashPrompt');
+ let closed=false,started=false;
  function closeSplash(){
   if(closed)return;
   closed=true;
@@ -1286,28 +1284,21 @@ if ("serviceWorker" in navigator) {
   window.setTimeout(()=>splash.remove(),700);
  }
  function playRecitation(){
-  if(!audio){closeSplash();return;}
+  if(!audio)return;
+  if(started&&!audio.paused)return;
   const result=audio.play();
-  if(result&&typeof result.catch==='function'){
-   result.catch(()=>{if(listen)listen.textContent='🔊 አያውን ለማዳመጥ ይጫኑ';});
-  }
+  if(result&&typeof result.then==='function'){
+   result.then(()=>{started=true;if(prompt)prompt.textContent='የቁርአን አያው እየተነበበ ነው…';})
+    .catch(()=>{started=false;if(prompt)prompt.textContent='ድምፁ እንዲጀምር ስክሪኑን እንደገና ይንኩ።';});
+  }else{started=true;}
  }
  if(audio){
   audio.addEventListener('ended',closeSplash,{once:true});
-  audio.addEventListener('error',()=>{
-   if(listen)listen.textContent='ድምፁ አልተጫነም';
-   closeSplash();
-  },{once:true});
+  audio.addEventListener('error',()=>{if(prompt)prompt.textContent='የድምፅ ግንኙነት ችግር አለ። እባክዎ ገጹን እንደገና ይክፈቱ።';});
  }
- if(listen)listen.addEventListener('click',playRecitation);
- if(skip)skip.addEventListener('click',()=>{
-  if(audio)audio.pause();
-  if(window.speechSynthesis)window.speechSynthesis.cancel();
-  closeSplash();
- });
- // Always release the intro, even when audio is missing or autoplay is blocked.
- window.setTimeout(()=>{if(!audio||audio.paused)closeSplash();},9000);
- if(audio)playRecitation();
+ splash.addEventListener('click',playRecitation);
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!closed)playRecitation();}});
+ playRecitation();
 })();</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
