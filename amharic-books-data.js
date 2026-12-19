@@ -38,6 +38,7 @@ window.ZM_AMHARIC_BOOKS = [
     "author": "ዋና ደራሲ፦ ሳልህ ቢን ፎውዛን አልፎውዛን • ተርጓሚ፦ እልያስ አህመድ • አርታኢ፦ ጀማል ሙሐመድ አህመድ (አቡራፊዕ)",
     "category": "ፊቅህ",
     "description": "የዘካህን ሕግጋት በሰፊው የሚያብራራ መጽሐፍ። PDF 1.2 MB። ማንበብና ማውረድ በመጀመሪያው ምንጭ IslamHouse ይቻላል።",
+    "readerUrl": "https://stage.islamhouse.com/ar/books/734963/",
     "sourceUrl": "https://islamhouse.com/am/books/734963/",
     "sourceName": "IslamHouse",
     "fileSize": "1.2 MB"
