@@ -6,7 +6,7 @@
         android:allowBackup="false"
         android:label="ZULFIKAR MEDIA"
         android:usesCleartextTraffic="false"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:theme="@style/AppTheme"
         android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
