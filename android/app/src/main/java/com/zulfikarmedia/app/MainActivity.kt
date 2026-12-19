@@ -22,7 +22,7 @@ class MainActivity : Activity() {
         window.statusBarColor = android.graphics.Color.rgb(12, 41, 34)
         window.navigationBarColor = android.graphics.Color.rgb(12, 41, 34)
         webView = WebView(this)
-        webView.setBackgroundColor(android.graphics.Color.rgb(247, 246, 240))
+        webView.setBackgroundColor(android.graphics.Color.rgb(6, 43, 33))
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.settings.mediaPlaybackRequiresUserGesture = true
