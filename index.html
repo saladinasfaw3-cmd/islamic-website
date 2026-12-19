@@ -592,6 +592,25 @@ footer{border-top:1px solid #d9bd7c33}
 </head>
 
 <body>
+<!-- ZULFIKAR MEDIA premium welcome animation -->
+<div id="zmSplash" role="status" aria-label="ZULFIKAR MEDIA የመክፈቻ ማስታወቂያ">
+ <div class="zm-splash-glow" aria-hidden="true"></div>
+ <div class="zm-splash-content">
+  <p class="zm-splash-bism" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+  <div class="zm-splash-emblem" aria-hidden="true">
+   <div class="zm-splash-orbit"></div>
+   <span class="zm-splash-star one">✦</span>
+   <span class="zm-splash-star two">✧</span>
+   <img class="zm-splash-logo" src="zulfikar-logo-128.jpg?v=4" alt="" width="94" height="94" fetchpriority="high">
+  </div>
+  <h1 class="zm-splash-title">ZULFIKAR MEDIA</h1>
+  <p class="zm-splash-tag">እውቀት • መመሪያ • ዳዕዋ</p>
+  <p class="zm-splash-english">Islamic Knowledge for Everyone</p>
+  <div class="zm-splash-line" aria-hidden="true"></div>
+  <p style="margin-top:15px;color:rgba(246,240,220,.68);font-size:12px;letter-spacing:1px">WELCOME · مرحباً بكم</p>
+ </div>
+ <button class="zm-splash-skip" id="zmSplashSkip" type="button">ወደ መነሻ ገጽ ይግቡ · Skip</button>
+</div>
 <header class="zm-main-header">
 <a class="logo zm-brand" href="./" aria-label="ZULFIKAR MEDIA - መነሻ ገጽ">
  <img src="zulfikar-logo-128.jpg?v=4" alt="" width="42" height="42">
@@ -1283,7 +1302,7 @@ if ("serviceWorker" in navigator) {
   closeSplash();
  });
  // Always release the intro, even when audio is missing or autoplay is blocked.
- window.setTimeout(closeSplash,4500);
+ window.setTimeout(closeSplash,3600);
  if(audio)playRecitation();
 })();</script>
 
